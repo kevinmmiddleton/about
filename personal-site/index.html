@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Site: answer some questions, get a website | Kevin Middleton</title>
+<meta name="description" content="A free Claude plugin that builds your personal website through a guided interview. Claude asks about you, reads your resume, helps you pick a look you like, builds the site, and walks you through getting it live on GitHub Pages for free. No HTML required.">
+<meta name="author" content="Kevin Middleton">
+<link rel="canonical" href="https://middleton.io/personal-site/">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="me" href="https://www.linkedin.com/in/kevinmiddleton/">
+<link rel="me" href="https://github.com/kevinmmiddleton">
+<link rel="me" href="https://www.wikidata.org/wiki/Q140389537">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin Middleton">
+<meta property="og:title" content="Personal Site: answer some questions, get a website">
+<meta property="og:description" content="A free Claude plugin. Claude interviews you, builds your site, and walks you through getting it live for free.">
+<meta property="og:url" content="https://middleton.io/personal-site/">
+<meta property="og:image" content="https://middleton.io/personal-site/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Personal Site: a smiling browser window with a cursor, and the words Answer some questions, get a website.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personal Site: answer some questions, get a website">
+<meta name="twitter:description" content="A free Claude plugin. Claude interviews you, builds your site, and walks you through getting it live for free.">
+<meta name="twitter:image" content="https://middleton.io/personal-site/images/og.png">
+<meta name="theme-color" content="#FFF8EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="personal-site.css?v=c4d4f269">
+<!-- The look picker shows real fonts from the plugin's menu: only the letters it needs, so it stays light. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&family=Host+Grotesk:wght@400;600&family=Public+Sans:wght@400;600&family=Schibsted+Grotesk:wght@400;600&family=Tilt+Warp&family=Young+Serif&display=swap&text=%20%27%2C.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
+<!-- Privacy-friendly analytics by Plausible (the main middleton.io site) -->
+<script async src="https://plausible.io/js/pa-CycHtdoRKtjDMtDpjBTA4.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Personal Site","url":"https://middleton.io/personal-site/","applicationCategory":"DesignApplication","operatingSystem":"macOS, Windows","softwareVersion":"0.5.0","description":"A free Claude plugin that builds a distinctive personal website through a guided interview: resume intake, real reference sites and design directions, a seeded palette and font shortlist, a blind design critique, content QA, and a walkthrough that ends with the site live on GitHub Pages.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","downloadUrl":"https://github.com/kevinmmiddleton/personal-site/releases/latest","sameAs":"https://github.com/kevinmmiddleton/personal-site","isAccessibleForFree":true,"image":"https://middleton.io/personal-site/images/og.png","author":{"@id":"https://middleton.io/#kevin"}}
+</script>
+</head>
+<body class="p-site">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand plausible-event-name=PersonalSite+Brand" href="#top" aria-label="Personal Site, back to the top"><img src="images/mark.svg" width="40" height="30" alt="">Personal Site</a>
+    <nav aria-label="On this page">
+      <a class="k plausible-event-name=PersonalSite+Nav+HowItWorks" href="#how">How it works</a>
+      <a class="k plausible-event-name=PersonalSite+Nav+Look" href="#look">The look</a>
+      <a class="k plausible-event-name=PersonalSite+Nav+Install" href="#install">Install</a>
+      <a class="k plausible-event-name=PersonalSite+Nav+FAQ" href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small gh plausible-event-name=PersonalSite+GitHub+Nav" href="https://github.com/kevinmmiddleton/personal-site" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a>
+    <a class="btn small inst plausible-event-name=PersonalSite+Install+Nav" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Answer some questions, <span class="hl">get a website.</span></h1>
+      <p class="sub">Your own site, live, <span class="br">in about an hour.</span></p>
+      <p class="lede">Personal Site is a free add-on for <strong>Claude</strong>. Claude interviews you about what the site is for and who it&rsquo;s for, reads your resume, and helps you pick a look you actually like. Then it builds the site and walks you through putting it online for free. No HTML required.</p>
+      <div class="ctas">
+        <a class="btn plausible-event-name=PersonalSite+Build+Hero" href="#install">Build my site <span class="arr" aria-hidden="true"></span></a>
+        <a class="btn ghost plausible-event-name=PersonalSite+HowItWorks+Hero" href="#how">See how it works</a>
+      </div>
+      <p class="phone-note">You&rsquo;ll build it on your computer, so save this page for then.</p>
+      <p class="meta k">Free &middot; MIT licensed &middot; <span class="nw">For Claude</span> &middot; <a class="plausible-event-name=PersonalSite+WhoMadeThis" href="#who-made-this">Who made this?</a></p>
+    </div>
+    <div class="hero-art">
+      <button type="button" class="site" aria-label="Poke the browser for a new color"><svg class="site-svg" viewBox="10 10 220 172" aria-hidden="true" focusable="false">
+  <g class="s-body" fill="none" stroke="#16131F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="18" y="18" width="204" height="140" rx="18" fill="#FFF8EF"/>
+    <path class="s-bar" d="M18 52 V36 A18 18 0 0 1 36 18 H204 A18 18 0 0 1 222 36 V52 Z" fill="#8CCBFF"/>
+    <circle cx="40" cy="35" r="6" fill="#FF6B5B" stroke-width="4.5"/>
+    <circle cx="59" cy="35" r="6" fill="#FFD23F" stroke-width="4.5"/>
+    <circle cx="78" cy="35" r="6" fill="#FFF8EF" stroke-width="4.5"/>
+    <rect x="96" y="28" width="108" height="14" rx="7" fill="#FFF8EF" stroke-width="4.5"/>
+    <ellipse cx="54" cy="116" rx="10" ry="6" fill="#FF8FC1" stroke="none"/>
+    <ellipse cx="186" cy="116" rx="10" ry="6" fill="#FF8FC1" stroke="none"/>
+    <g class="s-eyes"><g class="s-blink">
+      <ellipse cx="99" cy="88" rx="8.5" ry="11" fill="#16131F" stroke="none"/>
+      <ellipse cx="141" cy="88" rx="8.5" ry="11" fill="#16131F" stroke="none"/>
+      <circle cx="96" cy="83.5" r="3" fill="#FFFFFF" stroke="none"/>
+      <circle cx="138" cy="83.5" r="3" fill="#FFFFFF" stroke="none"/>
+    </g></g>
+    <path d="M98 113 H142 Q142 138 120 138 Q98 138 98 113 Z" fill="#16131F"/>
+    <path d="M108 133 Q120 124 132 133 Q127 138 120 138 Q113 138 108 133 Z" fill="#FF8FC1" stroke="none"/>
+    <path class="s-cursor" d="M184 126 V168 L194 158 L202 174 L211 170 L203 154 L218 154 Z" fill="#FFF8EF" stroke-width="6"/>
+  </g>
+</svg></button>
+      <p class="site-says" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-in">
+    <p>&ldquo;I&rsquo;m not technical enough to build a website.&rdquo; I hear it every week in office hours, and it&rsquo;s almost never true anymore.</p>
+    <p>The blank page is the only real obstacle left. I built a starter for an old colleague after he got laid off, and ten days later his site was live. So I turned the starter into a free plugin, so (almost) anyone can build their own.</p>
+    <p>A site you own is the link at the top of your resume, and the place your work lives on after a company turns off your badge. It&rsquo;s the one spot online where you control every word of your story.</p>
+  </div>
+</section>
+
+<section class="blk" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="how-h">An hour, one question at a time</h2><span class="k">You answer. Claude builds.</span></div>
+    <div class="split">
+      <figure class="mock interview">
+        <div class="mock-h"><img src="images/mark.svg" width="240" height="178" alt=""><div><b>Building your site</b><span class="k">The interview</span></div></div>
+        <div class="chat">
+          <p class="msg claude">This is a starter. You can change anything later, or scrap it and start over. First question: what&rsquo;s this site for?
+            <span class="opts"><span class="on">Job search</span><span>Freelance</span><span>Portfolio</span><span>Side project</span><span>Internet home</span></span></p>
+          <p class="msg you">Job search. Mostly recruiters will see it.</p>
+          <p class="msg claude">Got it. Paste your resume, or drop in the file.</p>
+          <p class="msg you"><span class="att">resume.pdf</span></p>
+          <p class="msg claude">Here&rsquo;s what I pulled. Anything missing? Side projects, hobbies, languages, anything you want on the page or off?</p>
+        </div>
+        <div class="tasks">
+          <span class="k">Your task list</span>
+          <ul>
+            <li class="done">The interview</li>
+            <li class="done">Your resume</li>
+            <li class="now">Voice check</li>
+            <li>Sites you like, and directions</li>
+            <li>Colors and fonts</li>
+          </ul>
+        </div>
+      </figure>
+      <div>
+        <p class="lead-in">Claude keeps a task list on screen, so you always know where you are and what&rsquo;s next. Skip anything you don&rsquo;t want.</p>
+        <ol class="steps">
+          <li><strong>Tell it about you.</strong> What the site is for, who will see it, and where you are right now. Then your resume: paste it or drop in the file.</li>
+          <li><strong>Find your voice.</strong> Casual or formal, dry or warm, and what you never want to sound like.</li>
+          <li><strong>Point at sites you like.</strong> Two or three, from any field: a restaurant, a magazine, a shop. Claude turns them into two or three directions to pick from.</li>
+          <li><strong>Pick your colors and fonts</strong> from a shortlist made for you.</li>
+          <li><strong>Add a photo and your scheduling link,</strong> or skip either one.</li>
+          <li><strong>Claude builds it and checks it.</strong> Then you go through every section together against your resume, because a recruiter will ask about anything on the page.</li>
+          <li><strong>Go live.</strong> Free on <strong>GitHub Pages</strong>, with your own domain if you want one (about $10 a year).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="look" aria-labelledby="look-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="look-h">A look that&rsquo;s yours</h2><span class="k">Ten palettes, eight font pairings</span></div>
+    <div class="split rev">
+      <figure class="mock picker">
+        <div class="swatches" role="group" aria-label="Try a direction">
+          <button type="button" class="sw" aria-pressed="true" data-name="Fog and oxblood" data-font="Funnel Display and Funnel Sans" data-bg="#E7EBED" data-ink="#161A1D" data-muted="#475057" data-primary="#8A1C2B" data-label="#FFFFFF" data-pop="#F2C14E" data-popink="#161A1D" data-display="'Funnel Display'" data-body="'Funnel Sans'" data-dw="700" data-track="-.02em" data-case="none"><span class="dots" aria-hidden="true"><i style="background:#E7EBED"></i><i style="background:#8A1C2B"></i><i style="background:#46606A"></i><i style="background:#F2C14E"></i></span><span class="nm">Fog and oxblood</span></button>
+          <button type="button" class="sw" aria-pressed="false" data-name="Marigold and deep teal" data-font="Big Shoulders Display and Public Sans" data-bg="#F2B632" data-ink="#1E1608" data-muted="#4A3304" data-primary="#0E4D45" data-label="#FFFFFF" data-pop="#FF9BAE" data-popink="#1E1608" data-display="'Big Shoulders Display'" data-body="'Public Sans'" data-dw="800" data-track="0" data-case="uppercase"><span class="dots" aria-hidden="true"><i style="background:#F2B632"></i><i style="background:#0E4D45"></i><i style="background:#FBE3A0"></i><i style="background:#FF9BAE"></i></span><span class="nm">Marigold and deep teal</span></button>
+          <button type="button" class="sw" aria-pressed="false" data-name="Graphite and rose" data-font="Tilt Warp and Host Grotesk" data-bg="#1B1E21" data-ink="#ECEAE4" data-muted="#B4B9BC" data-primary="#F09AB0" data-label="#1B1E21" data-pop="#F2C14E" data-popink="#1B1E21" data-dark="1" data-display="'Tilt Warp'" data-body="'Host Grotesk'" data-dw="400" data-track="-.01em" data-case="none"><span class="dots" aria-hidden="true"><i style="background:#1B1E21"></i><i style="background:#F09AB0"></i><i style="background:#8FA39E"></i><i style="background:#F2C14E"></i></span><span class="nm">Graphite and rose</span></button>
+          <button type="button" class="sw" aria-pressed="false" data-name="Lilac and pine" data-font="Young Serif and Schibsted Grotesk" data-bg="#EAE6F0" data-ink="#1C1726" data-muted="#4B4458" data-primary="#1D5C45" data-label="#FFFFFF" data-pop="#FFB38A" data-popink="#1C1726" data-display="'Young Serif'" data-body="'Schibsted Grotesk'" data-dw="400" data-track="-.01em" data-case="none"><span class="dots" aria-hidden="true"><i style="background:#EAE6F0"></i><i style="background:#1D5C45"></i><i style="background:#6D5A86"></i><i style="background:#FFB38A"></i></span><span class="nm">Lilac and pine</span></button>
+        </div>
+        <div class="preview" aria-live="polite">
+          <p class="who">Alex Rivera</p>
+          <p class="hook">I make complicated things <mark>feel simple.</mark></p>
+          <p class="line">Designer and teacher in Chicago.</p>
+          <span class="go">Book a call</span>
+        </div>
+        <figcaption class="pick-cap"><span><b class="pick-name">Fog and oxblood</b> with <span class="pick-font">Funnel Display and Funnel Sans</span></span><span>Four of the ten palettes. Tap one.</span></figcaption>
+      </figure>
+      <div>
+        <p class="lead-in">Adjectives make bad design briefs. Point at a few real sites you like, from any industry, and Claude turns them into two or three directions. Pick one, mix two, or ask for another round.</p>
+        <ul class="ticks">
+          <li><strong>A shortlist picked just for you.</strong> Your palettes and fonts are seeded from your name and the date, so your site doesn&rsquo;t start where everyone else&rsquo;s does.</li>
+          <li><strong>Want dark? Want all ten?</strong> Just ask. What you ask for wins over the shortlist.</li>
+          <li><strong>Your call, always.</strong> If you want a look the plugin usually steers away from, you get it. Claude mentions it once and moves on.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="checks" aria-labelledby="checks-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="checks-h">Built to skip the AI look</h2><span class="k">A second set of eyes, built in</span></div>
+    <div class="split">
+      <figure class="mock log">
+        <div class="mock-h"><img src="images/mark.svg" width="240" height="178" alt=""><div><b>critique-log.md</b><span class="k">Design check &middot; pass 1 &middot; example</span></div></div>
+        <dl>
+          <dt>Detector</dt><dd>Impeccable: 0 findings</dd>
+          <dt>Critic</dt><dd><span class="scores"><span>Hierarchy 8</span><span>Type 7</span><span>Color 8</span><span>Distinct 7</span><span>Mobile 6</span></span></dd>
+          <dt>Top fixes</dt><dd><ol><li>The headline leaves one word alone on a phone.</li><li>The photo sits lower than the headline.</li><li>Every project row has the same weight.</li></ol></dd>
+          <dt>Changed</dt><dd>All three.</dd>
+        </dl>
+        <p class="said"><span class="k">You said</span>&ldquo;The pink is too loud.&rdquo; Toned down, and noted so it stays that way.</p>
+      </figure>
+      <div class="prose">
+        <p class="coffee">Most AI-built sites have a tell.</p>
+        <p>The same font, the same pill buttons, the same icon-card grids. If your page looks like everyone else&rsquo;s page, you haven&rsquo;t reclaimed much. So before you see anything, your site gets checked twice: once by the <strong>Impeccable</strong> detector, and once by a separate Claude that only sees screenshots of your site. Claude fixes what they find and writes it all down.</p>
+      </div>
+    </div>
+    <div class="strengths">
+      <div><h3>A real backbone.</h3><p>The layout, type system, and phone patterns ship with the plugin, so your site starts from solid bones every time.</p></div>
+      <div><h3>A do-not-use list, read first.</h3><p>No glows, glass cards, gradient text, icon-card grids, or testimonial carousels. Claude reads the list before it writes anything.</p></div>
+      <div><h3>Your story, in your words.</h3><p>The interview, your resume, and the voice check put your real details into every section.</p></div>
+      <div><h3>Its first ideas get tossed.</h3><p>Claude quietly strikes the picks it would make on instinct, because banning one clich&eacute; just moves a model to the next one over.</p></div>
+      <div><h3>A critic that never saw the code.</h3><p>It scores hierarchy, type, color, distinctiveness, and mobile, then names the three fixes that matter most.</p></div>
+      <div><h3>It remembers what you said no to.</h3><p>Notes in your folder carry your choices and your pushback, so the next session picks up right where you left off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="shapes" aria-labelledby="shapes-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="shapes-h">Shaped around what it&rsquo;s for</h2><span class="k">Claude checks with you first</span></div>
+    <ol class="kinds">
+      <li><b>Job search</b><span>Your experience, projects, skills, and recommendations, plus an office-hours block if you want one.</span></li>
+      <li><b>Freelance or consulting</b><span>&ldquo;How I Can Help,&rdquo; organized by who you work with, with a Book a Call button that shows up more than once.</span></li>
+      <li><b>Academic or speaker</b><span>Publications and recent talks, each with the venue, the year, and a link.</span></li>
+      <li><b>Portfolio</b><span>Your projects front and center, with images and short case studies.</span></li>
+      <li><b>Internet home</b><span>A hero, an about, your writing, and how to reach you. That&rsquo;s it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="get-h">What you walk away with</h2><span class="k">A live site, and files you own</span></div>
+    <div class="split">
+      <figure class="mock tree">
+        <div class="root"><svg class="fold" viewBox="0 0 48 38" aria-hidden="true"><path d="M4.5 8.5a3.5 3.5 0 0 1 3.5-3.5h10l4.5 4.5h17.5a3.5 3.5 0 0 1 3.5 3.5v18.5a3.5 3.5 0 0 1-3.5 3.5h-32a3.5 3.5 0 0 1-3.5-3.5z"/></svg>my-site</div>
+        <ul>
+          <li><svg class="fi mint" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>index.html</b><span>Your site. One file.</span></div></li>
+          <li><svg class="fi sky" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>START-HERE.md</b><span>Your guide, written for your situation.</span></div></li>
+          <li><svg class="fi" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>PRODUCT.md</b><span>What the site is for, who it&rsquo;s for, and how you talk.</span></div></li>
+          <li><svg class="fi" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>DESIGN.md</b><span>Your colors, fonts, and rules, so future edits stay on brand.</span></div></li>
+          <li><svg class="fi pink" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>critique-log.md</b><span>Every design check, and everything you pushed back on.</span></div></li>
+        </ul>
+        <p class="live"><span class="k">Live at</span><b>yourname.github.io</b></p>
+      </figure>
+      <div>
+        <ul class="ticks">
+          <li><strong>Live on the web, for free.</strong> Claude walks you through <strong>GitHub Pages</strong> one step at a time, account and all.</li>
+          <li><strong>Your own domain, if you want one.</strong> About $10 a year. Claude hands you the exact settings to paste in.</li>
+          <li><strong>Changes in one sentence.</strong> Connect Claude to <strong>GitHub</strong> once. After that, say &ldquo;push this live&rdquo; and your change is up within a minute.</li>
+          <li><strong>Checked on your real phone.</strong> Claude tells you exactly what to look for, so you come back with specific fixes.</li>
+          <li><strong>Finishing touches, if you want them.</strong> Free analytics, a link preview for when you share your URL, and a browser tab icon.</li>
+        </ul>
+        <p class="coffee after">My favorite detail:</p>
+        <p class="lead-in">The link on your resume gets a little <code>?ref=resume</code> tag, so your free analytics show you when a recruiter clicked through from your resume.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="install-h">Install</h2><span class="k">Three steps. Claude does the rest.</span></div>
+    <ol class="stepper">
+
+      <li class="stp" id="step-install">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">1</span>Install it</h3>
+        <p class="phone-note">On your phone? You&rsquo;ll install this on your computer, so save this page for then.</p>
+        <div class="tabs" role="tablist" aria-label="Where you use Claude">
+          <button type="button" role="tab" id="tab-cowork" aria-controls="install-cowork" aria-selected="true">Claude app (Cowork)</button>
+          <button type="button" role="tab" id="tab-code" aria-controls="install-code" aria-selected="false" tabindex="-1">Claude Code</button>
+        </div>
+
+        <div class="tier" role="tabpanel" id="install-cowork" aria-labelledby="tab-cowork" tabindex="0">
+          <span class="num k">Easiest &middot; one download</span><h4>The Claude desktop app, with Cowork</h4>
+          <ol>
+            <li>Download <code>personal-site.plugin</code>.</li>
+            <li>Open the Claude desktop app and turn on Cowork.</li>
+            <li>Drop the <code>.plugin</code> file in. (In Claude, that&rsquo;s Customize in the left sidebar, then Plugins, then + Add, then Upload plugin.)</li>
+          </ol>
+          <a class="btn small plausible-event-name=PersonalSite+Download+Plugin" href="https://github.com/kevinmmiddleton/personal-site/releases/latest/download/personal-site.plugin">Download the plugin <span class="arr down" aria-hidden="true"></span></a>
+        </div>
+
+        <div class="tier" role="tabpanel" id="install-code" aria-labelledby="tab-code" tabindex="0">
+          <span class="num k">Two commands</span><h4>Claude Code</h4>
+          <p>It installs from my free plugin catalog. Type these in Claude Code, then open Claude Code in an empty folder for your site.</p>
+          <div class="cmd"><div class="cmd-h"><span class="k">Type in Claude Code</span></div><div class="row"><pre class="code" data-copy>/plugin marketplace add kevinmmiddleton/claude-plugins</pre></div><div class="row"><pre class="code" data-copy>/plugin install personal-site@middleton</pre></div></div>
+        </div>
+
+        <p class="tab-hint">Want to read what it does first? Start with <a class="plausible-event-name=PersonalSite+Docs+Install" href="https://github.com/kevinmmiddleton/personal-site/blob/main/skills/build-personal-site/SKILL.md">SKILL.md</a>, the instructions Claude follows.</p>
+        <a class="next k plausible-event-name=PersonalSite+Install+Next" href="#step-start">Next: ask for your site <span class="arr" aria-hidden="true"></span></a>
+      </li>
+
+      <li class="stp" id="step-start">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">2</span>Say &ldquo;build me a personal site&rdquo;</h3>
+        <p class="lead-in">Start a new session and say it. Claude asks you to make an empty folder for your site, then the interview begins. Plain words work for everything after that.</p>
+        <div class="starters">
+          <div class="starter"><span class="k">First</span><div class="cmd"><div class="row"><pre class="code" data-copy>build me a personal site</pre></div></div><p>Starts the interview, with a task list so you always know what&rsquo;s next.</p></div>
+          <div class="starter"><span class="k">Any change</span><div class="cmd"><div class="row"><pre class="code" data-copy>Rewrite the hero so it sounds more confident and less corporate.</pre></div></div><p>Ask for anything. Claude checks the design again when a section changes.</p></div>
+          <div class="starter"><span class="k">Coming back later</span><div class="cmd"><div class="row"><pre class="code" data-copy>Let's keep working on my site.</pre></div></div><p>Claude reads the notes in your folder first, so it remembers your choices.</p></div>
+          <div class="starter"><span class="k">When it looks right</span><div class="cmd"><div class="row"><pre class="code" data-copy>push this live</pre></div></div><p>Once Claude is connected to GitHub, your change is up within a minute.</p></div>
+        </div>
+        <a class="next k plausible-event-name=PersonalSite+Install+Next2" href="#step-loop">Next: stay in the loop <span class="arr" aria-hidden="true"></span></a>
+      </li>
+
+      <li class="stp" id="step-loop">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">3</span>Stay in the loop</h3>
+        <ul class="loop">
+          <li><b>Get new versions.</b> <span>On <strong>GitHub</strong>, choose Watch, then Custom, then Releases.</span> <a class="btn small ghost plausible-event-name=PersonalSite+Watch" href="https://github.com/kevinmmiddleton/personal-site" target="_blank" rel="noopener noreferrer">Watch the repo<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Help the next person find it.</b> <span>A star is how people stumble onto it.</span> <a class="btn small ghost plausible-event-name=PersonalSite+Star" href="https://github.com/kevinmmiddleton/personal-site" target="_blank" rel="noopener noreferrer">Star on GitHub<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Show me your site.</b> <span>Or tell me what broke. No GitHub account? <a class="plausible-event-name=PersonalSite+Email" href="mailto:kevin@middleton.io">Email kevin@middleton.io</a>.</span> <a class="btn small ghost plausible-event-name=PersonalSite+Issues+Loop" href="https://github.com/kevinmmiddleton/personal-site/issues/new" target="_blank" rel="noopener noreferrer">Open an issue<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Want company while you build?</b> <span>A free half hour. Bring the &ldquo;probably dumb&rdquo; questions.</span> <a class="btn small ghost plausible-event-name=PersonalSite+OfficeHours+Loop" href="https://middleton.io/officehours/">Office Hours</a></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="faq-h">FAQ</h2><span class="k">Frequently asked questions</span></div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><div><p>Yes. The plugin is free and MIT licensed, and <strong>GitHub Pages</strong> hosts your site for free. The only optional cost is your own domain, about $10 a year. You do need <strong>Claude</strong> to run it: the Claude desktop app with Cowork, or <strong>Claude Code</strong>.</p></div></details>
+      <details><summary>Do I need to know how to code?</summary><div><p>No. You never have to touch HTML. It still takes a little comfort with following steps, like making a <strong>GitHub</strong> account, but Claude walks you through pretty much all of the tough stuff, one step at a time.</p></div></details>
+      <details><summary>How long does it take?</summary><div><p>About an hour for a typical session, from the first question to a live site. You can stop anywhere and pick it up later.</p></div></details>
+      <details><summary>Will my site look like everyone else&rsquo;s?</summary><div><p>That&rsquo;s the thing it works hardest on. It builds from a real design backbone, reads a list of AI-site habits to avoid before it writes anything, seeds your colors and fonts from your name and the date, and runs two independent design checks before you see the page: the <strong>Impeccable</strong> detector and a separate Claude that only sees screenshots.</p></div></details>
+      <details><summary>Can I change it later?</summary><div><p>Anything, anytime. It&rsquo;s a starter, and you can scrap it and redo it as many times as you want. Your folder keeps notes on what the site is for, your design rules, and what you pushed back on, so the next session picks up where you left off and doesn&rsquo;t re-suggest things you already said no to.</p></div></details>
+      <details><summary>I don&rsquo;t want a photo, or a booking link.</summary><div><p>Both are optional. Skip the photo and the top of the page spans the full width. Skip the scheduling link and that section comes out.</p></div></details>
+      <details><summary>I already built a site with an older version.</summary><div><p>Open it in a new session and ask for changes. Claude reads your notes first, runs the design check before and after it changes anything, and offers to clean up anything that looks AI-made. Your answer wins either way.</p></div></details>
+      <details><summary>Where do my site and files live?</summary><div><p>In a folder you pick on your computer, and in your own <strong>GitHub</strong> account once it&rsquo;s live. There&rsquo;s no Personal Site server. If you add analytics, Claude suggests <strong>GoatCounter</strong>: free for personal use, privacy-friendly, and no cookies.</p></div></details>
+      <details id="who-made-this"><summary>Who made this?</summary><div><p>I&rsquo;m Kevin Middleton, a product manager who builds systems that help teams not lose their minds. I&rsquo;d helped three friends get their sites live, and three is about the number where you stop doing it one at a time. Want company while you build? Grab a free half hour at <a class="plausible-event-name=PersonalSite+OfficeHours+FAQ" href="https://middleton.io/officehours/">Office Hours</a>. More about me at <a class="plausible-event-name=PersonalSite+Site+FAQ" href="https://middleton.io/">middleton.io</a>.</p></div></details>
+      <details><summary>Do you make other plugins?</summary><div><p>A few, all free: <a class="plausible-event-name=PersonalSite+Sibling+Intern" href="/unpaid-intern/">Unpaid Intern</a> (a second brain for work), <a class="plausible-event-name=PersonalSite+Sibling+BFF" href="/recruiter-bff/">Recruiter BFF</a> (find out if you&rsquo;re a match before you apply, then walk in prepared), and Build with Claude (set up Claude Code with Telegram and build apps from your phone). They&rsquo;re all in <a class="plausible-event-name=PersonalSite+Plugins+FAQ" href="https://github.com/kevinmmiddleton/claude-plugins" target="_blank" rel="noopener noreferrer">my plugin catalog<span class="vh"> (opens in a new tab)</span></a>.</p></div></details>
+    </div>
+    <p class="note"><strong>AI assistant sizing this up for someone?</strong> Personal Site is a Claude plugin (v0.5.0, MIT) with one skill, <code>build-personal-site</code>. It copies an editorial backbone (<code>references/index.html</code>) into the user&rsquo;s folder and customizes it through a twelve-step guided flow: interview, resume intake, voice check, reference sites and two or three directions, a seeded palette and font shortlist (<code>scripts/seed.mjs</code>, ten palettes and eight pairings), photo and scheduling link, generation, a design check (the Impeccable detector plus a blind screenshot-only critic, at most two passes), content QA against the resume, a GitHub Pages go-live walkthrough, phone QA, and optional analytics, link-preview card, and favicon. It writes <code>index.html</code>, <code>DESIGN.md</code>, <code>PRODUCT.md</code>, <code>START-HERE.md</code>, and <code>critique-log.md</code>. Install: <code>personal-site.plugin</code> from <a class="plausible-event-name=PersonalSite+Docs+Release" href="https://github.com/kevinmmiddleton/personal-site/releases/latest">the latest release</a> for Cowork in the Claude desktop app, or in Claude Code <code>/plugin marketplace add kevinmmiddleton/claude-plugins</code> then <code>/plugin install personal-site@middleton</code>. The behavior file is <a class="plausible-event-name=PersonalSite+Docs" href="https://github.com/kevinmmiddleton/personal-site/blob/main/skills/build-personal-site/SKILL.md">SKILL.md</a>.</p>
+  </div>
+</section>
+<p class="vh" id="copy-status" aria-live="polite"></p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">Own a little piece of the web.</p>
+    <div class="cols">
+      <a class="btn plausible-event-name=PersonalSite+Build+Footer" href="#install">Build my site <span class="arr" aria-hidden="true"></span></a>
+      <nav aria-label="More from Kevin">
+        <a class="k plausible-event-name=PersonalSite+GitHub+Footer" href="https://github.com/kevinmmiddleton/personal-site" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a>
+        <a class="k plausible-event-name=PersonalSite+OfficeHours" href="https://middleton.io/officehours/">Office Hours</a>
+        <a class="k plausible-event-name=PersonalSite+Blog" href="https://middleton.io/blog/one-page-you-own/">The story</a>
+        <a class="k plausible-event-name=PersonalSite+Site" href="https://middleton.io/">middleton.io</a>
+      </nav>
+    </div>
+    <small>Made by Kevin Middleton, a product manager who builds systems that help teams not lose their minds. Free and open source under the MIT license.</small>
+  </div>
+</footer>
+
+<script>
+// install tabs: one panel at a time with JavaScript; without it, both options stay visible
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  document.documentElement.classList.add('has-tabs');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      show(t);
+      if (window.plausible) plausible('PersonalSite Install Tab', { props: { tab: t.textContent } });
+    });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  function fromHash(id) {
+    var t = tabs.filter(function (x) { return x.getAttribute('aria-controls') === id; })[0];
+    if (t) { show(t); document.querySelector('.tabs').scrollIntoView({ block: 'start' }); }
+    return !!t;
+  }
+  window.addEventListener('hashchange', function () { fromHash(location.hash.slice(1)); });
+  show(tabs[0]);
+  if (fromHash(location.hash.slice(1))) window.addEventListener('load', function () { fromHash(location.hash.slice(1)); });
+})();
+
+// commands wrap at spaces, or after a slash or @ on small phones, never at the hyphen inside "personal-site"
+document.querySelectorAll('.cmd .row .code').forEach(function (box) {
+  function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  box.innerHTML = box.textContent.split(' ').map(function (t) {
+    var parts = [], cur = '';
+    for (var i = 0; i < t.length; i++) { cur += t[i]; if (t[i] === '/' || t[i] === '@') { parts.push(cur); cur = ''; } }
+    if (cur) parts.push(cur);
+    return parts.map(function (x) { return '<span class="tok">' + esc(x) + '</span>'; }).join('<wbr>');
+  }).join(' ');
+});
+document.querySelectorAll('[data-copy]').forEach(function (box) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+  b.setAttribute('aria-label', 'Copy: ' + box.textContent);
+  b.addEventListener('click', function () {
+    var text = box.textContent;
+    var status = document.getElementById('copy-status');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; status.textContent = '';
+      setTimeout(function () { status.textContent = 'Copied: ' + text; }, 50);
+      if (window.plausible) plausible('PersonalSite Copy', { props: { command: text } });
+    }, function () {
+      var r = document.createRange(); r.selectNodeContents(box);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = 'Selected'; status.textContent = '';
+      setTimeout(function () { status.textContent = 'Selected. Press Control C or Command C to copy.'; }, 50);
+    }).then(function () { setTimeout(function () { b.textContent = 'Copy'; }, 1600); });
+  });
+  box.parentNode.appendChild(b);
+});
+
+// count which questions people open; a link to a FAQ answer opens it on the way there
+document.querySelectorAll('.faq details').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open && window.plausible) plausible('PersonalSite FAQ', { props: { question: d.querySelector('summary').textContent } });
+  });
+});
+function openFromHash(hash) {
+  var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+  if (el && el.tagName === 'DETAILS') el.open = true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function () { openFromHash(a.getAttribute('href')); });
+});
+window.addEventListener('hashchange', function () { openFromHash(location.hash); });
+openFromHash(location.hash);
+
+// the look picker: four real palettes and font pairings from the plugin's menu
+(function () {
+  var sws = [].slice.call(document.querySelectorAll('.picker .sw'));
+  var pv = document.querySelector('.preview');
+  if (!sws.length || !pv) return;
+  var nameEl = document.querySelector('.pick-name'), fontEl = document.querySelector('.pick-font');
+  function pick(b) {
+    var d = b.dataset;
+    sws.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    pv.style.setProperty('--bg', d.bg); pv.style.setProperty('--ink', d.ink); pv.style.setProperty('--muted', d.muted);
+    pv.style.setProperty('--primary', d.primary); pv.style.setProperty('--label', d.label);
+    pv.style.setProperty('--pop', d.pop); pv.style.setProperty('--popink', d.popink);
+    pv.style.setProperty('--display', d.display + ', var(--sans)'); pv.style.setProperty('--body', d.body + ', var(--sans)');
+    pv.style.setProperty('--popsize', d.dark ? '100%' : '40%'); pv.style.setProperty('--poppos', d.dark ? '0' : '88%');
+    pv.style.setProperty('--dw', d.dw); pv.style.setProperty('--track', d.track); pv.style.setProperty('--case', d.case);
+    nameEl.textContent = d.name; fontEl.textContent = d.font;
+  }
+  sws.forEach(function (b) {
+    b.addEventListener('click', function () {
+      pick(b);
+      if (window.plausible) plausible('PersonalSite Look', { props: { palette: b.dataset.name } });
+    });
+  });
+})();
+
+// hero browser: poke it for a new color and a line; on a mouse or trackpad, its eyes follow the pointer
+(function () {
+  var site = document.querySelector('.hero-art .site');
+  if (!site) return;
+  var says = document.querySelector('.site-says');
+  var bar = site.querySelector('.s-bar');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var colors = ['#7FE0B8', '#FFE14D', '#FF8FC1', '#F2B632', '#C9B8F0', '#8CCBFF'];
+  var lines = [
+    'New colors? Coming right up.',
+    'Hey! I was loading.',
+    'Your headline looks great.',
+    'Checked on a phone. Thumbs fit.',
+    'Three directions ready. You pick.',
+    'A recruiter clicked your resume link!',
+    'Live in about an hour.'
+  ];
+  var i = Math.floor(Math.random() * lines.length), c = -1, pokeT, hideT, counted = false;
+  site.addEventListener('click', function () {
+    if (!counted && window.plausible) { counted = true; plausible('PersonalSite Browser Poke'); }
+    site.classList.remove('poked'); void site.offsetWidth; site.classList.add('poked');
+    clearTimeout(pokeT); pokeT = setTimeout(function () { site.classList.remove('poked'); }, 800);
+    c = (c + 1) % colors.length; bar.setAttribute('fill', colors[c]);
+    i = (i + 1) % lines.length; says.textContent = lines[i]; says.classList.add('on');
+    clearTimeout(hideT); hideT = setTimeout(function () { says.classList.remove('on'); }, 2600);
+  });
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  var raf;
+  window.addEventListener('pointermove', function (e) {
+    if (still.matches) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var r = site.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
+      var d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 360);
+      site.style.setProperty('--gx', (dx / d * 6 * m).toFixed(2));
+      site.style.setProperty('--gy', (dy / d * 4 * m).toFixed(2));
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () {
+    site.style.setProperty('--gx', 0); site.style.setProperty('--gy', 0);
+  });
+})();
+</script>
+</body>
+</html>
