@@ -510,3 +510,72 @@ Serves 1 generously. Double everything for 2.
 5. Hot bouillon a ladle at a time, about 80g per addition, stirring. Wait until each is nearly absorbed before the next. 13 to 15 minutes total. Stop while the pan still looks loose.
 6. Off the heat: spinach, then parmesan, butter and lemon. Stir until the spinach wilts.
 7. Slice the chicken against the grain, lay it over, pancetta scattered last.
+
+# Tex-Mex Shaved Beef with Garlic Parsley Potatoes
+
+---
+cuisine: Tex-Mex
+calories: 770
+prep_time: 5 min
+cook_time: 25 min
+total_time: 30 min
+tags: beef, main, weeknight
+servings: 2
+protein: 56
+carbs: 60
+fat: 34
+photo: https://middleton.io/recipes/images/texmex-shaved-beef-wide.jpg
+photo_square: https://middleton.io/recipes/images/texmex-shaved-beef.jpg
+notes: Two fast batches in a very hot pan is the whole technique. Crowd the skillet and the beef steams. Pat the beef dry; that matters more than the spices. The cauliflower rice goes in dry so it sheds water, which keeps the bowl from going soupy. Microwaving the potatoes first gets them fluffy in 20 minutes instead of 35. A gram of black pepper on the potatoes is a free upgrade. About 9g fiber and 1,300mg sodium per serving.
+---
+
+Shaved steak seared hot and fast, cauliflower rice dried out in the beef fat, spinach wilted in, and roasted potatoes and blistered cherry tomatoes folded through at the end. One sheet pan, one skillet, one bowl.
+
+## Ingredients
+
+### Beef
+- 472g shaved beef steak
+- 5g neutral oil
+
+### Beef rub (spice bowl 1)
+- 4g cumin
+- 3g chili powder
+- 3g granulated garlic
+- 3g kosher salt
+- 2g smoked paprika
+- 2g onion powder
+- 2g dried oregano
+- 1g cayenne
+
+### Potatoes
+- 454g baby potatoes
+- 15g neutral oil
+
+### Potato seasoning (spice bowl 2)
+- 4g granulated garlic
+- 3g kosher salt
+- 2g dried parsley
+- 2g onion powder
+
+### Tomatoes
+- 300g cherry tomatoes
+- 5g neutral oil
+- 1g kosher salt
+- Black pepper
+
+### Skillet
+- 300g cauliflower rice
+- 150g spinach
+- 15g lime juice
+
+## Instructions
+
+1. Oven to 425F. Microwave the potatoes 6 minutes, then let them stand 1 minute.
+2. Tip them onto a sheet pan, toss with the 15g oil and spice bowl 2, and spread them in a single layer. Roast 20 minutes.
+3. With 8 minutes left, toss the tomatoes with their oil, salt and pepper and add them to their own corner of the same pan. They only need 12 minutes.
+4. Pat the beef thoroughly dry and toss it with spice bowl 1.
+5. 5g oil in a wide skillet over high heat, properly preheated. Half the beef in, 90 seconds, undisturbed. Out to a plate. Second half the same. Out.
+6. Cauliflower rice straight into the same pan, nothing added. 5 to 6 minutes, stirring now and then.
+7. Spinach in, 90 seconds, just until it collapses.
+8. Heat off. Beef and any plate juices back into the skillet, lime over the top.
+9. Potatoes and tomatoes in. Fold gently, two or three passes, enough to coat the potatoes in the spiced fat without breaking the tomatoes. Serve straight away.
