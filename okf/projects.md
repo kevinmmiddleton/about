@@ -36,10 +36,6 @@ https://shortlist.middleton.io/
 An RSS reader that respects your attention. No algorithm, no AI summarization, just feeds the user controls, with sync, muting and boosting, and article sharing.
 https://quietfeed.com
 
-## Job Search Agent
-Open-source Claude Code plugin that turns Claude into a job-search assistant: scans, tracks, and builds interview guides. The accessible version of the system in his [Personal OS](personal-os.md).
-https://github.com/kevinmmiddleton/job-search-agent
-
 ## Personal Site (plugin)
 Open-source Claude plugin that builds a distinctive personal website through a guided interview. No HTML required.
 https://github.com/kevinmmiddleton/personal-site
