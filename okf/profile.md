@@ -1,28 +1,32 @@
 ---
 type: Profile
 title: Kevin Middleton
-description: Senior Product Manager and Full Stack PM with 13 years building platforms, internal tools, and AI-driven workflows for enterprise and consumer SaaS products. Ships working software with AI without being an engineer.
+description: Senior Product Manager with 13 years building platforms, internal tools, integrations, and AI-driven workflows for enterprise and consumer SaaS products. Ships working software with AI without being an engineer.
 resource: https://middleton.io
 tags: [profile, product-manager, building-with-ai, new-york]
 generated:
   by: human:kevin-middleton
-  at: 2026-08-18T00:00:00Z
+  at: 2026-11-28T00:00:00Z
 verified:
   - by: human:kevin-middleton
-    at: 2026-08-18T00:00:00Z
+    at: 2026-11-28T00:00:00Z
 status: stable
 stale_after: 2027-02-17
 ---
 
 # Kevin Middleton
 
-**Role:** Senior Product Manager / Full Stack Product Manager
+**Role:** Senior Product Manager
 **Location:** New York, NY, USA
 **Education:** Virginia Tech
 
 ## Summary
 
 Kevin Middleton is a hands-on product leader with 13 years building platforms, internal tools, and AI-driven workflows across enterprise and consumer SaaS. He works across people, process, and product: running meetings, digging into data, building prototypes, and turning complex problems into maintainable systems teams can own.
+
+## Now
+
+Since December 2025, through [Middleton & Co.](https://middleton.io/enablement/), he has helped people and small teams get started with AI on their real work, with a person approving anything that matters. Client work includes a Claude content engine that Triplified's team now runs on its own. He's open to senior product roles in platforms, internal tools, integrations, and AI. Reach him at kevin@middleton.io.
 
 ## Builds with AI
 

@@ -2,6 +2,16 @@
 
 Chronological record of changes to this bundle, newest first.
 
+## 2026-11-28: positioning refresh
+
+- Positioning refresh: title, years, Middleton & Co.
+- `profile.md`: description and Role now "Senior Product Manager" to match the
+  resume; added a "Now" section on Middleton & Co. (Dec 2025 to present);
+  `generated.at` and `verified.at` set to 2026-11-28.
+- `projects.md`: added Middleton & Co., Unpaid Intern, Recruiter BFF, and
+  Shortlist.
+- `index.md`: last reviewed 2026-11-28.
+
 ## 2026-08-18 — migrated to OKF v0.2
 
 - Replaced `timestamp` with `generated` (`by` + ISO 8601 `at`) on all ten

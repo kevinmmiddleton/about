@@ -16,6 +16,22 @@ stale_after: 2027-06-30
 
 # Personal Projects
 
+## Middleton & Co.
+AI enablement and product consulting for people and small teams, since December 2025. A person approves anything that matters. Client work includes a Claude content engine that Triplified's team now runs on its own.
+https://middleton.io/enablement/
+
+## Unpaid Intern
+Free, open-source second brain for work in Claude and Codex.
+https://middleton.io/unpaid-intern/
+
+## Recruiter BFF
+Free job search plugin. Checks fit before you apply and builds an interview guide from your own background.
+https://middleton.io/recruiter-bff/
+
+## Shortlist
+A short list of good jobs, twice a day. Invite only.
+https://shortlist.middleton.io/
+
 ## QuietFeed
 An RSS reader that respects your attention. No algorithm, no AI summarization, just feeds the user controls, with sync, muting and boosting, and article sharing.
 https://quietfeed.com

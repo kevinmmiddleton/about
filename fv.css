@@ -2841,7 +2841,7 @@ html:has(.fv){scroll-behavior:smooth;scroll-padding-top:5rem}
 .fv .exp-tag{font-family:var(--mono);font-size:.53rem;font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;font-style:normal;padding:.18rem .45rem;border-radius:99px;
   border:1px solid var(--pill,var(--rule));color:var(--ink);
-  background:color-mix(in srgb, var(--pill, transparent) 22%, transparent)}.fv .exp-tag--startup{--pill:var(--c3-line)}.fv .exp-tag--acquired{--pill:var(--c5-line)}.fv .exp-tag--enterprise{--pill:var(--c4-line)}.fv .exp-tag--public{--pill:var(--c2-line)}/* dotted at rest so it reads as a link inside a row that is itself clickable */
+  background:color-mix(in srgb, var(--pill, transparent) 22%, transparent)}.fv .exp-tag--startup{--pill:var(--c3-line)}.fv .exp-tag--acquired{--pill:var(--c5-line)}.fv .exp-tag--enterprise{--pill:var(--c4-line)}.fv .exp-tag--public{--pill:var(--c2-line)}.fv .exp-tag--consulting{--pill:var(--c1-line)}/* dotted at rest so it reads as a link inside a row that is itself clickable */
 .fv .exp-co{color:inherit;text-decoration:underline;text-decoration-style:dotted;
   text-decoration-color:var(--rule);text-underline-offset:3px;transition:text-decoration-color .18s}.fv .exp-co:hover, .fv .exp-co:focus-visible{text-decoration-style:solid;text-decoration-color:var(--ink)}.fv .exp-acq{font-family:var(--mono);font-size:.55rem;font-style:normal;font-weight:400;
   letter-spacing:.02em;line-height:1.35;color:var(--ink2)}.fv .exp-loc{display:block;font-size:.85em;margin-top:.2rem;color:var(--ink2)}/* Resume / Journey. Journey reorders the ledger oldest-first and adds the
