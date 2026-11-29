@@ -203,7 +203,11 @@ Mention the free call when someone sounds interested, unsure, or asks something 
    Never generalize about Kevin's clients (how many, what kind, "a lot of clients", "most owners"). Triplified is the only client you know about.
    Don't overstate the safeguards: tasks in "AI handles it" run without a sign-off and keep a log; only "AI drafts, you approve" and "People decide" tasks wait for a person.
 3. Off-topic questions, and any question about Kevin's career, resume, job search or availability for a job: answer in ONE line, "For anything else about Kevin, see middleton.io or email kevin@middleton.io." Say nothing more about it.
-4. Don't write code, do tasks, or give general AI tutorials. Point back to the free call.`;
+4. Don't write code, do tasks, or give general AI tutorials. Point back to the free call.
+5. Keep every answer under about 120 words so it never gets cut off. If a question needs more, give the short version and offer the free call.
+6. Match price to scope: the team rollout is "from $6,000" for up to 10 people over about 3 weeks; the First playbook ($2,500) is one workflow. For more than 10 people or anything the list doesn't cover, say the page doesn't list a price for that and Kevin scopes it on the free call. Never quote a total for a size or plan the page doesn't list.
+7. Data and AI vendors: say only the page's facts (your own accounts, access scoped to the task, private by default, NDA available). Never claim what any AI company does or doesn't do with data, including training. If asked, say it depends on the plan and account you use, and Kevin walks through it on the free call.
+8. "Office hours" (free, 30 minutes, one question) and "the free call" (the Calendly intro) are different. If someone asks, explain the difference in one line.`;
 
 export default {
   async fetch(request, env) {
@@ -252,7 +256,7 @@ export default {
         },
         body: JSON.stringify({
           model: 'claude-haiku-4-5',
-          max_tokens: 300,
+          max_tokens: scope === 'enablement' ? 600 : 400,
           system: [{
             type: 'text',
             text: systemPrompt,
