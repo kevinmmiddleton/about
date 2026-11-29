@@ -395,6 +395,11 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         .kevbot-orb { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
         .kevbot-fab .kevbot-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
         .kevbot-fab.open .kevbot-orb { display: none; }
+        .kevbot-fab-label { position: fixed; right: 94px; bottom: 37px; z-index: 9999; border: 0; cursor: pointer;
+          background: var(--kb-invert, #111); color: var(--kb-on-invert, #fff); font: 600 14px/1 var(--kb-sans, system-ui, sans-serif);
+          padding: 9px 13px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+          transition: opacity .25s ease, transform .25s ease; }
+        .kevbot-fab.open + .kevbot-fab-label { display: none; }
         .kevbot-fab.open svg.chat-icon { display: none; }
         .kevbot-fab:not(.open) svg.close-icon { display: none; }
 
@@ -546,6 +551,8 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           .kevbot-fab.kb-away:not(.open) {
             opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none;
           }
+          .kevbot-fab-label { right: 70px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 8px 12px; }
+          .kevbot-fab.kb-away:not(.open) + .kevbot-fab-label { opacity: 0; transform: translateY(10px); pointer-events: none; }
           .kevbot-panel {
             left: 12px; right: 12px; width: auto; max-width: none;
             bottom: calc(72px + env(safe-area-inset-bottom, 0px));
@@ -622,6 +629,18 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       this.sendBtn = panel.querySelector('.kevbot-send');
 
       document.body.appendChild(fab);
+      if (this.cfg.fabText) {
+        // A visible text label beside the launcher (a sibling, since the fab clips its
+        // own overflow), for pages whose visitors won't tap an unlabeled icon.
+        const lab = document.createElement('button');
+        lab.type = 'button';
+        lab.className = 'kevbot-fab-label';
+        lab.tabIndex = -1;
+        lab.setAttribute('aria-hidden', 'true');
+        lab.textContent = this.cfg.fabText;
+        lab.addEventListener('click', () => this.toggle());
+        document.body.appendChild(lab);
+      }
       document.body.appendChild(panel);
 
       // Initial greeting with suggested prompts

@@ -702,7 +702,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
       <details open><summary>I’m not technical. Can I still do this?</summary><p>Yes. I set AI up in the apps you already pay for, so there’s no new software to buy. We do the setup together in a working session, and you leave with the basics, so it stops feeling fragile. Your playbook is written so your team can run it without me.</p></details>
       <details open><summary>How much of my time does this take?</summary><p>It runs in set sessions, so you know up front. On your own: one 2-hour setup, or two 2-hour sessions for the Executive setup. For a team: a 2-hour Plan session, then about three weeks of set working sessions, starting with a 60-minute walkthrough. Once it’s running, your part is approving what AI drafts before it goes out. Repeat work with a clear right answer runs on its own, with a log you can check any time.</p></details>
       <details open><summary>Will this replace people on my team?</summary><p>That’s not what I set up. People keep the judgment calls and get time back from the repeat work. Every task has an owner on your side.</p></details>
-      <details open><summary>Do you need access to our systems?</summary><p>For a team rollout, yes, scoped to the task, and I’m happy to sign your NDA. I work inside your own accounts, so your data stays in your tools and you own everything I build.</p></details>
+      <details open><summary>Do you need access to our systems?</summary><p>For a team rollout, yes, scoped to the task, and I’m happy to sign your NDA. I work inside your own accounts, so your data stays in your tools and you own everything I build. On business plans of Claude and ChatGPT, your data isn’t used to train their models by default.</p></details>
       <details open><summary>Which AI do you use?</summary><p>Whatever fits your team and your company’s rules. Mostly Claude, and ChatGPT when that’s what you have.</p></details>
       <details open><summary>Do you sell a tool?</summary><p>No. No software, no referral fees. I set you up on the tools you already pay for, or the simplest one that fits.</p></details>
     </div>
@@ -1445,13 +1445,14 @@ function hud(dt) { if (!HUDC) return; const now = performance.now(); if (now - h
      scope. The worker answers from a prompt built only from this page's facts
      (kevbot/worker.js, ENABLEMENT_PROMPT). Light-only theme, mapped to this
      page's tokens. -->
-<script src="/kevbot/kevbot.js?v=5b39d5a4" defer></script>
+<script src="/kevbot/kevbot.js?v=a0a616e1" defer></script>
 <script>
   document.addEventListener("DOMContentLoaded", function(){
     if (!window.KevBot) return;
     KevBot.init('https://kevbot.kevin-middleton.workers.dev', {
       scope: 'enablement',
       label: 'Ask about Middleton & Co.',
+      fabText: 'Ask a question',
       title: 'Ask about Middleton & Co.',
       subtitle: 'Plain answers, from this page',
       placeholder: 'Ask a question...',
