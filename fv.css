@@ -2285,6 +2285,9 @@ body.p-slides .verdict.bad .icon{color:var(--c2-text)}
 }
 @media(max-width:520px){
   .nav .mk small{display:none}
+  /* pages whose subtitle marks the city as droppable keep the title on phones */
+  .nav .mk small:has(.mk-city){display:block}
+  .nav .mk .mk-city{display:none}
 }
 
 /* --- slides: one hue per card -------------------------------------------- */

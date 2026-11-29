@@ -142,7 +142,7 @@
  * paper: oklch(99% 0.002 85) · accent: oklch(76% 0.155 75) marigold from Kevin's site and the S2 kit · display: Clash Grotesk · body: Switzer · hero: headline left, a stippled hedcut portrait right that lets go and schools into each next element on scroll · nav: signature left, four links, one button · footer: signature, legal line, three links · imagery: a hedcut portrait of Kevin, stippled from his photo · signature: the marigold sign-off stroke, lifted from the logo's underline, used as the mark of a person's approval everywhere
  * axes: light/grotesk-heavy/warm · posture: restrained, one accent used as a mark not a fill · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E2 S3 R3 V3 · weakest: E (no photographs), carried by the sheet and prices set large */
-/* waive 58: a services page has to carry five priced offers and an FAQ; FAQ answers are collapsed. waive F4: the dark-band button is the same component inverted for the dark ground. */
+/* waive 58: a services page has to carry five priced offers and an FAQ; FAQ answers are open by default (Kevin, 11/29), so the FAQ sits right under pricing where the questions come up. waive F4: the dark-band button is the same component inverted for the dark ground. */
 /* answered: ladder prices use "from" in sentence case; legal line names the DBA as filed 2026-11-18 (pending) */
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -572,6 +572,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
     <div class="hero-copy">
       <h1 class="display" id="hero-h">Get started with AI on your real work.</h1>
       <p class="lead">For you, or your whole team. I set AI up in the apps you already pay for, without breaking anything you rely on, and a person approves what goes out.</p>
+      <p class="muted hero-for">For owners and small teams who run the business on email, spreadsheets and phone calls.</p>
       <div class="actions">
         <a class="btn" href="https://middleton.io/officehours/#teams">Book a free call</a>
         <a class="text-link" href="#pricing">See prices</a>
@@ -686,6 +687,21 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
     <div class="ladder-foot"><span>No software to buy. I set you up on the tools you already pay for. Your $500 setup is credited toward a Plan session, and the Plan session is credited toward your First playbook.</span><a class="text-link" href="https://middleton.io/officehours/#teams">Book a free call</a></div>
   </div>
 </section>
+<section class="faq" aria-labelledby="faq-h">
+  <div class="container">
+    <div><h2 class="h2" id="faq-h">Questions people ask.</h2><p class="muted" style="margin-top:16px">Not here? Ask on the free call.</p></div>
+    <div>
+      <details open><summary>We’re a small, traditional business. Is this for us?</summary><p>Yes. Some of the best wins are in businesses that run on email, spreadsheets and phone calls. I start with one task you already do every week.</p></details>
+      <details open><summary>I’m not technical. Can I still do this?</summary><p>Yes. I set AI up in the apps you already pay for, so there’s no new software to buy. We do the setup together in a working session, and you leave with the basics, so it stops feeling fragile. Your playbook is written so your team can run it without me.</p></details>
+      <details open><summary>How much of my time does this take?</summary><p>It runs in set sessions, so you know up front. On your own: one 2-hour setup, or two 2-hour sessions for the Executive setup. For a team: a 2-hour Plan session, then about three weeks of set working sessions, starting with a 60-minute walkthrough. Once it’s running, your part is approving what AI drafts before it goes out. Repeat work with a clear right answer runs on its own, with a log you can check any time.</p></details>
+      <details open><summary>Will this replace people on my team?</summary><p>That’s not what I set up. People keep the judgment calls and get time back from the repeat work. Every task has an owner on your side.</p></details>
+      <details open><summary>Do you need access to our systems?</summary><p>For a team rollout, yes, scoped to the task, and I’m happy to sign your NDA. I work inside your own accounts, so your data stays in your tools and you own everything I build.</p></details>
+      <details open><summary>Which AI do you use?</summary><p>Whatever fits your team and your company’s rules. Mostly Claude, and ChatGPT when that’s what you have.</p></details>
+      <details open><summary>Do you sell a tool?</summary><p>No. No software, no referral fees. I set you up on the tools you already pay for, or the simplest one that fits.</p></details>
+    </div>
+  </div>
+</section>
+
 
 <section id="work" aria-labelledby="work-h">
   <div class="container">
@@ -793,18 +809,6 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
   </div>
 </section>
 
-<section class="faq" aria-labelledby="faq-h">
-  <div class="container">
-    <div><h2 class="h2" id="faq-h">Questions people ask.</h2><p class="muted" style="margin-top:16px">Not here? Ask on the free call.</p></div>
-    <div>
-      <details><summary>We’re a small, traditional business. Is this for us?</summary><p>Yes. Some of the best wins are in businesses that run on email, spreadsheets and phone calls. I start with one task you already do every week.</p></details>
-      <details><summary>Will this replace people on my team?</summary><p>That’s not what I set up. People keep the judgment calls and get time back from the repeat work. Every task has an owner on your side.</p></details>
-      <details><summary>Do you need access to our systems?</summary><p>For a team rollout, yes, scoped to the task, and I’m happy to sign your NDA. I work inside your own accounts, so your data stays in your tools and you own everything I build.</p></details>
-      <details><summary>Which AI do you use?</summary><p>Whatever fits your team and your company’s rules. Mostly Claude, and ChatGPT when that’s what you have.</p></details>
-      <details><summary>Do you sell a tool?</summary><p>No. No software, no referral fees. I set you up on the tools you already pay for, or the simplest one that fits.</p></details>
-    </div>
-  </div>
-</section>
 
 <section class="on-dark close" aria-labelledby="close-h">
   <div class="container">

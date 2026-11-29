@@ -268,6 +268,27 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       this.injectStyles();
       this.createWidget();
       this.bindEvents();
+      this.phoneReveal();
+    },
+
+    /* Phones only: keep the launcher off the first screen (the hero and nav
+       already carry the calls to action) and off the last screen (footer
+       links sit at the bottom right). It shows while reading in between. */
+    phoneReveal: function() {
+      var fab = this.fab, mq = window.matchMedia && matchMedia('(max-width: 768px)');
+      if (!fab || !mq) return;
+      var tick = false;
+      var update = function() {
+        tick = false;
+        if (!mq.matches) { fab.classList.remove('kb-away'); return; }
+        var y = window.scrollY, vh = window.innerHeight;
+        var end = document.documentElement.scrollHeight - vh;
+        fab.classList.toggle('kb-away', y < vh * 0.6 || y > end - vh * 0.5);
+      };
+      var queue = function() { if (!tick) { tick = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      update();
     },
 
     injectStyles: function() {
@@ -503,9 +524,29 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           .kevbot-msg.typing span { animation: none; }
           .kevbot-fab:hover, .kevbot-send:hover:not(:disabled) { transform: none; }
         }
-        /* pre-existing product decision: no KevBot below 768px */
+        /* Phones. This used to be display:none below 768px (an early
+           product decision; the 60px orb and 380x500 panel were sized for
+           desktop and sat on top of the reading column). Now: a smaller
+           launcher that stays out of the first screen and the footer
+           (kb-away, set by phoneReveal), clears the browser's bottom bar via
+           the safe-area inset, and a panel that spans the width above it. */
         @media (max-width: 768px) {
-          .kevbot-fab, .kevbot-panel { display: none !important; }
+          .kevbot-fab {
+            width: 48px; height: 48px; right: 12px;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            transition: transform .2s ease, box-shadow .45s ease, opacity .25s ease;
+          }
+          .kevbot-fab svg { width: 22px; height: 22px; }
+          .kevbot-fab.kb-away:not(.open) {
+            opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none;
+          }
+          .kevbot-panel {
+            left: 12px; right: 12px; width: auto; max-width: none;
+            bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+            height: min(500px, calc(100dvh - 140px));
+          }
+          /* iOS zooms the page into any input under 16px on focus */
+          .kevbot-input { font-size: 16px; }
         }
       `;
       const styleEl = document.createElement('style');
