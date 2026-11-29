@@ -263,8 +263,14 @@ return { create: function(host, opts){ return Orb(host, opts); } };
     isOpen: false,
     history: [],
 
-    init: function(workerUrl) {
+    /* cfg is optional; with no cfg KevBot behaves exactly as before.
+       { scope, label, title, subtitle, placeholder, greeting,
+         prompts: [..], followUps: [..], theme: { '--kb-ink': '...', ... } }
+       theme values are set inline on the button and panel, so they win over
+       both the light and the dark token blocks (for light-only pages). */
+    init: function(workerUrl, cfg) {
       this.workerUrl = workerUrl;
+      this.cfg = cfg || {};
       this.injectStyles();
       this.createWidget();
       this.bindEvents();
@@ -558,7 +564,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       // Floating action button
       const fab = document.createElement('button');
       fab.className = 'kevbot-fab';
-      fab.setAttribute('aria-label', 'Chat with KevBot');
+      fab.setAttribute('aria-label', this.cfg.label || 'Chat with KevBot');
       fab.innerHTML = `
         <span class="kevbot-orb"></span>
         <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
@@ -580,19 +586,30 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         <div class="kevbot-header">
           <div class="kevbot-avatar"></div>
           <div>
-            <div class="kevbot-title">KevBot</div>
-            <div class="kevbot-subtitle">Ask me about Kevin!</div>
+            <div class="kevbot-title"></div>
+            <div class="kevbot-subtitle"></div>
           </div>
         </div>
         <div class="kevbot-messages"></div>
         <div class="kevbot-input-area">
-          <input type="text" class="kevbot-input" placeholder="Ask me about Kevin..." maxlength="500">
+          <input type="text" class="kevbot-input" maxlength="500">
           <button class="kevbot-send" aria-label="Send message">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
         </div>
       `;
       this.panel = panel;
+      panel.querySelector('.kevbot-title').textContent = this.cfg.title || 'KevBot';
+      panel.querySelector('.kevbot-subtitle').textContent = this.cfg.subtitle || 'Ask me about Kevin!';
+      var inputEl = panel.querySelector('.kevbot-input');
+      inputEl.placeholder = this.cfg.placeholder || 'Ask me about Kevin...';
+      inputEl.setAttribute('aria-label', this.cfg.placeholder || 'Ask me about Kevin');
+      if (this.cfg.theme) {
+        Object.keys(this.cfg.theme).forEach(function(k) {
+          fab.style.setProperty(k, this.cfg.theme[k]);
+          panel.style.setProperty(k, this.cfg.theme[k]);
+        }, this);
+      }
 
       // Header mark: the same orb, smaller. Falls back to the emoji.
       var avatar = panel.querySelector('.kevbot-avatar');
@@ -608,14 +625,22 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       document.body.appendChild(panel);
 
       // Initial greeting with suggested prompts
-      this.addMessage('bot', "Hey! I'm KevBot 🤖 Ask me anything about Kevin: his experience, skills, projects, or how to get in touch!");
+      this.addMessage('bot', this.cfg.greeting || "Hey! I'm KevBot 🤖 Ask me anything about Kevin: his experience, skills, projects, or how to get in touch!");
       this.addSuggestedPrompts();
     },
 
     addSuggestedPrompts: function() {
       const prompts = document.createElement('div');
       prompts.className = 'kevbot-prompts';
-      prompts.innerHTML = `
+      if (this.cfg.prompts) {
+        this.cfg.prompts.forEach(function(text) {
+          var b = document.createElement('button');
+          b.className = 'kevbot-prompt';
+          b.dataset.prompt = text;
+          b.textContent = text;
+          prompts.appendChild(b);
+        });
+      } else prompts.innerHTML = `
         <button class="kevbot-prompt" data-prompt="What does Kevin do?">What does Kevin do?</button>
         <button class="kevbot-prompt" data-action="contact">Contact info</button>
       `;
@@ -641,7 +666,8 @@ return { create: function(host, opts){ return Orb(host, opts); } };
             // Close KevBot
             this.toggle();
           } else if (promptText) {
-            if (window.plausible) window.plausible('KevBot Prompt WhatDoesKevinDo');
+            if (window.plausible) window.plausible(this.cfg.prompts ? 'KevBot Prompt' : 'KevBot Prompt WhatDoesKevinDo',
+              this.cfg.prompts ? { props: { scope: this.cfg.scope || 'default', prompt: promptText } } : undefined);
             this.inputEl.value = promptText;
             this.send();
           }
@@ -654,7 +680,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       const existing = this.messagesEl.querySelector('.kevbot-followups');
       if (existing) existing.remove();
 
-      const followUps = [
+      const followUps = this.cfg.followUps || [
         "Tell me about his experience",
         "What are his skills?",
         "How can I contact him?"
@@ -801,7 +827,8 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             message: text,
-            history: this.history
+            history: this.history,
+            ...(this.cfg.scope ? { scope: this.cfg.scope } : {})
           }),
         });
 
