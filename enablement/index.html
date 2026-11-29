@@ -103,6 +103,16 @@
      },
      {
       "@type": "Offer",
+      "name": "Whole company rollout",
+      "description": "25 to 50 people, rolled out one team at a time.",
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": "15000",
+       "priceCurrency": "USD"
+      }
+     },
+     {
+      "@type": "Offer",
       "name": "Keep it running",
       "description": "Month to month. Questions answered within 2 business days, fixes as your apps change, and new pages added to your playbook.",
       "priceSpecification": {
@@ -300,6 +310,7 @@ section { padding-block: var(--section-gap-s); }
 .rung .per, .rung p { text-wrap: pretty; }
 .rung .per { line-height: 1.4; }
 .rung p { line-height: 1.5; }
+.rung .rung-more { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-rule); color: var(--color-ink); }
 .rung.r6 { min-height: 300px; }
 .rung .price { white-space: nowrap; }
 @media (min-width: 90rem) {
@@ -686,7 +697,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
     <div class="ladder">
       <div class="rung r3 start"><span class="name">Plan session</span><span class="price">$750</span><span class="per">2 hours, up to 8 people</span><p>You leave with a written plan: the first 3 tasks for AI, and what stays with people.</p><span class="flag">Start here</span></div>
       <div class="rung r4"><span class="name">First playbook</span><span class="price">$2,500</span><span class="per">One workflow, your $750 plan session is credited</span><p>One real workflow mapped, the agent set up in your apps, tested, and written into your playbook.</p></div>
-      <div class="rung r5"><span class="name">Team rollout</span><span class="price"><small>from</small> $6,000</span><span class="per">Up to 10 people, about 3 weeks, one team at a time</span><p>Your playbook extended across the team’s core work, tested and handed over.</p></div>
+      <div class="rung r5"><span class="name">Team rollout</span><span class="price"><small>from</small> $6,000</span><span class="per">Up to 10 people, about 3 weeks, one team at a time</span><p>Your playbook extended across the team’s core work, tested and handed over.</p><p class="rung-more">Whole company, 25 to 50 people: <strong>from $15,000</strong>, rolled out one team at a time.</p></div>
       <div class="rung r6"><span class="name">Keep it running</span><span class="price">$1,500</span><span class="per">A month, month to month</span><p>Questions answered within 2 business days, fixes as your apps change, and new pages added to your playbook.</p></div>
     </div>
     </div>
