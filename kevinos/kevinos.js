@@ -6240,7 +6240,7 @@ window.addEventListener('pagehide', () => { try { audio.pause(); } catch (e) {} 
             '  <span class="c">clear</span>     wipe the screen\n' +
             '<span class="d">Tab completes. ↑ recalls history.</span>',
         whoami: () =>
-            '<span class="a">Kevin Middleton</span>\nFull Stack Product Manager · New York\n' +
+            '<span class="a">Kevin Middleton</span>\nSenior Product Manager · New York\n' +
             '13 years across consumer, enterprise, and platform SaaS.\n' +
             'I work across people, process, and product — hands-on at every level.',
         ls: () => {
@@ -6374,7 +6374,7 @@ window.addEventListener('pagehide', () => { try { audio.pause(); } catch (e) {} 
             ['<span class="d">terminal.app — KevinOS — no framework, no build step</span>', 240],
             ['<span class="d">mounting ~/kevin …  ok</span>', 280],
             ['', 100],
-            ['<span class="a">Kevin Middleton</span> · Full Stack Product Manager · New York', 200],
+            ['<span class="a">Kevin Middleton</span> · Senior Product Manager · New York', 200],
             ['<span class="d">Type <span class="c">help</span> to begin. Tab completes.</span>', 180]
         ];
         if (reduce) { seq.forEach(s => { if (s[0]) line(s[0]); }); prompt(); return; }
@@ -7646,7 +7646,7 @@ const kosSound = (function () {
             <div>
                 <h3>Kevin Middleton</h3>
                 <div class="kos-th-handle"><b>kevinmiddleton</b><span class="kos-th-net">middleton.io</span></div>
-                <p class="kos-th-bio">Full Stack Product Manager. I make complex work feel simple.</p>
+                <p class="kos-th-bio">Senior Product Manager. I make complex work feel simple.</p>
                 <p class="kos-th-meta">New York, NY &middot; 3 followers (all cats)</p>
             </div>
             <img class="kos-th-avatar" src="${AVATAR}" alt="Kevin Middleton" data-lightbox-src="${AVATAR}" data-lightbox-title="Kevin Middleton">
