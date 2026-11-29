@@ -2901,6 +2901,8 @@ html:has(.fv){scroll-behavior:smooth;scroll-padding-top:5rem}
 .fv .rrow-tags > span:has(.arw) .arw{margin:0;vertical-align:0;flex:0 0 auto}.fv .rrow-cs{justify-self:start;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;
   text-transform:uppercase;font-weight:700;color:var(--accent-text);text-decoration:none;
   border-bottom:2px solid var(--gold-rule);padding-bottom:.12rem}.fv .rrow-cs:hover{color:var(--ink)}
+/* Several links on one row sit side by side and wrap, rather than stacking. */
+.fv .rrow-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline}
 /* ---- experience screenshots + lightbox ----
    Thumbs are 400px JPEGs (496K for all 23) standing in for 8.2MB of originals;
    the full file is only fetched when a thumb is actually opened. They live
