@@ -11,7 +11,7 @@ verified:
   - by: human:kevin-middleton
     at: 2026-11-28T00:00:00Z
 status: stable
-stale_after: 2027-02-17
+stale_after: 2027-05-28
 ---
 
 # Kevin Middleton
