@@ -3635,3 +3635,9 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
    grab, and containment keeps them competing with each other, never with
    the nav (z 500) above. */
 .fv .pgrid.desk{z-index:0}
+
+/* Phones: solid sticky bars. At .92 alpha the scrolling text showed through
+   the nav as a faint ghost (persona review, 2026-11-28). */
+@media (max-width:768px){
+  .nav,.fv .nav,body.p-case .cs-bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}

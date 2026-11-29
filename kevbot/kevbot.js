@@ -556,7 +556,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           .kevbot-panel {
             left: 12px; right: 12px; width: auto; max-width: none;
             bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-            height: min(500px, calc(100dvh - 140px));
+            height: min(460px, 58dvh);
           }
           /* iOS zooms the page into any input under 16px on focus */
           .kevbot-input { font-size: 16px; }
