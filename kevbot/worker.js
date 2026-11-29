@@ -59,7 +59,7 @@ AI enablement and product consulting for people and small teams. Kevin sets AI u
 Started as part-time Product Advisor while at HVAC.com, creating early prototypes and helping secure a $1.4M U.S. Department of Energy grant. After seed funding closed in June 2025, joined full-time as Director of Product Management. Led product strategy, engineering, and design for a compliance automation platform in the energy sector. Contributed to $10M seed funding.
 
 ### HVAC.com · Senior Product Manager, HVAC.com and Branded Sites (Feb 2024 – Jun 2025)
-Company was acquired by Trane Technologies in May 2024. Owned product strategy, UX, and growth for HVAC.com, a homeowner platform with ~2M annual visits connecting consumers to trusted HVAC dealers nationwide. Drove a ~50x conversion lift (0.1% to up to 7.3%) through interactive calculators, the QuoteScore tool, and funnel optimization.
+Company was acquired by Trane Technologies in May 2024. Owned product strategy, UX, and growth for HVAC.com, a homeowner platform with ~2M annual visits connecting consumers to trusted HVAC dealers nationwide. Drove a ~50x conversion lift (0.1% to up to 7.3%) through interactive calculators, the QuoteScore tool, and funnel optimization. Also designed and launched Trane Residential's System Recommender, grown from a Florida pilot to a national rollout as Trane's best-performing interactive experience (~20% of starters converting to a dealer lead).
 
 ### HURD AI · Co-Founder & Product Advisor (May 2023 – Sep 2023)
 Shaped early product direction for an AI-powered learning platform. Led feature design, user research, and launch execution across a Mac app and web chatbot. Launched Whisper-powered transcription, fast summarization, and structured note organization.

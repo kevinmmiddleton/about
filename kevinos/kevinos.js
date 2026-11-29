@@ -7964,7 +7964,7 @@ document.addEventListener('click', (e) => {
                 ['3.4%', 'video-driven pages, education paired with clear CTAs']],
               note: 'Peaked at 7.3, settled around 5. Both numbers are true; the second one is the honest one.' },
             { type: 'statement', kicker: 'BEYOND THE SITE', title: 'Small team, enterprise roadmap.',
-              body: 'HVAC.com insights informed Trane\'s System Recommender pilot in Florida, later expanded to NC, SC, GA, TX and AZ, and shaped 2025 planning.',
+              body: 'HVAC.com insights shaped Trane\'s System Recommender, from a Florida pilot to a national rollout, and 2025 planning.',
               note: 'Translating scrappy-site learnings into enterprise context was its own product job.' },
             { type: 'end', kicker: 'LESSONS', title: 'Test everything.\nValue first.\nBuild controls, not just features.',
               cta: 'Read the full study →',
