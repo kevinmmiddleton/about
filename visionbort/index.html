@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Visionbort: Create the Year You Want</title>
-  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
+  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1f1e1c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://middleton.io/visionbort/">
@@ -16,27 +16,27 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Visionbort: Create the Year You Want">
-  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
-  <meta property="og:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
+  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
+  <meta property="og:image" content="https://middleton.io/visionbort/og-image.png?v=20261129">
   <meta property="og:url" content="https://middleton.io/visionbort/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Visionbort: Create the Year You Want">
-  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
-  <meta name="twitter:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
+  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
+  <meta name="twitter:image" content="https://middleton.io/visionbort/og-image.png?v=20261129">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- UI: Funnel Display + Host Grotesk. Board lettering: the six faces boards
+  <!-- UI: Bricolage Grotesque + Inter, the home page's pair. Board lettering:
+       those, Funnel Display (older walls), and the five other faces boards
        already use. Noto Color Emoji makes stickers look the same on every OS. -->
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&display=swap" rel="stylesheet" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=01c741a7">
-  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:ital,wght@0,400..700;1,400..600&family=Funnel+Display:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&display=swap" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css?v=ed63ff73">
     <!-- JSON-LD -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Visionbort",
-  "description": "Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.",
+  "description": "Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.",
   "url": "https://middleton.io/visionbort/",
   "isPartOf": {
     "@type": "WebSite",
@@ -60,6 +60,15 @@
 </script>
 </head>
 <body>
+<!-- Gradients for the eye. Kept out of the display:none sprite below, where
+     some browsers refuse to paint gradients from. -->
+<svg id="vb-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vb-sclera" cx=".40" cy=".36" r=".72"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbf8f6"/><stop offset=".85" stop-color="#e6dfe6"/><stop offset="1" stop-color="#cfc6d3"/></radialGradient>
+    <radialGradient id="vb-iris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bff0ff"/><stop offset=".45" stop-color="#2BB2F5"/><stop offset=".82" stop-color="#147fc2"/><stop offset="1" stop-color="#0b4a7a"/></radialGradient>
+    <clipPath id="vb-eyeclip"><circle r="45"/></clipPath>
+  </defs>
+</svg>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-arrow-clockwise" viewBox="0 0 256 256"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol>
   <symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
@@ -86,6 +95,7 @@
   <symbol id="i-paint-roller" viewBox="0 0 256 256"><path d="M232,88H216V64a16,16,0,0,0-16-16H48A16,16,0,0,0,32,64V88H16a8,8,0,0,0,0,16H32v24a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V104h16v50L131.6,182.65A16.07,16.07,0,0,0,120,198v34a8,8,0,0,0,16,0V198l100.4-28.68A16.07,16.07,0,0,0,248,154V104A16,16,0,0,0,232,88Zm-32,40H48V64H200v64Z"/></symbol>
   <symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol>
   <symbol id="i-play" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
+  <symbol id="i-push-pin" viewBox="0 0 256 256"><path d="M235.32,81.37,174.63,20.69a16,16,0,0,0-22.63,0L98.37,74.49c-10.66-3.34-35-7.37-60.4,13.14a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33c19.64-26.1,17.75-47.32,13.19-60L235.33,104A16,16,0,0,0,235.32,81.37ZM224,92.69h0l-57.27,57.46a8,8,0,0,0-1.49,9.22c9.46,18.93-1.8,38.59-9.34,48.62L48,100.08c12.08-9.74,23.64-12.31,32.48-12.31A40.13,40.13,0,0,1,96.81,91a8,8,0,0,0,9.25-1.51L163.32,32,224,92.68Z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
   <symbol id="i-scribble" viewBox="0 0 256 256"><path d="M205.67,189.66a14.61,14.61,0,0,0,0,20.68,8,8,0,0,1-11.32,11.32,30.64,30.64,0,0,1,0-43.32l9.38-9.37A14.63,14.63,0,0,0,183,148.28L116.28,215A30.63,30.63,0,0,1,73,171.72L171.72,73A14.63,14.63,0,0,0,151,52.28L84.28,119A30.63,30.63,0,0,1,41,75.72L82.34,34.34A8,8,0,0,1,93.65,45.66L52.27,87A14.63,14.63,0,0,0,73,107.72L139.72,41A30.63,30.63,0,0,1,183,84.28L84.28,183A14.63,14.63,0,0,0,105,203.72L171.72,137A30.63,30.63,0,0,1,215,180.28Z"/></symbol>
   <symbol id="i-squares-four" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
@@ -103,13 +113,7 @@
 
   <!-- ===== Top bar ===== -->
   <header id="bar" class="chrome">
-    <a class="mark" href="https://middleton.io/visionbort/" aria-label="Visionbort">
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-        <rect x="4" y="5" width="21" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <rect x="8.5" y="9.5" width="12" height="13" fill="currentColor" opacity=".16"/>
-        <circle cx="25.5" cy="25.5" r="4.5" fill="var(--dot)" stroke="var(--stock)" stroke-width="2"/>
-      </svg>
-    </a>
+    <a class="mark" href="https://middleton.io/visionbort/" aria-label="Visionbort"><span class="eye-slot" data-eye></span></a>
     <label class="vh" for="show-title">Show title</label>
     <input id="show-title" type="text" maxlength="48" placeholder="Name your show" autocomplete="off" spellcheck="false">
 
@@ -129,6 +133,8 @@
             <span class="menu-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Ask why when I add a piece
           </button>
           <button type="button" id="opt-checkin">Monthly check-in reminder</button>
+          <button type="button" id="opt-shuffle">Shuffle the wall</button>
+          <button type="button" id="opt-tidy">Tidy into rows</button>
           <button type="button" id="opt-example">See an example show</button>
           <hr>
           <button type="button" id="opt-new" class="danger-text">Start a new wall</button>
@@ -151,11 +157,13 @@
       <div id="pieces"></div>
       <div id="labels" aria-hidden="true"></div>
       <div id="wall-empty">
+        <span class="eye-slot we-eye-slot" data-eye="we-eye"></span>
         <p class="we-kicker">An empty wall</p>
         <p class="we-line">Drop photos here, paste a cutout, or start from the dock below.</p>
       </div>
     </div>
     <div id="drop-hint" hidden><span>Drop to hang</span></div>
+    <p id="labels-empty" class="tag-hint" hidden>No wall text yet. Select a piece to give it a tag.</p>
   </main>
   <p id="piece-help" class="vh">Arrow keys move it; hold Shift to move it further. Alt with an arrow key goes to the next piece. Enter opens its wall text. Delete takes it down. Tab reaches its tools.</p>
 
@@ -163,6 +171,12 @@
        Right after the wall in the page, so Tab from a piece lands here. -->
   <div id="ctx" class="chrome pill" role="toolbar" aria-label="Selected piece" hidden></div>
   <div id="pop" class="chrome popover" hidden></div>
+
+  <!-- Shuffle and Tidy -->
+  <div id="tidy-bar" class="chrome pill" role="group" aria-label="Rearrange the wall" hidden>
+    <button type="button" class="cb" id="btn-shuffle" title="Toss everything into new spots"><svg aria-hidden="true"><use href="#i-push-pin"/></svg><span>Shuffle</span></button>
+    <button type="button" class="cb" id="btn-tidy" title="Line everything up in rows"><svg aria-hidden="true"><use href="#i-squares-four"/></svg><span>Tidy</span></button>
+  </div>
 
   <!-- Zoom -->
   <div id="zoom" class="chrome pill">
@@ -200,7 +214,10 @@
     </section>
 
     <section class="pane" data-pane="stickers" hidden>
-      <div id="sticker-grid" class="grid-stickers"></div>
+      <h3 class="pane-sub" id="brand-h">Visionbort</h3>
+      <div id="brand-grid" class="grid-stickers grid-brand" role="group" aria-labelledby="brand-h"></div>
+      <h3 class="pane-sub" id="emoji-h">Emoji</h3>
+      <div id="sticker-grid" class="grid-stickers" role="group" aria-labelledby="emoji-h"></div>
       <p class="pane-note">Tip: lift a subject out of a photo on your iPhone or Mac (touch and hold it), copy, then paste here. It hangs as a die-cut sticker.</p>
     </section>
 
@@ -218,7 +235,7 @@
         <button type="button" class="btn" id="wp-find"><svg aria-hidden="true"><use href="#i-magnifying-glass"/></svg><span>Find a photo</span></button>
         <button type="button" class="btn" id="wp-clear" hidden><svg aria-hidden="true"><use href="#i-x"/></svg><span>Remove</span></button>
       </div>
-      <label class="check"><input type="checkbox" id="opt-light" checked><span>Gallery lighting</span></label>
+      <label class="check"><input type="checkbox" id="opt-light" checked><span>Lighting</span></label>
     </section>
   </aside>
 
@@ -251,10 +268,14 @@
           <p class="remind-note">Saves a calendar event with this wall text. Your calendar does the reminding; nothing is sent anywhere.</p>
         </div>
       </div>
-      <button type="button" class="dot-toggle" id="card-dot" aria-pressed="false" aria-label="Mark it yours" aria-describedby="dot-note">
-        <span class="dot-swatch" aria-hidden="true"></span>
-        <span class="dot-text"><strong>Mark it yours</strong><small id="dot-note">Galleries put a red dot on a piece that has found its home. Add one when this comes true.</small></span>
+      <button type="button" class="dot-toggle" id="card-dot" aria-pressed="false" aria-label="Came true" aria-describedby="dot-note">
+        <span class="star-swatch" aria-hidden="true"><img src="stickers/star.svg" alt=""></span>
+        <span class="dot-text"><strong>Came true</strong><small id="dot-note">When this comes true, give it a gold star.</small></span>
       </button>
+      <div id="card-next" class="card-next" hidden>
+        <button type="button" class="btn primary" id="card-next-btn">Next piece</button>
+        <button type="button" class="link" id="card-skip">Skip the rest</button>
+      </div>
     </div>
   </aside>
 
@@ -288,10 +309,13 @@
   <!-- ===== Dialogs ===== -->
   <div id="scrim" hidden></div>
 
-  <section id="dlg-welcome" class="dlg chrome" role="dialog" aria-modal="true" aria-labelledby="welcome-h" hidden>
-    <p class="kicker">Visionbort</p>
+  <section id="dlg-welcome" class="dlg chrome paper" role="dialog" aria-modal="true" aria-labelledby="welcome-h" aria-describedby="welcome-motto" hidden>
+    <div class="wordmark" role="img" aria-label="Visionbort">
+      <span class="wm-t" style="--bg:#f4ebdd;--fg:#2f6fd6;--r:-4deg">v</span><span class="wm-t pinned" style="--bg:#ff4fa8;--fg:#fff;--r:3deg">i</span><span class="wm-t" style="--bg:#e8553a;--fg:#fff;--r:-2deg">s</span><span class="wm-t pinned" style="--bg:#9fd08f;--fg:#1f5a2c;--r:4deg">i</span><span class="wm-t wm-eye" style="--bg:#fff8ef;--r:-3deg"><span class="eye-slot" data-eye></span></span><span class="wm-t pinned" style="--bg:#ffd23f;--fg:#16131f;--r:2deg">n</span><span class="wm-t" style="--bg:#2f6fd6;--fg:#fff;--r:-3deg">b</span><span class="wm-t wm-eye pinned" style="--bg:#fff8ef;--r:3deg"><span class="eye-slot" data-eye></span></span><span class="wm-t" style="--bg:#f2762e;--fg:#fff;--r:-2deg">r</span><span class="wm-t pinned" style="--bg:#3e8e4f;--fg:#fff;--r:4deg">t</span>
+    </div>
+    <p class="motto" id="welcome-motto">Have fun doing it.</p>
     <h1 id="welcome-h">Create the year you want.</h1>
-    <p class="lede">Make a wall of photos, cutouts, and words. Give each piece a label that says why it matters, and give it a red dot when it comes true.</p>
+    <p class="lede">Pin up photos, cutouts, stickers, and words. Give each piece a tag that says why it matters, and a gold star when it comes true.</p>
     <label class="fld"><span>Name your show</span>
       <input id="welcome-title" type="text" maxlength="48" placeholder="2027, or The Year of Yes" autocomplete="off">
     </label>
@@ -368,12 +392,23 @@
           <svg aria-hidden="true"><use href="#i-frame-corners"/></svg>
           <span><strong>The wall</strong><small>Exactly as you hung it</small></span>
         </button>
+        <button type="button" role="radio" class="hang-choice" data-fmt="sheet" aria-checked="false">
+          <svg aria-hidden="true"><use href="#i-sticker"/></svg>
+          <span><strong>Sticker sheet</strong><small>Your wall, die-cut, to print on sticker paper</small></span>
+        </button>
         <button type="button" role="radio" class="hang-choice" data-fmt="film" aria-checked="false">
           <svg aria-hidden="true"><use href="#i-film-strip"/></svg>
           <span><strong>Walkthrough film</strong><small>A short vertical video that visits each piece</small></span>
         </button>
       </div>
       <figure class="hang-preview">
+        <div id="hang-backdrop" class="hang-backdrop">
+          <span id="bd-label">Backdrop</span>
+          <div class="seg" role="radiogroup" aria-labelledby="bd-label" data-manual>
+            <button type="button" role="radio" data-bd="paper" aria-checked="true">Paper</button>
+            <button type="button" role="radio" data-bd="cork" aria-checked="false">Cork</button>
+          </div>
+        </div>
         <div id="hang-frame" class="hang-frame"><div class="spinner" aria-hidden="true"></div></div>
         <figcaption id="hang-cap" aria-live="polite">Preparing a preview</figcaption>
       </figure>
@@ -383,13 +418,13 @@
     </div>
   </section>
 
-  <p id="dot-key" hidden><i aria-hidden="true"></i>A red dot means it came true.</p>
+  <p id="dot-key" hidden><img src="stickers/star.svg" alt="" aria-hidden="true">A gold star means it came true.</p>
 
   <div id="toasts" role="status" aria-live="polite"></div>
 
   <input type="file" id="file-photos" accept="image/*" multiple hidden>
   <input type="file" id="file-wallpaper" accept="image/*" hidden>
 
-  <script src="app.js?v=cda7de98"></script>
+  <script src="app.js?v=af9369ef"></script>
 </body>
 </html>

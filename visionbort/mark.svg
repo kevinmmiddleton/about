@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .f { fill: none; stroke: #1c1b19; }
-    .m { fill: #1c1b19; }
-    .r { stroke: #fbfaf7; }
-    @media (prefers-color-scheme: dark) { .f { stroke: #f3f1ec; } .m { fill: #f3f1ec; } .r { stroke: #1f1e1c; } }
-  </style>
-  <rect class="f" x="4" y="5" width="21" height="22" rx="1.5" stroke-width="2.2"/>
-  <rect class="m" x="8.5" y="9.5" width="12" height="13" opacity=".16"/>
-  <circle class="r" cx="25.5" cy="25.5" r="4.5" fill="#c4122f" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104" role="img" aria-label="The Visionbort eye">
+  <defs>
+    <radialGradient id="s" cx=".40" cy=".36" r=".72"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbf8f6"/><stop offset=".85" stop-color="#e6dfe6"/><stop offset="1" stop-color="#cfc6d3"/></radialGradient>
+    <radialGradient id="i" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bff0ff"/><stop offset=".45" stop-color="#2BB2F5"/><stop offset=".82" stop-color="#147fc2"/><stop offset="1" stop-color="#0b4a7a"/></radialGradient>
+    <clipPath id="c"><circle r="45"/></clipPath>
+  </defs>
+  <circle r="45" fill="url(#s)"/>
+  <g clip-path="url(#c)">
+    <circle cx="6" cy="-4" r="25" fill="url(#i)"/>
+    <circle cx="6" cy="-4" r="25" fill="none" stroke="#0b3f6a" stroke-width="2" stroke-opacity=".8"/>
+    <circle cx="6" cy="-4" r="11.5" fill="#16131F"/>
+    <ellipse cx="0" cy="-43" rx="45" ry="17" fill="#7b6f88" opacity=".16"/>
+  </g>
+  <ellipse cx="-2.5" cy="-13" rx="6" ry="4.2" fill="#fff" transform="rotate(-30 -2.5 -13)"/>
+  <circle cx="13.5" cy="3" r="2" fill="#fff" opacity=".9"/>
+  <ellipse cx="-19" cy="-22.5" rx="11.7" ry="5.8" fill="#fff" opacity=".85" transform="rotate(-38 -19 -22.5)"/>
+  <circle r="45" fill="none" stroke="#16131F" stroke-width="5"/>
 </svg>

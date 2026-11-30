@@ -31,8 +31,12 @@
   const MIN_ON_WALL = 40;            // world units of a piece that must stay on the wall
   const MAX_UNDO = 60;
   const LABEL_GAP = 14;
+  const CORK_TILE = 512;             // world units per cork tile
 
+  // Cork comes first and is the default: the home page is a cork wall, and a
+  // pinned print is the whole idea. The gallery paints stay as options.
   const PAINTS = [
+    { id: 'cork', label: 'Cork', tone: 'light', ink: '#16131f', hex: '#c79a62', tex: 'tex/cork.webp' },
     { id: 'salon', label: 'Salon green', tone: 'dark', ink: '#f1ede4', hex: '#2e4537' },
     { id: 'white', label: 'Gallery white', tone: 'light', ink: '#1c1b19', hex: '#eeebe4' },
     { id: 'plaster', label: 'Plaster', tone: 'light', ink: '#1c1b19', hex: '#d6cfc2' },
@@ -40,8 +44,13 @@
     { id: 'ochre', label: 'Ochre', tone: 'light', ink: '#1c1b19', hex: '#b58a45' },
     { id: 'charcoal', label: 'Charcoal', tone: 'dark', ink: '#f1ede4', hex: '#2a2a28' },
   ];
+  // How a photo hangs. The first three are the cork wall's: a print pushed in
+  // with a pin, held up with masking tape, or slipped into photo corners.
   const FRAMES = [
     { id: 'none', label: 'Print' },
+    { id: 'pin', label: 'Pushpin' },
+    { id: 'tape', label: 'Masking tape' },
+    { id: 'corners', label: 'Photo corners' },
     { id: 'black', label: 'Black frame' },
     { id: 'oak', label: 'Oak frame' },
     { id: 'white', label: 'White frame' },
@@ -51,7 +60,8 @@
     { id: 'torn', label: 'Magazine cut' },
   ];
   const FONTS = [
-    { id: 'gallery', label: 'Gallery', family: "'Funnel Display', sans-serif" },
+    { id: 'bricolage', label: 'Bricolage', family: "'Bricolage Grotesque', sans-serif" },
+    { id: 'gallery', label: 'Funnel', family: "'Funnel Display', sans-serif" },
     { id: 'playfair', label: 'Playfair', family: "'Playfair Display', serif" },
     { id: 'cormorant', label: 'Cormorant', family: "'Cormorant Garamond', serif" },
     { id: 'bebas', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif" },
@@ -81,6 +91,29 @@
     '🌊':'Wave','🎭':'Theater','🥂':'Cheers','🎓':'Graduation','💐':'Bouquet','🕊️':'Peace',
     '🌻':'Sunflower','⚡':'Energy','🎪':'Circus','🗝️':'Key',
   };
+  // Our own pack, first row of the Stickers panel. Files in stickers/.
+  const BRAND_STICKERS = [
+    { id: 'eye', label: 'The Visionbort eye' },
+    { id: 'star', label: 'Gold star' },
+    { id: 'cup', label: 'Iced coffee' },
+    { id: 'brain', label: 'Brain in glasses' },
+    { id: 'browser', label: 'Happy browser' },
+    { id: 'phone', label: 'Smiling phone' },
+    { id: 'office-hours', label: 'Office Hours sign' },
+    { id: 'shortlist', label: 'Legal pad' },
+  ];
+  const BRAND_STICKER_EDGE = 180;
+  // Pushpin colors, from the home page. A piece keeps its color for good.
+  const PIN_COLORS = {
+    pool: ['#2bb2f5', '#a5e4ff', '#0e5f8d'], gum: ['#ff4fa8', '#ffb6da', '#a51f66'],
+    lemon: ['#ffd23f', '#fff3b0', '#9c7400'], lagoon: ['#15b5a5', '#a2efe6', '#0a675d'],
+    tangerine: ['#f2762e', '#ffd0aa', '#933a08'],
+  };
+  const PIN_NAMES = Object.keys(PIN_COLORS);
+  function hashId(id) { let h = 7; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
+  const pinColorOf = (id) => PIN_NAMES[hashId(id) % PIN_NAMES.length];
+  const tiltOf = (id) => ((hashId(id) >> 4) % 7 - 3) * 0.6;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WHY_PROMPTS = [
     'What would having this mean to you?',
     'Why does this one matter?',
@@ -115,6 +148,8 @@
   let panelTab = null;
   let cardForId = null;
   let cardDirty = false;
+  let askQueue = [];       // new pieces still waiting for "why" after a batch add
+  let askTotal = 0;
   let undoStack = [];
   let redoStack = [];
   let saveTimer = null;
@@ -123,11 +158,12 @@
   let askWhy = true;
   let openDialog = null;
   let dialogReturnFocus = null;
-  let fontEmbedCSS = null;
 
+  // A new wall started on a phone held upright is tall, so it fills the screen.
   function emptyBoard() {
+    const upright = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
     return {
-      v: 2, title: '', paint: 'salon', shape: 'wide', light: true,
+      v: 2, title: '', paint: 'cork', shape: upright ? 'tall' : 'wide', light: true,
       wallpaper: null, pieces: [], nextId: 1, maxZ: 0,
     };
   }
@@ -618,13 +654,14 @@
   }
 
   // ===== View: pan and zoom =====
-  // The view switcher floats over the wall below 1000px, where it would
-  // otherwise collide with Undo in the top bar (tablets).
-  const viewsFloat = () => window.matchMedia('(max-width: 1000px) and (min-height: 501px)').matches;
+  // The view switcher floats over the wall on tablets, where it would
+  // otherwise collide with Undo in the top bar. On phones it is a second row
+  // of the bar itself, so the wall can use every pixel under it.
+  const viewsFloat = () => window.matchMedia('(min-width: 761px) and (max-width: 1000px) and (min-height: 501px)').matches;
   function insets() {
     const phone = isPhone();
-    const top = 20 + (viewsFloat() ? 56 : 0);
-    let bottom = phone ? 86 : 104;
+    const top = phone ? 12 : 20 + (viewsFloat() ? 56 : 0);
+    let bottom = phone ? 80 : 104;
     // On phones, an open sheet takes the bottom of the screen; fit the wall
     // into what's left so paint and shape changes are visible as you make them.
     const sheet = phone && (panelTab ? panel : cardForId ? card : null);
@@ -632,7 +669,7 @@
       // offsetHeight, not the rect: the sheet is mid slide-up animation here.
       bottom = Math.max(bottom, sheet.offsetHeight + 16);
     }
-    return { top, bottom, left: (!phone && panelTab) ? 364 : 20, right: 20 };
+    return { top, bottom, left: phone ? 10 : panelTab ? 364 : 20, right: phone ? 10 : 20 };
   }
   function computeFit() {
     const r = stage.getBoundingClientRect();
@@ -767,7 +804,32 @@
     } else {
       styleArt(dom.querySelector('.art'), p);
     }
+    renderStar(dom, p);
     renderSelection(dom, p);
+  }
+
+  // Came true: a gold star sticker stuck on the piece's top right corner. It
+  // lives in the piece, so it moves, turns and exports with it.
+  const starSize = (p) => clamp(Math.min(p.w, p.h) * 0.24, 38, 72);
+  function renderStar(dom, p, drop) {
+    let st = dom.querySelector(':scope > .star-badge');
+    if (!p.dot) { if (st) st.remove(); return; }
+    if (!st) {
+      st = document.createElement('img');
+      st.className = 'star-badge';
+      st.alt = '';
+      st.draggable = false;
+      st.src = bakedUrl.get('vb:star') || brandFile('vb:star');
+      if (!bakedUrl.has('vb:star')) brandStickerSrc('vb:star').then(u => { st.src = u; });
+      dom.appendChild(st);
+    }
+    st.style.setProperty('--star', starSize(p) + 'px');
+    if (drop && !reduceMotion()) {
+      st.classList.remove('dropping');
+      void st.offsetWidth;
+      st.classList.add('dropping');
+      st.addEventListener('animationend', () => st.classList.remove('dropping'), { once: true });
+    }
   }
 
   function contentSig(p) {
@@ -793,6 +855,14 @@
       } else {
         art.appendChild(img);
       }
+      if (!p.cutout && p.kind !== 'drawing') addDeco(art, p);
+    } else if (p.type === 'sticker' && isBrandSticker(p.src)) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.draggable = false;
+      img.src = bakedUrl.get(p.src) || brandFile(p.src);
+      if (!bakedUrl.has(p.src)) brandStickerSrc(p.src).then(u => { img.src = u; });
+      art.appendChild(img);
     } else if (p.type === 'sticker') {
       art.textContent = p.src;
     } else {
@@ -802,6 +872,31 @@
     return art;
   }
 
+  // Pin, tape or corners: real elements, sized from the piece in styleArt.
+  function addDeco(art, p) {
+    if (p.frame === 'pin') {
+      const pin = document.createElement('span');
+      pin.className = 'deco-pin pinhead pc-' + pinColorOf(p.id);
+      art.appendChild(pin);
+    } else if (p.frame === 'tape') {
+      const t = document.createElement('span');
+      t.className = 'deco-tape';
+      t.style.setProperty('--tape-rot', tapeRotOf(p.id) + 'deg');
+      art.appendChild(t);
+    } else if (p.frame === 'corners') {
+      ['tl', 'tr', 'bl', 'br'].forEach(c => {
+        const k = document.createElement('span');
+        k.className = 'deco-corner ' + c;
+        art.appendChild(k);
+      });
+    }
+  }
+  const tapeRotOf = (id) => (hashId(id) % 7) - 3;
+  // Sizes for the cork styles, shared by the CSS and drawImagePiece().
+  function decoSizes(w, h) {
+    const m = Math.min(w, h);
+    return { bw: clamp(m * 0.03, 5, 12), pr: clamp(m * 0.09, 18, 32), tw: clamp(w * 0.38, 60, 150), th: clamp(m * 0.1, 22, 36), cs: clamp(m * 0.12, 18, 44) };
+  }
   function styleArt(art, p) {
     if (!art) return;
     const dom = art.parentElement;
@@ -809,6 +904,12 @@
       const m = Math.min(p.w, p.h);
       art.style.setProperty('--fw', clamp(m * 0.045, 8, 26) + 'px');
       art.style.setProperty('--mw', clamp(m * 0.09, 10, 44) + 'px');
+      const d = decoSizes(p.w, p.h);
+      art.style.setProperty('--bw', d.bw + 'px');
+      art.style.setProperty('--pr', d.pr + 'px');
+      art.style.setProperty('--tw', d.tw + 'px');
+      art.style.setProperty('--th', d.th + 'px');
+      art.style.setProperty('--cs', d.cs + 'px');
       const clip = clipFor(p);
       const img = art.querySelector('img');
       if (img) img.style.clipPath = clip;
@@ -836,14 +937,14 @@
   function describe(p) {
     let what;
     if (p.type === 'image') what = p.kind === 'drawing' ? 'Drawing' : (p.cutout ? 'Cutout' : 'Photo');
-    else if (p.type === 'sticker') what = 'Sticker, ' + (STICKER_NAMES[p.src] || 'emoji');
+    else if (p.type === 'sticker') what = 'Sticker, ' + (isBrandSticker(p.src) ? brandLabel(p.src) : (STICKER_NAMES[p.src] || 'emoji'));
     else what = 'Words, ' + (p.content || '');
     const name = p.name || (p.type === 'image' ? p.alt : '');
     let s = name ? `${what}: ${name}` : what;
     const tidy = (t) => String(t).trim().replace(/[.!?]+$/, '');
     if (p.why) s += `. Why it matters: ${tidy(p.why)}`;
     if (p.by) s += `. By ${tidy(p.by)}`;
-    if (p.dot) s += '. Marked yours';
+    if (p.dot) s += '. Came true';
     return s;
   }
 
@@ -875,10 +976,15 @@
     wallEmpty.hidden = has;
     $('#btn-hang').disabled = !has;
     syncTabStops();
+    updateTidyBar();
   }
 
   // ===== Wall labels =====
-  function hasLabel(p) { return !!(p.name || p.why || p.by || p.dot); }
+  // A tag is words: a title, a why, a date. "Came true" is the gold star on
+  // the piece itself (saved as p.dot, the old red dot's field, so walls saved
+  // before keep it). The walk and the poster visit pieces with either.
+  function hasLabel(p) { return !!(p.name || p.why || p.by); }
+  function worthVisiting(p) { return hasLabel(p) || !!p.dot; }
 
   // Axis-aligned bounds of a rotated piece, for placing its label.
   function bbox(p) {
@@ -889,47 +995,54 @@
     return { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
   }
 
-  function renderLabels(justDottedId) {
+  function renderLabels() {
     labelsEl.innerHTML = '';
     updateDotKey();
     const full = viewMode === 'labels';
+    placedLabels = [];
     board.pieces.forEach(p => {
       if (!hasLabel(p)) return;
       const el = document.createElement('div');
-      el.className = 'lbl';
+      // A paper tag, pinned, a degree or two off straight.
+      el.className = 'lbl pc-' + pinColorOf(p.id);
       el.dataset.for = p.id;
+      el.dataset.tilt = tiltOf(p.id);
+      el.style.setProperty('--tilt', tiltOf(p.id) + 'deg');
       // Compact: a title (or the start of the why) and the date. Wall text
       // view: the whole why.
       const nameText = p.name || (full ? '' : shorten(p.why, 54));
       const whyText = full ? p.why : '';
-      if (!nameText && !whyText && !p.by) el.classList.add('solo-dot');
       if (nameText) addLine(el, 'lbl-name', nameText);
       if (whyText) addLine(el, 'lbl-why', whyText);
       if (p.by) addLine(el, 'lbl-by', p.by);
-      if (p.dot) {
-        const d = document.createElement('span');
-        d.className = 'lbl-dot';
-        el.appendChild(d);
-        if (p.id === justDottedId) el.classList.add('just-dotted');
-      }
       labelsEl.appendChild(el);
       placeLabel(el, p);
     });
   }
 
-  // Gallery-style: under the piece, left-aligned to it. Above it when there
-  // is no room below. A lone red dot sits on the piece's lower right corner.
+  // Under the piece, left-aligned to it. Above it when there is no room
+  // below, or when another tag already took the spot below; failing both,
+  // on the wall wherever there is room.
+  let placedLabels = [];
   function placeLabel(el, p) {
     const b = bbox(p);
     const lw = el.offsetWidth, lh = el.offsetHeight;
     let x, y;
-    if (el.classList.contains('solo-dot')) {
-      x = b.x + b.w - lw / 2 - 6;
-      y = b.y + b.h - lh / 2 - 6;
-    } else {
-      x = clamp(b.x, 8, W() - lw - 8);
-      y = b.y + b.h + LABEL_GAP;
-      if (y + lh > H() - 8) y = Math.max(8, b.y - LABEL_GAP - lh);
+    {
+      const others = placedLabels.filter(r => r.id !== p.id);
+      const hit = (cx, cy) => others.find(r => cx < r.x + r.w + 6 && r.x < cx + lw + 6 && cy < r.y + r.h + 6 && r.y < cy + lh + 6);
+      const fits = (cx, cy) => cx >= 8 && cy >= 8 && cx + lw <= W() - 8 && cy + lh <= H() - 8;
+      const lx = clamp(b.x, 8, W() - lw - 8);
+      const spots = [
+        [lx, b.y + b.h + LABEL_GAP],            // under it
+        [lx, b.y - LABEL_GAP - lh],             // over it
+        [b.x + b.w + LABEL_GAP, b.y + b.h - lh], // beside it, right
+        [b.x - LABEL_GAP - lw, b.y + b.h - lh],  // beside it, left
+      ];
+      const pick = spots.find(([cx, cy]) => fits(cx, cy) && !hit(cx, cy)) || spots.find(([cx, cy]) => fits(cx, cy)) || [lx, Math.max(8, b.y - LABEL_GAP - lh)];
+      x = clamp(pick[0], 8, W() - lw - 8);
+      y = clamp(pick[1], 8, H() - lh - 8);
+      placedLabels = others.concat([{ id: p.id, x, y, w: lw, h: lh }]);
     }
     el.style.left = x + 'px';
     el.style.top = y + 'px';
@@ -1127,7 +1240,7 @@
     if (!p || viewMode === 'walk' || editingTextId) { ctxBar.hidden = true; return; }
     ctxBar.appendChild(cb('note-pencil', 'Wall text', () => openCard(p.id), { cls: cardForId === p.id ? 'on' : '' }));
     if (p.type === 'image' && p.kind !== 'drawing' && !p.cutout) {
-      ctxBar.appendChild(cb('frame-corners', 'Frame', (b) => framePop(b, p.id), { popup: true }));
+      ctxBar.appendChild(cb('frame-corners', 'Hanging', (b) => framePop(b, p.id), { popup: true }));
     }
     // Cut out any photo; a cut-out photo can be cut again or put back.
     if (p.type === 'image' && p.kind !== 'drawing' && (!p.cutout || p.orig)) {
@@ -1232,7 +1345,7 @@
   function framePop(anchor, id) {
     openPop(anchor, (el) => {
       el.setAttribute('role', 'menu');
-      el.setAttribute('aria-label', 'Frame');
+      el.setAttribute('aria-label', 'Hanging');
       const p = byId(id);
       // Boards from the first version can carry star, heart or diamond clips.
       // They aren't offered for new photos, but stay pickable where they exist.
@@ -1317,6 +1430,10 @@
   function openCard(id, opts) {
     const p = byId(id);
     if (!p) return;
+    if (!(opts && opts.fromQueue)) endQueue();
+    const pos = askTotal > 1 ? askTotal - askQueue.length : 0;
+    $('#card-title').textContent = pos ? `Wall text, ${pos} of ${askTotal}` : 'Wall text';
+    $('#card-next').hidden = !askQueue.length;
     if (opts && opts.focus) setTimeout(() => $('#card-why').focus(), 30);
     const wasOpen = !!cardForId;
     cardForId = id;
@@ -1327,6 +1444,7 @@
     thumb.style.backgroundImage = '';
     thumb.textContent = '';
     if (p.type === 'image') thumb.style.backgroundImage = `url("${p.src}")`;
+    else if (p.type === 'sticker' && isBrandSticker(p.src)) thumb.style.backgroundImage = `url("${bakedUrl.get(p.src) || brandFile(p.src)}")`;
     else if (p.type === 'sticker') thumb.textContent = p.src;
     else { thumb.classList.add('text'); thumb.textContent = p.content; thumb.style.fontFamily = p.family; }
     $('#card-why').value = p.why || '';
@@ -1357,9 +1475,12 @@
       if (pr.right > limit) dx = limit - pr.right;
       if (pr.left + dx < sr.left + 20) dx = sr.left + 20 - pr.left;
     }
-    if (dx || dy) { userZoomed = true; setView(view.s, view.tx + dx, view.ty + dy); }
+    // An automatic nudge, not the person zooming: when the card closes the
+    // wall fits again. Marking it as zoomed left phones on a tiny wall.
+    if (dx || dy) setView(view.s, view.tx + dx, view.ty + dy);
   }
   function closeCard() {
+    endQueue();
     if (!cardForId) return;
     const wasFocusInCard = card.contains(document.activeElement);
     const id = cardForId;
@@ -1369,7 +1490,7 @@
     if (isPhone()) refitIfAuto();
     if (wasFocusInCard) focusPiece(id);
   }
-  const DOT_NOTE_OFF = 'Galleries put a red dot on a piece that has found its home. Add one when this comes true.';
+  const DOT_NOTE_OFF = 'When this comes true, give it a gold star.';
   function setDotUI(on, p) {
     const b = $('#card-dot');
     b.setAttribute('aria-pressed', String(on));
@@ -1378,7 +1499,7 @@
       const d = new Date(p.dotAt + 'T12:00:00');
       if (!isNaN(d)) when = ' on ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     }
-    $('#dot-note').textContent = on ? `Marked yours${when}. Press again to take the dot off.` : DOT_NOTE_OFF;
+    $('#dot-note').textContent = on ? `Came true${when}. Press again to take the star off.` : DOT_NOTE_OFF;
   }
   function cardEdit(field, value) {
     const p = byId(cardForId);
@@ -1392,12 +1513,13 @@
   }
 
   // ===== Words =====
+  const WORDS_PLACEHOLDER = 'Your words';
   let redoBeforeWords = null;
   function addWords() {
     // Measure first, so the open-space search places the real box. Placing a
     // 420x100 guess and then resizing let new words land on each other.
     const props = {
-      type: 'text', content: 'Your words', family: FONTS[0].family, size: WORDS_SIZE,
+      type: 'text', content: WORDS_PLACEHOLDER, family: FONTS[0].family, size: WORDS_SIZE,
       color: null, weight: 600, italic: false, x: 0, y: 0, w: 420, h: 100,
     };
     fitTextBox(props, true);
@@ -1453,15 +1575,10 @@
     art.dataset.before = p.content;
     art.addEventListener('blur', commitTextEdit, { once: true });
   }
-  // Escape: put the words back the way they were. A fresh piece goes away.
-  function cancelTextEdit() {
-    const id = editingTextId;
-    if (!id) return;
-    const dom = domOf(id);
-    const art = dom && dom.querySelector('.art');
-    if (art) art.textContent = art.dataset.fresh === '1' ? '' : art.dataset.before;
-    commitTextEdit();
-  }
+  // Escape is "done typing": it keeps what was typed. It used to put the
+  // words back, which for a new piece meant throwing away everything just
+  // typed into it, so Words looked like it did nothing. Undo takes an edit back.
+  function cancelTextEdit() { commitTextEdit(); }
   function commitTextEdit() {
     const id = editingTextId;
     if (!id) return;
@@ -1475,9 +1592,11 @@
     art.removeAttribute('role');
     art.removeAttribute('aria-label');
     dom.classList.remove('editing');
-    const next = (art.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
     const before = art.dataset.before;
     const fresh = art.dataset.fresh === '1';
+    let next = (art.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+    // A new piece nobody typed into leaves no trace either.
+    if (fresh && next === WORDS_PLACEHOLDER) next = '';
     if (!next) {
       if (fresh) {
         // Never typed in: leave no trace, and give back the redo history the
@@ -1592,27 +1711,43 @@
       return out;
     } catch (e) { return c; }
   }
-  function dieCut(source) {
-    const r = Math.max(4, Math.round(Math.max(source.width, source.height) * 0.018));
-    const pad = r + 2;
+  // The home page's die-cut sticker: a white border that follows the shape,
+  // an ink keyline around that, baked into the pixels so every export keeps
+  // it. o.keyColor makes it a cut line instead (the sticker sheet).
+  function dieCut(source, o) {
+    o = o || {};
+    const big = Math.max(source.width, source.height);
+    const r = o.r || Math.max(5, Math.round(big * 0.024));
+    const key = o.key != null ? o.key : Math.max(2, Math.round(r * 0.26));
+    const pad = r + key + 2;
+    const w = source.width + pad * 2, h = source.height + pad * 2;
+    // Stamp the silhouette in a ring to grow it by rad, then fill it one color.
+    const grown = (rad, color) => {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      const steps = 32;
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        g.drawImage(source, pad + Math.cos(a) * rad, pad + Math.sin(a) * rad);
+      }
+      g.drawImage(source, pad, pad);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = color;
+      g.fillRect(0, 0, w, h);
+      return c;
+    };
     const out = document.createElement('canvas');
-    out.width = source.width + pad * 2;
-    out.height = source.height + pad * 2;
-    const o = out.getContext('2d');
-    // Stamp the silhouette in a ring to grow it by r, then paint it white.
-    const steps = 28;
-    for (let i = 0; i < steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      o.drawImage(source, pad + Math.cos(a) * r, pad + Math.sin(a) * r);
-    }
-    o.globalCompositeOperation = 'source-in';
-    o.fillStyle = '#ffffff';
-    o.fillRect(0, 0, out.width, out.height);
-    o.globalCompositeOperation = 'source-over';
-    o.drawImage(source, pad, pad);
-    return { url: out.toDataURL('image/png'), w: out.width, h: out.height };
+    out.width = w; out.height = h;
+    const x = out.getContext('2d');
+    if (key) x.drawImage(grown(r + key, o.keyColor || '#16131f'), 0, 0);
+    x.drawImage(grown(r, '#ffffff'), 0, 0);
+    x.drawImage(source, pad, pad);
+    return { url: o.noUrl ? null : out.toDataURL('image/png'), w, h, canvas: out };
   }
 
+  // On cork a new photo goes up with a pushpin; on a painted wall, as a print.
+  const defaultFrame = () => (board.paint === 'cork' && !board.wallpaper) ? 'pin' : 'none';
   function sizeFor(ratio, edge) {
     return ratio >= 1 ? { w: edge, h: Math.round(edge / ratio) } : { w: Math.round(edge * ratio), h: edge };
   }
@@ -1631,7 +1766,7 @@
     const s2 = sizeFor(prepared.ratio || ratio0, prepared.cutout ? edge * 0.85 : edge);
     return addPiece(Object.assign({
       type: 'image', src: prepared.src, w: s2.w, h: s2.h,
-      frame: 'none', cutout: !!prepared.cutout,
+      frame: defaultFrame(), cutout: !!prepared.cutout,
     }, extra || {}), { noSelect: true });
   }
 
@@ -1650,17 +1785,33 @@
     // Clipboard images arrive named "image" or "image.png"; that isn't a name.
     return /^(image|pasted image|untitled)$/i.test(t) ? '' : t;
   }
+  // With "Ask why" on, every new piece gets asked, one after another. A batch
+  // of photos used to skip the question entirely and only say so in a toast.
   function afterHang(added) {
     if (!added.length) return;
-    const last = added[added.length - 1];
-    select(last.id);
-    if (added.length > 1) {
-      toast(`Hung ${added.length} pieces. Select one to give it wall text.`);
-    } else if (askWhy) {
-      openCard(last.id);
+    if (askWhy) {
+      // Select first: opening the card on an unselected piece rebuilds the
+      // wall, and focus landing back on the old piece re-selected it.
+      select(added[0].id);
+      askQueue = added.slice(1).map(p => p.id);
+      askTotal = added.length;
+      openCard(added[0].id, { fromQueue: true });
       setTimeout(() => $('#card-why').focus(), 60);
+      return;
     }
+    select(added[added.length - 1].id);
+    if (added.length > 1) toast(`Hung ${added.length} pieces. Select one to give it wall text.`);
   }
+  function nextInQueue() {
+    while (askQueue.length && !byId(askQueue[0])) askQueue.shift();
+    if (!askQueue.length) { endQueue(); closeCard(); return; }
+    const id = askQueue.shift();
+    const q = askQueue, t = askTotal;
+    select(id);              // moves the open card along, which ends a queue
+    askQueue = q; askTotal = t;
+    openCard(id, { fromQueue: true, focus: true });
+  }
+  function endQueue() { askQueue = []; askTotal = 0; }
 
   // ===== Find (Unsplash) =====
   let findTimer = null;
@@ -1778,7 +1929,58 @@
     ['find', 'stickers', 'wall'].forEach(t => $('#tool-' + t).setAttribute('aria-expanded', 'false'));
     refitIfAuto();
   }
+  // Our stickers are stored as 'vb:<id>'. Each SVG is baked once into a
+  // die-cut PNG (white border, ink keyline), used on the wall and in exports.
+  function isBrandSticker(src) { return typeof src === 'string' && src.startsWith('vb:'); }
+  const brandFile = (src) => `stickers/${String(src).slice(3)}.svg`;
+  const brandLabel = (src) => (BRAND_STICKERS.find(b => 'vb:' + b.id === src) || {}).label || 'Sticker';
+  const baked = new Map();     // src -> Promise<{ url, ratio }>
+  const bakedUrl = new Map();  // src -> url, once ready
+  function bakeSticker(src) {
+    if (!baked.has(src)) {
+      const pr = (async () => {
+        const text = await (await fetch(brandFile(src))).text();
+        const vb = ((/viewBox="([^"]+)"/.exec(text) || [])[1] || '0 0 100 100').split(/[\s,]+/).map(Number);
+        const k = 420 / Math.max(vb[2], vb[3]);
+        const w = Math.round(vb[2] * k), h = Math.round(vb[3] * k);
+        const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text.replace('<svg ', `<svg width="${w}" height="${h}" `)));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        const cut = dieCut(c, { r: 12, key: 3 });
+        bakedUrl.set(src, cut.url);
+        return { url: cut.url, ratio: cut.w / cut.h };
+      })();
+      pr.catch(() => baked.delete(src));
+      baked.set(src, pr);
+    }
+    return baked.get(src);
+  }
+  async function brandStickerSrc(src) {
+    try { return (await bakeSticker(src)).url; } catch (e) { return brandFile(src); }
+  }
   function renderStickers() {
+    const brand = $('#brand-grid');
+    BRAND_STICKERS.forEach(st => {
+      const src = 'vb:' + st.id;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', st.label);
+      b.title = st.label;
+      const img = document.createElement('img');
+      img.src = brandFile(src);
+      img.alt = '';
+      b.appendChild(img);
+      b.addEventListener('click', async () => {
+        let ratio = 1;
+        try { ratio = (await bakeSticker(src)).ratio; } catch (e) { /* square is fine */ }
+        const sz = sizeFor(ratio, BRAND_STICKER_EDGE);
+        const p = addPiece({ type: 'sticker', src, w: sz.w, h: sz.h, rot: Math.round(Math.random() * 16 - 8) }, { noSelect: true });
+        if (isPhone()) closePanel();
+        select(p.id);
+      });
+      brand.appendChild(b);
+    });
     const grid = $('#sticker-grid');
     STICKERS.forEach(e => {
       const b = document.createElement('button');
@@ -1872,12 +2074,12 @@
   // ===== Example show =====
   const EXAMPLE = {
     title: '2027',
-    paint: 'salon',
+    paint: 'cork',
     wide: [
-      { t: 'image', f: 'lisbon', frame: 'black', x: 110, y: 90, w: 270, h: 360, name: 'Lisbon in the spring', why: 'Two weeks, no laptop. Ride the 28 end to end and eat the custard tarts warm.', by: 'April 2027' },
-      { t: 'image', f: 'swim', frame: 'oak', x: 470, y: 110, w: 420, h: 250, rot: -1, name: 'Open water mile', why: 'A full mile in a lake without stopping.', by: 'August', dot: true },
+      { t: 'image', f: 'lisbon', frame: 'pin', x: 110, y: 90, w: 270, h: 360, name: 'Lisbon in the spring', why: 'Two weeks, no laptop. Ride the 28 end to end and eat the custard tarts warm.', by: 'April 2027' },
+      { t: 'image', f: 'swim', frame: 'tape', x: 470, y: 110, w: 420, h: 250, rot: -1, name: 'Open water mile', why: 'A full mile in a lake without stopping.', by: 'August', dot: true },
       { t: 'image', f: 'pottery', frame: 'polaroid', x: 985, y: 96, w: 250, h: 270, rot: 3, name: 'Wheel class', why: 'Make one bowl I would actually eat from.', by: 'Fall' },
-      { t: 'image', f: 'run', frame: 'white', x: 1320, y: 88, w: 200, h: 300, name: 'Queens 10K', by: 'June' },
+      { t: 'image', f: 'run', frame: 'corners', x: 1320, y: 88, w: 200, h: 300, name: 'Queens 10K', by: 'June' },
       { t: 'text', content: 'Say yes\nmore.', x: 84, y: 610, size: 104, rot: -3, family: "'Cormorant Garamond', serif", italic: true, weight: 400 },
       { t: 'image', f: 'cabin', frame: 'oval', x: 470, y: 480, w: 230, h: 300, name: 'A week at a cabin', why: 'Somewhere with a wood stove and no plans.', by: 'Winter' },
       { t: 'image', f: 'dinner', frame: 'black', x: 790, y: 500, w: 230, h: 300, name: 'Monthly dinner', why: 'First Sunday, our place, whoever can come.', dot: true },
@@ -1887,9 +2089,9 @@
     tall: [
       { t: 'text', content: '2027', x: 70, y: 70, size: 150 },
       { t: 'text', content: 'Say yes\nmore.', x: 560, y: 70, size: 84, rot: -3, family: "'Cormorant Garamond', serif", italic: true, weight: 400 },
-      { t: 'image', f: 'lisbon', frame: 'black', x: 70, y: 300, w: 310, h: 410, name: 'Lisbon in the spring', why: 'Two weeks, no laptop. Ride the 28 end to end and eat the custard tarts warm.', by: 'April 2027' },
-      { t: 'image', f: 'swim', frame: 'oak', x: 450, y: 320, w: 470, h: 280, rot: -1, name: 'Open water mile', why: 'A full mile in a lake without stopping.', by: 'August', dot: true },
-      { t: 'image', f: 'run', frame: 'white', x: 580, y: 730, w: 250, h: 360, name: 'Queens 10K', by: 'June' },
+      { t: 'image', f: 'lisbon', frame: 'pin', x: 70, y: 300, w: 310, h: 410, name: 'Lisbon in the spring', why: 'Two weeks, no laptop. Ride the 28 end to end and eat the custard tarts warm.', by: 'April 2027' },
+      { t: 'image', f: 'swim', frame: 'tape', x: 450, y: 320, w: 470, h: 280, rot: -1, name: 'Open water mile', why: 'A full mile in a lake without stopping.', by: 'August', dot: true },
+      { t: 'image', f: 'run', frame: 'corners', x: 580, y: 730, w: 250, h: 360, name: 'Queens 10K', by: 'June' },
       { t: 'image', f: 'pottery', frame: 'polaroid', x: 80, y: 860, w: 310, h: 330, rot: -3, name: 'Wheel class', why: 'Make one bowl I would actually eat from.', by: 'Fall' },
       { t: 'image', f: 'dinner', frame: 'black', x: 560, y: 1200, w: 260, h: 300, name: 'Monthly dinner', why: 'First Sunday, our place, whoever can come.', dot: true },
       { t: 'image', f: 'books-cut', cut: true, x: 130, y: 1270, w: 200, h: 248, rot: -5, name: '24 books', why: 'Two a month, on paper.' },
@@ -1920,7 +2122,7 @@
     closeCard();
     applyWall();
     // Words need their real width, which needs the font.
-    try { await Promise.all([document.fonts.load('600 72px "Funnel Display"'), document.fonts.load('italic 400 72px "Cormorant Garamond"')]); } catch (e) { /* ok */ }
+    try { await Promise.all([document.fonts.load('700 72px "Bricolage Grotesque"'), document.fonts.load('italic 400 72px "Cormorant Garamond"')]); } catch (e) { /* ok */ }
     board.pieces.forEach(p => {
       if (p.type !== 'text') return;
       const x = p.x, y = p.y;
@@ -1988,6 +2190,7 @@
       if (!wasSelected) select(id);
       pieceDom.focus({ preventScroll: true });
       gesture = { kind: 'drag', id, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y, moved: false, wasSelected };
+      lift(pieceDom);
     } else {
       gesture = { kind: 'pan', sx: e.clientX, sy: e.clientY, ox: view.tx, oy: view.ty, moved: false };
       stage.classList.add('panning');
@@ -2023,11 +2226,9 @@
       p.x = gesture.ox + dx / view.s;
       p.y = gesture.oy + dy / view.s;
       clampOnWall(p);
-      const dom = domOf(p.id);
-      dom.style.left = p.x + 'px';
-      dom.style.top = p.y + 'px';
+      followTo(p);
       const lbl = labelsEl.querySelector(`[data-for="${p.id}"]`);
-      if (lbl) placeLabel(lbl, p);
+      if (lbl) lbl.classList.add('moving');
     } else if (gesture.kind === 'resize') {
       moveResize(e);
     } else if (gesture.kind === 'rot') {
@@ -2059,13 +2260,15 @@
         }
       } else if (g.kind === 'drag') {
         const dom = domOf(g.id);
-        if (dom) dom.classList.remove('dragging');
+        if (dom) { dom.classList.remove('dragging'); settle(dom); }
         if (g.moved) { renderLabels(); save(); buildCtx(); }
-        else if (g.wasSelected) {
+        else if (g.wasSelected || viewMode === 'labels') {
           const p = byId(g.id);
+          // In the Wall text view a click is for the wall text, mouse or not.
+          if (p && viewMode === 'labels') openCard(p.id);
           // Tapping a selected piece: words go into editing, anything else
           // opens its wall text.
-          if (p && p.type === 'text' && (e.pointerType !== 'mouse')) startTextEdit(p.id);
+          else if (p && p.type === 'text' && (e.pointerType !== 'mouse')) startTextEdit(p.id);
           else if (p && e.pointerType !== 'mouse') openCard(p.id);
         }
       } else if (g.kind === 'resize' || g.kind === 'rot') {
@@ -2087,11 +2290,156 @@
   }
   function closeCardOnPhone() { if (isPhone() && cardForId) closeCard(); }
 
+  // ----- Press, lift, settle -----
+  // Pressing a piece lifts it off the wall (bigger shadow, a degree of tilt);
+  // dragging, it follows the finger with a little lag; letting go, it settles
+  // with a small spring. Reduced motion: it moves with the pointer, no lag.
+  function lift(dom) {
+    dom.classList.remove('settle');
+    dom.classList.add('lifted');
+  }
+  function settle(dom) {
+    if (!dom.classList.contains('lifted')) return;
+    dom.classList.remove('lifted');
+    if (reduceMotion()) return;
+    dom.classList.add('settle');
+    const art = dom.querySelector('.art');
+    const done = () => dom.classList.remove('settle');
+    if (art) art.addEventListener('animationend', done, { once: true });
+    setTimeout(done, 600);
+  }
+  let follow = null;
+  function followTo(p) {
+    const dom = domOf(p.id);
+    if (!dom) return;
+    if (reduceMotion()) { dom.style.left = p.x + 'px'; dom.style.top = p.y + 'px'; return; }
+    if (!follow || follow.id !== p.id) follow = { id: p.id, x: parseFloat(dom.style.left) || p.x, y: parseFloat(dom.style.top) || p.y, raf: 0 };
+    if (!follow.raf) follow.raf = requestAnimationFrame(stepFollow);
+  }
+  function stepFollow() {
+    const f = follow;
+    if (!f) return;
+    f.raf = 0;
+    const p = byId(f.id), dom = domOf(f.id);
+    if (!p || !dom) { follow = null; return; }
+    f.x += (p.x - f.x) * 0.36;
+    f.y += (p.y - f.y) * 0.36;
+    if (Math.abs(p.x - f.x) < 0.4 && Math.abs(p.y - f.y) < 0.4) { f.x = p.x; f.y = p.y; }
+    dom.style.left = f.x + 'px';
+    dom.style.top = f.y + 'px';
+    if (f.x !== p.x || f.y !== p.y) f.raf = requestAnimationFrame(stepFollow);
+    else follow = null;
+    positionCtx();
+  }
+
+  // ----- Shuffle and Tidy -----
+  // Shuffle tosses everything into a new spot (the open-space search, from
+  // random starts) with a new tilt; Tidy lines it all up in rows. Both undo.
+  function coverAt(spot, w, h, placed) {
+    let cover = 0;
+    const pad = 22;
+    for (const q of placed) {
+      const b = bbox(q);
+      const t = hasLabel(q) ? { x: b.x, y: b.y, w: Math.max(b.w, 200), h: b.h + 96 } : b;
+      const ox = Math.min(spot.x + w + pad, t.x + t.w) - Math.max(spot.x - pad, t.x);
+      const oy = Math.min(spot.y + h + pad, t.y + t.h) - Math.max(spot.y - pad, t.y);
+      if (ox > 0 && oy > 0) cover += ox * oy;
+    }
+    return cover;
+  }
+  function shuffleWall() {
+    if (board.pieces.length < 2 || viewMode === 'walk') return;
+    if (editingTextId) commitTextEdit();
+    pushUndo();
+    const order = board.pieces.slice().sort(() => Math.random() - 0.5);
+    const placed = [];
+    order.forEach(p => {
+      const spread = p.type === 'sticker' ? 14 : p.type === 'text' ? 5 : 7;
+      p.rot = Math.round((Math.random() * 2 - 1) * spread * 10) / 10;
+      const room = hasLabel(p) ? 96 : 0;
+      let best = null;
+      for (let n = 0; n < 90; n++) {
+        const spot = clampInside(16 + Math.random() * (W() - p.w - 32), 16 + Math.random() * (H() - p.h - room - 32), p.w, p.h);
+        const cover = coverAt(spot, p.w, p.h + room, placed);
+        if (!best || cover < best.cover) best = { cover, spot };
+        if (!cover) break;
+      }
+      Object.assign(p, best.spot);
+      placed.push(p);
+    });
+    animateLayout(true);
+    toast('Shuffled. Undo puts it back.', { action: 'Undo', onAction: undo, ms: 6000 });
+  }
+  function tidyWall() {
+    if (!board.pieces.length || viewMode === 'walk') return;
+    if (editingTextId) commitTextEdit();
+    pushUndo();
+    const order = readingOrder();
+    const gx = 44, gy = 36, room = 96, margin = 64;
+    const AW = W() - margin * 2, AH = H() - margin * 2;
+    let k = 1, rows = [];
+    for (let tries = 0; tries < 30; tries++) {
+      rows = [];
+      let row = { items: [], w: 0, h: 0 };
+      order.forEach(p => {
+        const w = p.w * k, h = p.h * k;
+        const slotW = hasLabel(p) ? Math.max(w, 200) : w;
+        if (row.items.length && row.w + gx + slotW > AW) { rows.push(row); row = { items: [], w: 0, h: 0 }; }
+        row.w += (row.items.length ? gx : 0) + slotW;
+        row.h = Math.max(row.h, h + (hasLabel(p) ? room : 0));
+        row.items.push({ p, w, h, slotW });
+      });
+      rows.push(row);
+      const total = rows.reduce((t, r) => t + r.h, 0) + gy * (rows.length - 1);
+      if ((total <= AH && rows.every(r => r.w <= AW)) || k < 0.2) break;
+      k *= 0.92;
+    }
+    const total = rows.reduce((t, r) => t + r.h, 0) + gy * (rows.length - 1);
+    let y = margin + Math.max(0, (AH - total) / 2);
+    rows.forEach(r => {
+      let x = margin + (AW - r.w) / 2;
+      r.items.forEach(it => {
+        const p = it.p;
+        if (k < 1) { if (p.type === 'text') p.size *= k; p.w = it.w; p.h = it.h; }
+        p.rot = 0;
+        p.x = Math.round(x); p.y = Math.round(y);
+        x += it.slotW + gx;
+      });
+      y += r.h + gy;
+    });
+    animateLayout(false);
+    toast('Tidied into rows. Undo puts it back.', { action: 'Undo', onAction: undo, ms: 6000 });
+  }
+  function animateLayout(toss) {
+    const rm = reduceMotion();
+    labelsEl.classList.add('resting');
+    const n = board.pieces.length;
+    board.pieces.forEach((p, i) => {
+      const dom = domOf(p.id);
+      if (!dom) return;
+      if (!rm) {
+        const d = Math.min(i * 30, 400) + 'ms';
+        const e = 'cubic-bezier(.3, 1.25, .5, 1)';
+        dom.style.transition = `left 640ms ${e} ${d}, top 640ms ${e} ${d}, width 640ms ${e} ${d}, height 640ms ${e} ${d}, transform 640ms ${e} ${d}`;
+        if (toss) { dom.style.setProperty('--toss-delay', d); dom.classList.add('tossing'); }
+      }
+      renderPiece(p);
+    });
+    const finish = () => {
+      board.pieces.forEach(p => { const dom = domOf(p.id); if (dom) { dom.style.transition = ''; dom.classList.remove('tossing'); } });
+      labelsEl.classList.remove('resting');
+      renderLabels();
+      positionCtx();
+    };
+    save();
+    if (rm) finish(); else setTimeout(finish, 700 + Math.min(n * 30, 400));
+  }
+
   function startPinch() {
     // A second finger turns whatever was happening into a pinch.
     if (gesture && gesture.kind === 'drag') {
       const dom = domOf(gesture.id);
-      if (dom) dom.classList.remove('dragging');
+      if (dom) { dom.classList.remove('dragging'); settle(dom); }
       if (gesture.moved) { renderLabels(); save(); }
     }
     const [a, b] = [...pointers.values()];
@@ -2350,8 +2698,12 @@
 
   // ===== Dialogs =====
   function showDialog(el, focusEl) {
+    // Notes about the wall don't belong over a dialog.
+    [...$('#toasts').children].forEach(n => { if (!n.classList.contains('banner')) n.remove(); });
     dialogReturnFocus = document.activeElement;
     openDialog = el;
+    // The welcome sits on the cork; a lighter, warmer scrim lets it show.
+    scrim.classList.toggle('cork-scrim', el.id === 'dlg-welcome');
     scrim.hidden = false;
     el.hidden = false;
     setTimeout(() => (focusEl || el.querySelector('input, button')).focus(), 40);
@@ -2420,11 +2772,15 @@
     buildCtx();
     renderLabels();
     syncTabStops();
+    updateTidyBar();
   }
   // In the Wall text view, a key explains the dot whenever one is on the wall.
   function updateDotKey() {
     const key = document.getElementById('dot-key');
     if (key) key.hidden = !(viewMode === 'labels' && board.pieces.some(p => p.dot));
+    // With nothing labelled, the Wall text view looked exactly like Arrange.
+    const hint = document.getElementById('labels-empty');
+    if (hint) hint.hidden = !(viewMode === 'labels' && board.pieces.length && !board.pieces.some(hasLabel));
   }
   function syncViewSeg() {
     document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.view === viewMode)));
@@ -2438,7 +2794,7 @@
     // Read the wall like a visitor: left to right, top to bottom. Labeled
     // pieces if there are any, else every piece that isn't words, else all.
     const order = readingOrder();
-    const labeled = order.filter(hasLabel);
+    const labeled = order.filter(worthVisiting);
     if (labeled.length) return labeled;
     const art = order.filter(p => p.type !== 'text');
     return art.length ? art : order;
@@ -2483,9 +2839,9 @@
         const stops = total === n ? '' : ` The walk visits the ${total === 1 ? 'one' : total} with wall text.`;
         addLine(label, 'w-why', `${plural(n, 'piece')} on the wall.${stops} Use the arrows, or swipe, to walk it.`);
       } else {
-        addLine(label, 'w-why', dots ? `${dots} of ${n} have a red dot so far, one for each thing that came true.` : 'No red dots yet. When something comes true, give it one.');
+        addLine(label, 'w-why', dots ? `${dots} of ${n} have a gold star so far, one for each thing that came true.` : 'No gold stars yet. When something comes true, give it one.');
       }
-      if (dots && walkIdx >= total) label.appendChild(Object.assign(document.createElement('span'), { className: 'w-dot' }));
+      if (dots && walkIdx >= total) label.appendChild(walkStar());
       // Fit the wall into the space above the card, so the card covers nothing.
       const lr = label.getBoundingClientRect();
       const availH = (lr.top > 0 ? lr.top - r.top : r.height * 0.7) - 40;
@@ -2505,7 +2861,7 @@
     } else {
       addLine(label, 'w-name', describe(p));
     }
-    if (p.dot) label.appendChild(Object.assign(document.createElement('span'), { className: 'w-dot', title: 'Yours' }));
+    if (p.dot) label.appendChild(walkStar());
     const lr = label.getBoundingClientRect();
     const besideRoom = r.width - lr.right - 40;
     const beside = besideRoom > r.width * 0.45;
@@ -2517,6 +2873,13 @@
     const tx = freeLeft + aw / 2 - (b.x + b.w / 2) * s;
     const ty = freeTop + ah / 2 - (b.y + b.h / 2) * s;
     setView(s, tx, ty);
+  }
+  function walkStar() {
+    const st = document.createElement('img');
+    st.className = 'w-star';
+    st.src = bakedUrl.get('vb:star') || brandFile('vb:star');
+    st.alt = 'Came true';
+    return st;
   }
   function addLine(parent, cls, text) {
     const el = document.createElement('p');
@@ -2633,11 +2996,18 @@
 
   // ===== Hang the show (export) =====
   let hangFmt = 'poster';
+  let hangBackdrop = 'paper'; // poster and lock screen: cream paper or cork
   let hangCache = {};
   let hangBlobs = {};
   let filmStop = null;
   const FILM_MAX = 7, FILM_OPEN = 1500, FILM_HOLD = 1300, FILM_CLOSE = 1700, FILM_MOVE = 600;
 
+  // The wall, drawn onto a canvas at 2x. Exports used to go through
+  // html-to-image, which copies the DOM into an SVG foreignObject and paints
+  // that SVG onto a canvas. WebKit paints the SVG before the photos inside it
+  // have decoded, so in Safari the poster came out with empty frames and only
+  // their shadows. Everything is drawn here directly instead, from images that
+  // are decoded first.
   let captureChain = Promise.resolve();
   function captureWall(withLabels) {
     const run = captureChain.then(() => captureWallNow(withLabels));
@@ -2647,41 +3017,364 @@
   async function captureWallNow(withLabels) {
     const key = withLabels ? 'labels' : 'bare';
     if (hangCache[key]) return hangCache[key];
-    const prevSel = selectedId;
-    select(null);
-    labelsEl.style.display = withLabels ? '' : 'none';
-    try {
-      if (!window.htmlToImage) throw new Error('export library not loaded');
-      if (fontEmbedCSS === null) {
-        try { fontEmbedCSS = await htmlToImage.getFontEmbedCSS(wall); } catch (e) { fontEmbedCSS = ''; }
-      }
-      const opts = {
-        pixelRatio: 2,
-        width: W(), height: H(),
-        style: { transform: 'none', left: '0', top: '0' },
-        fontEmbedCSS: fontEmbedCSS || undefined,
-        filter: (n) => !(n.classList && (n.classList.contains('sel-box') || n.id === 'wall-empty')),
-      };
-      // Safari draws foreignObject images lazily; the first pass often comes
-      // back with holes where photos should be.
-      if (/Apple/.test(navigator.vendor)) { try { await htmlToImage.toCanvas(wall, Object.assign({}, opts, { pixelRatio: 0.25 })); } catch (e) { /* warm-up only */ } }
-      const url = await htmlToImage.toPng(wall, opts);
-      const img = await loadImg(url);
-      hangCache[key] = img;
-      return img;
-    } finally {
-      labelsEl.style.display = '';
-      if (prevSel && byId(prevSel)) select(prevSel);
+    await boardFontsReady();
+    const c = await drawWall(2, withLabels);
+    hangCache[key] = c;
+    return c;
+  }
+
+  // ----- Canvas drawing of the wall, its pieces and its labels -----
+  const imgCache = new Map();
+  function decodedImg(src) {
+    if (!imgCache.has(src)) {
+      const pr = loadImg(src).then(async (im) => { try { await im.decode(); } catch (e) { /* drawn anyway */ } return im; });
+      pr.catch(() => imgCache.delete(src));
+      imgCache.set(src, pr);
+    }
+    return imgCache.get(src);
+  }
+  // Every face on the wall, loaded before anything is drawn with it.
+  async function boardFontsReady() {
+    const loads = [];
+    board.pieces.forEach(p => {
+      if (p.type === 'text') loads.push(document.fonts.load(`${p.italic ? 'italic ' : ''}${p.weight || 600} 40px ${p.family || FONTS[0].family}`, p.content));
+      if (p.type === 'sticker' && !isBrandSticker(p.src)) loads.push(document.fonts.load('40px "Noto Color Emoji"', p.src));
+    });
+    loads.push(document.fonts.load('700 20px "Bricolage Grotesque"'), document.fonts.load('400 20px Inter'), document.fonts.load('600 20px Inter'));
+    try { await Promise.all(loads); } catch (e) { /* fallback faces */ }
+  }
+  let drawK = 1; // shadows are in device pixels, so they scale by hand
+  function shade(x, blur, dy, a, dx) {
+    if (drawPlain) return;
+    x.shadowColor = `rgba(22, 19, 31, ${a})`;
+    x.shadowBlur = blur * drawK;
+    x.shadowOffsetX = (dx || 0) * drawK;
+    x.shadowOffsetY = dy * drawK;
+  }
+  function noShade(x) { x.shadowColor = 'rgba(0,0,0,0)'; x.shadowBlur = 0; x.shadowOffsetX = 0; x.shadowOffsetY = 0; }
+  // object-fit: cover, anchored to the top like the wall's photos.
+  function drawCover(x, im, dx, dy, dw, dh) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const s = Math.max(dw / iw, dh / ih);
+    const sw = dw / s, sh = dh / s;
+    x.drawImage(im, (iw - sw) / 2, 0, sw, sh, dx, dy, dw, dh);
+  }
+  function drawContain(x, im, dx, dy, dw, dh) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const s = Math.min(dw / iw, dh / ih);
+    x.drawImage(im, dx + (dw - iw * s) / 2, dy + (dh - ih * s) / 2, iw * s, ih * s);
+  }
+  // CSS polygon() in % or px, as a path in the piece's own box.
+  function polygonPath(css, L, T, w, h) {
+    const m = /polygon\((.*)\)/.exec(css || '');
+    if (!m) return null;
+    const path = new Path2D();
+    m[1].split(',').forEach((pair, i) => {
+      const [a, b] = pair.trim().split(/\s+/);
+      const px = a.endsWith('%') ? L + parseFloat(a) / 100 * w : L + parseFloat(a);
+      const py = b.endsWith('%') ? T + parseFloat(b) / 100 * h : T + parseFloat(b);
+      if (i) path.lineTo(px, py); else path.moveTo(px, py);
+    });
+    path.closePath();
+    return path;
+  }
+  function rectPath(l, t, w, h) { const p = new Path2D(); p.rect(l, t, w, h); return p; }
+  function ellipsePath(l, t, w, h) { const p = new Path2D(); p.ellipse(l + w / 2, t + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); return p; }
+
+  async function drawWall(k, withLabels) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(W() * k); c.height = Math.round(H() * k);
+    const x = c.getContext('2d');
+    drawK = k;
+    x.scale(k, k);
+    await paintWallBg(x, W(), H());
+    const order = board.pieces.slice().sort((a, b) => (a.z || 0) - (b.z || 0));
+    for (const p of order) {
+      x.save();
+      try { await drawPiece(x, p); } catch (e) { /* one piece never sinks the export */ }
+      x.restore();
+    }
+    if (withLabels) drawLabels(x);
+    drawK = 1;
+    return c;
+  }
+
+  async function paintWallBg(x, w, h, opts) {
+    opts = opts || {};
+    const pt = opts.paint || paint();
+    const wallpaper = opts.paint ? null : board.wallpaper;
+    x.save();
+    if (wallpaper) {
+      const im = await decodedImg(wallpaper);
+      drawCover(x, im, 0, 0, w, h);
+    } else {
+      x.fillStyle = pt.hex;
+      x.fillRect(0, 0, w, h);
+      if (pt.tex) await tileTexture(x, pt.tex, w, h, CORK_TILE);
+    }
+    if (opts.light != null ? opts.light : board.light) drawLighting(x, w, h, wallpaper ? 'dark' : pt.id === 'cork' ? 'cork' : pt.tone);
+    x.restore();
+  }
+  async function tileTexture(x, src, w, h, tile) {
+    let im;
+    try { im = await decodedImg(src); } catch (e) { return; }
+    const pat = x.createPattern(im, 'repeat');
+    if (pat && pat.setTransform && window.DOMMatrix) {
+      pat.setTransform(new DOMMatrix().scale(tile / im.naturalWidth));
+      x.fillStyle = pat;
+      x.fillRect(0, 0, w, h);
+    } else {
+      for (let ty = 0; ty < h; ty += tile) for (let tx = 0; tx < w; tx += tile) x.drawImage(im, tx, ty, tile + 0.5, tile + 0.5);
     }
   }
+  // The same light as #wall-light in styles.css.
+  function drawLighting(x, w, h, tone) {
+    if (tone === 'cork') {
+      let g = x.createRadialGradient(w * 0.3, 0, 0, w * 0.3, 0, Math.max(w, h) * 0.72);
+      g.addColorStop(0, 'rgba(255,243,220,0.30)'); g.addColorStop(1, 'rgba(255,243,220,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      g = x.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, 'rgba(60,32,6,0.26)'); g.addColorStop(0.12, 'rgba(60,32,6,0)'); g.addColorStop(0.88, 'rgba(60,32,6,0)'); g.addColorStop(1, 'rgba(60,32,6,0.26)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, 'rgba(60,32,6,0.10)'); g.addColorStop(0.3, 'rgba(60,32,6,0)'); g.addColorStop(0.7, 'rgba(60,32,6,0)'); g.addColorStop(1, 'rgba(60,32,6,0.22)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      return;
+    }
+    const light = tone === 'light';
+    const top = light ? 'rgba(255,250,238,0.45)' : 'rgba(255,246,225,0.16)';
+    const floor = light ? 'rgba(60,50,30,0.08)' : 'rgba(0,0,0,0.16)';
+    const edge = light ? 'rgba(60,50,30,0.12)' : 'rgba(0,0,0,0.22)';
+    let g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, top); g.addColorStop(0.38, 'rgba(0,0,0,0)'); g.addColorStop(0.72, 'rgba(0,0,0,0)'); g.addColorStop(1, floor);
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    const e = 120;
+    [[0, 0, e, 0, 0, 0, e, h], [w, 0, w - e, 0, w - e, 0, e, h], [0, 0, 0, e, 0, 0, w, e], [0, h, 0, h - e, 0, h - e, w, e]].forEach(([x0, y0, x1, y1, rx, ry, rw, rh]) => {
+      const gg = x.createLinearGradient(x0, y0, x1, y1);
+      gg.addColorStop(0, edge); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(rx, ry, rw, rh);
+    });
+  }
+
+  async function drawPiece(x, p) {
+    x.translate(p.x + p.w / 2, p.y + p.h / 2);
+    x.rotate((p.rot || 0) * Math.PI / 180);
+    const w = p.w, h = p.h, L = -w / 2, T = -h / 2;
+    if (p.type === 'text') drawWords(x, p, L, T, w, h);
+    else if (p.type === 'sticker') await drawSticker(x, p, L, T, w, h);
+    else await drawImagePiece(x, p, L, T, w, h);
+    if (p.dot && !drawPlain) {
+      noShade(x);
+      const r = starSize(p) / 2;
+      const im = await decodedImg(await brandStickerSrc('vb:star'));
+      x.save();
+      x.translate(L + w - r * 0.35, T + r * 0.35);
+      x.rotate(12 * Math.PI / 180);
+      shade(x, 6, 3, 0.3);
+      drawContain(x, im, -r, -r, r * 2, r * 2);
+      x.restore();
+    }
+  }
+
+  function drawWords(x, p, L, T, w, h) {
+    const size = p.size || WORDS_SIZE;
+    x.font = `${p.italic ? 'italic ' : ''}${p.weight || 600} ${size}px ${p.family || FONTS[0].family}`;
+    x.fillStyle = p.color || paint().ink;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    const lines = wrapText(x, p.content || '', w + 1);
+    const lh = size * 1.05;
+    let y = -((lines.length - 1) * lh) / 2;
+    lines.forEach(l => { x.fillText(l, 0, y); y += lh; });
+  }
+
+  async function drawSticker(x, p, L, T, w, h) {
+    const m = Math.min(w, h);
+    if (isBrandSticker(p.src)) {
+      const im = await decodedImg(await brandStickerSrc(p.src));
+      shade(x, 12, 8, 0.24);
+      drawContain(x, im, L, T, w, h);
+      return;
+    }
+    x.font = `${m * 0.8}px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    shade(x, 12, 10, 0.22);
+    x.fillText(p.src, 0, m * 0.04);
+  }
+
+  async function drawImagePiece(x, p, L, T, w, h) {
+    const im = await decodedImg(p.src);
+    if (p.kind === 'drawing') { drawContain(x, im, L, T, w, h); return; }
+    if (p.cutout) { shade(x, 16, 12, 0.3); drawContain(x, im, L, T, w, h); return; }
+    const m = Math.min(w, h);
+    const fw = clamp(m * 0.045, 8, 26), mw = clamp(m * 0.09, 10, 44);
+    const f = p.frame || 'none';
+    const framed = (fill, inner) => {
+      shade(x, 36, 18, 0.32);
+      x.fillStyle = fill;
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      inner();
+    };
+    const oak = () => {
+      const g = x.createLinearGradient(L, T, L + w * 0.35, T + h);
+      g.addColorStop(0, '#c99d6c'); g.addColorStop(0.45, '#b88a5a'); g.addColorStop(1, '#8f6339');
+      return g;
+    };
+    const mat = (inset) => {
+      x.fillStyle = '#f5f2ea';
+      x.fillRect(L + inset, T + inset, w - inset * 2, h - inset * 2);
+      const g = x.createLinearGradient(0, T + inset, 0, T + inset + 6);
+      g.addColorStop(0, 'rgba(0,0,0,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g;
+      x.fillRect(L + inset, T + inset, w - inset * 2, 6);
+    };
+    if (f === 'black' || f === 'oak') {
+      framed(f === 'black' ? '#171615' : oak(), () => {
+        mat(fw);
+        drawCover(x, im, L + fw + mw, T + fw + mw, w - (fw + mw) * 2, h - (fw + mw) * 2);
+      });
+    } else if (f === 'white') {
+      framed('#f7f5f0', () => drawCover(x, im, L + fw, T + fw, w - fw * 2, h - fw * 2));
+    } else if (f === 'oval') {
+      framed(oak(), () => {
+        mat(fw);
+        const i = fw + mw;
+        x.save();
+        x.clip(ellipsePath(L + i, T + i, w - i * 2, h - i * 2));
+        drawCover(x, im, L + i, T + i, w - i * 2, h - i * 2);
+        x.restore();
+      });
+    } else if (f === 'pin' || f === 'tape' || f === 'corners') {
+      const d = decoSizes(w, h);
+      const bw = f === 'corners' ? 0 : d.bw;
+      shade(x, 22, 10, 0.34);
+      x.fillStyle = '#ffffff';
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      drawCover(x, im, L + bw, T + bw, w - bw * 2, h - bw * 2);
+      if (!drawPlain) {
+        if (f === 'pin') drawPinHead(x, 0, T + bw + d.pr * 0.32, d.pr / 2, PIN_COLORS[pinColorOf(p.id)]);
+        else if (f === 'tape') drawTape(x, 0, T + d.th * 0.12, d.tw, d.th, tapeRotOf(p.id));
+        else drawCorners(x, L, T, w, h, d.cs);
+      }
+    } else if (f === 'polaroid') {
+      shade(x, 26, 12, 0.28);
+      x.fillStyle = '#fbf9f4';
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      drawCover(x, im, L + w * 0.06, T + w * 0.06, w * 0.88, h - w * 0.28);
+    } else if (f === 'circle' || f === 'torn' || f === 'star' || f === 'heart' || f === 'diamond') {
+      const path = f === 'circle' ? ellipsePath(L, T, w, h) : polygonPath(clipFor(p), L, T, w, h) || rectPath(L, T, w, h);
+      shade(x, 14, 10, 0.3);
+      x.fillStyle = '#ffffff';
+      x.fill(path);
+      noShade(x);
+      x.save();
+      x.clip(path);
+      drawCover(x, im, L, T, w, h);
+      x.restore();
+    } else {
+      shade(x, 26, 12, 0.28);
+      x.fillStyle = '#ffffff';
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      drawCover(x, im, L, T, w, h);
+    }
+  }
+
+  // Wall text, drawn where the wall shows it.
+  function drawLabels(x) {
+    labelsEl.querySelectorAll('.lbl').forEach(el => {
+      const p = byId(el.dataset.for);
+      if (!p) return;
+      const lx = el.offsetLeft, ly = el.offsetTop, lw = el.offsetWidth, lh = el.offsetHeight;
+      x.save();
+      x.translate(lx + lw / 2, ly + lh / 2);
+      x.rotate((parseFloat(el.dataset.tilt) || 0) * Math.PI / 180);
+      x.translate(-(lx + lw / 2), -(ly + lh / 2));
+      shade(x, 8, 4, 0.3);
+      const g = x.createLinearGradient(0, ly, 0, ly + lh);
+      g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#fbf3e6');
+      x.fillStyle = g;
+      x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, lh, 4) : x.rect(lx, ly, lw, lh); x.fill();
+      noShade(x);
+      drawPinHead(x, lx + lw / 2, ly + 1, 7, PIN_COLORS[pinColorOf(p.id)]);
+      el.querySelectorAll('p').forEach(line => {
+        const cls = line.className;
+        const fs = parseFloat(getComputedStyle(line).fontSize) || 13;
+        const cs = getComputedStyle(line);
+        x.font = `${cs.fontStyle === 'italic' ? 'italic ' : ''}${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+        x.fillStyle = cs.color;
+        x.textAlign = 'left';
+        x.textBaseline = 'top';
+        const top = line.offsetTop;
+        const lhPx = parseFloat(cs.lineHeight) || fs * 1.3;
+        const txt = cls.includes('lbl-by') ? line.textContent.toUpperCase() : line.textContent;
+        wrapText(x, txt, line.offsetWidth + 1).forEach((t, i) => x.fillText(t, lx + line.offsetLeft, ly + top + i * lhPx + (lhPx - fs) / 2));
+      });
+      x.restore();
+    });
+  }
+  // Masking tape: translucent cream with torn ends, as .deco-tape draws it.
+  function drawTape(x, cx, cy, tw, th, rot) {
+    x.save();
+    x.translate(cx, cy); x.rotate(rot * Math.PI / 180);
+    const path = new Path2D();
+    const teeth = 6, l = -tw / 2, t = -th / 2;
+    path.moveTo(l, t);
+    path.lineTo(l + tw, t);
+    for (let i = 1; i <= teeth; i++) path.lineTo(l + tw + (i % 2 ? -3 : 0), t + th * i / teeth);
+    path.lineTo(l, t + th);
+    for (let i = teeth - 1; i >= 0; i--) path.lineTo(l + (i % 2 ? 3 : 0), t + th * i / teeth);
+    path.closePath();
+    shade(x, 2, 1, 0.16);
+    const g = x.createLinearGradient(0, t, 0, t + th);
+    g.addColorStop(0, 'rgba(255,253,246,0.84)'); g.addColorStop(0.45, 'rgba(247,242,228,0.7)'); g.addColorStop(1, 'rgba(236,227,205,0.8)');
+    x.fillStyle = g; x.fill(path);
+    noShade(x);
+    x.fillStyle = 'rgba(255,255,255,0.35)';
+    x.fillRect(l + tw * 0.3, t, tw * 0.06, th);
+    x.restore();
+  }
+  // Photo corners: small ink pockets holding each corner.
+  function drawCorners(x, L, T, w, h, cs) {
+    x.save();
+    shade(x, 3, 1.5, 0.3);
+    x.fillStyle = '#16131f';
+    [[L, T, 1, 1], [L + w, T, -1, 1], [L, T + h, 1, -1], [L + w, T + h, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+      x.beginPath();
+      x.moveTo(cx - sx * 3, cy - sy * 3);
+      x.lineTo(cx + sx * cs, cy - sy * 3);
+      x.lineTo(cx - sx * 3, cy + sy * cs);
+      x.closePath();
+      x.fill();
+    });
+    x.restore();
+  }
+  // A glossy pin head, as the CSS draws it.
+  function drawPinHead(x, cx, cy, r, col) {
+    x.save();
+    shade(x, 2, 2, 0.35);
+    const g = x.createRadialGradient(cx - r * 0.28, cy - r * 0.4, 0, cx - r * 0.28, cy - r * 0.4, r * 1.45);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.16, col[1]); g.addColorStop(0.52, col[0]); g.addColorStop(1, col[2]);
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.fillStyle = g; x.fill();
+    noShade(x);
+    x.lineWidth = 1.5; x.strokeStyle = '#16131f'; x.stroke();
+    x.restore();
+  }
+
 
   async function fontsReady() {
     try {
       await Promise.all([
-        document.fonts.load('600 120px "Funnel Display"'),
-        document.fonts.load('400 40px "Host Grotesk"'),
-        document.fonts.load('italic 500 40px "Host Grotesk"'),
-        document.fonts.load('600 40px "Host Grotesk"'),
+        document.fonts.load('800 120px "Bricolage Grotesque"'),
+        document.fonts.load('700 40px "Bricolage Grotesque"'),
+        document.fonts.load('400 40px Inter'),
+        document.fonts.load('italic 500 40px Inter'),
+        document.fonts.load('600 40px Inter'),
       ]);
     } catch (e) { /* draw with fallbacks */ }
   }
@@ -2721,30 +3414,102 @@
     return new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   }
 
+  // ----- Brand pieces for exports -----
+  const CORK_PAINT = PAINTS[0];
+  const POSTER_INK = '#16131f', POSTER_INK2 = '#4a4556', POSTER_INK3 = '#6b6577';
+  function drawEyeAt(x, cx, cy, r) {
+    x.save();
+    const g = x.createRadialGradient(cx - r * 0.2, cy - r * 0.28, 0, cx, cy, r * 1.1);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#fbf8f6'); g.addColorStop(0.85, '#e6dfe6'); g.addColorStop(1, '#cfc6d3');
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = g; x.fill();
+    x.save(); x.clip();
+    const ix = cx + r * 0.07, iy = cy - r * 0.05, ir = r * 0.56;
+    const gi = x.createRadialGradient(ix, iy, 0, ix, iy, ir);
+    gi.addColorStop(0, '#bff0ff'); gi.addColorStop(0.45, '#2bb2f5'); gi.addColorStop(0.82, '#147fc2'); gi.addColorStop(1, '#0b4a7a');
+    x.beginPath(); x.arc(ix, iy, ir, 0, Math.PI * 2); x.fillStyle = gi; x.fill();
+    x.beginPath(); x.arc(ix, iy, ir * 0.46, 0, Math.PI * 2); x.fillStyle = POSTER_INK; x.fill();
+    x.beginPath(); x.ellipse(ix - ir * 0.34, iy - ir * 0.36, ir * 0.24, ir * 0.17, -0.5, 0, Math.PI * 2); x.fillStyle = '#ffffff'; x.fill();
+    x.restore();
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.lineWidth = Math.max(1.5, r * 0.11); x.strokeStyle = POSTER_INK; x.stroke();
+    x.restore();
+  }
+  // "visionbort" with the two o's as eyes sitting on the x-height, as in the
+  // home page's nav. Returns the width drawn.
+  function drawWordmark(x, left, baseline, fs, color, measureOnly) {
+    x.save();
+    x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
+    x.textAlign = 'left';
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = color || POSTER_INK;
+    const xh = fs * 0.54, er = xh / 2, gap = fs * 0.015;
+    let cx = left;
+    ['visi', 'o', 'nb', 'o', 'rt'].forEach(part => {
+      if (part === 'o') {
+        if (!measureOnly) drawEyeAt(x, cx + gap + er, baseline - er + fs * 0.012, er);
+        cx += er * 2 + gap * 2;
+      } else {
+        if (!measureOnly) x.fillText(part, cx, baseline);
+        cx += x.measureText(part).width;
+      }
+    });
+    x.restore();
+    return cx - left;
+  }
+  function drawStarAt(x, cx, cy, R) {
+    x.save();
+    x.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * 0.48 : R;
+      if (i) x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); else x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    x.closePath();
+    const g = x.createLinearGradient(0, cy - R, 0, cy + R);
+    g.addColorStop(0, '#ffe580'); g.addColorStop(0.55, '#ffd23f'); g.addColorStop(1, '#e0a800');
+    x.fillStyle = g; x.fill();
+    x.lineJoin = 'round'; x.lineWidth = Math.max(2, R * 0.11); x.strokeStyle = POSTER_INK; x.stroke();
+    x.restore();
+  }
+  // Paper: cream with a soft fall of light. Cork: Kevin's tile, lit like the wall.
+  async function paintBackdrop(x, w, h, kind, tile) {
+    if (kind === 'cork') {
+      x.fillStyle = CORK_PAINT.hex; x.fillRect(0, 0, w, h);
+      await tileTexture(x, CORK_PAINT.tex, w, h, tile || 900);
+      drawLighting(x, w, h, 'cork');
+    } else {
+      const g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#f8efe0');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+    }
+  }
+  // A pinned sheet of paper, for text on a cork backdrop.
+  function paperSheet(x, l, t, w, h, rot, pins) {
+    x.save();
+    x.translate(l + w / 2, t + h / 2); x.rotate(rot * Math.PI / 180); x.translate(-(l + w / 2), -(t + h / 2));
+    x.shadowColor = 'rgba(45,22,0,0.38)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+    const g = x.createLinearGradient(0, t, 0, t + h);
+    g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#fbf3e6');
+    x.fillStyle = g;
+    x.beginPath(); x.roundRect ? x.roundRect(l, t, w, h, 14) : x.rect(l, t, w, h); x.fill();
+    x.shadowColor = 'transparent';
+    if (pins) { drawPinHead(x, l + 44, t + 6, 22, PIN_COLORS.pool); drawPinHead(x, l + w - 44, t + 6, 22, PIN_COLORS.gum); }
+    x.restore();
+  }
+
   async function renderPoster() {
     const img = await captureWall(false);
     await fontsReady();
+    const cork = hangBackdrop === 'cork';
     const PW = 3600, PH = 4800, M = 240;
     const c = document.createElement('canvas');
     c.width = PW; c.height = PH;
     const x = c.getContext('2d');
-    x.fillStyle = '#f4f1ea';
-    x.fillRect(0, 0, PW, PH);
-    // Kicker with the red dot
-    x.fillStyle = '#c4122f';
-    x.beginPath(); x.arc(M + 22, M + 22, 22, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#55524b';
-    x.font = '600 52px "Host Grotesk", sans-serif';
-    x.textBaseline = 'middle';
-    x.fillText('VISIONBORT', M + 68, M + 24);
-    x.textAlign = 'right';
-    x.fillText(today().toUpperCase(), PW - M, M + 24);
-    x.textAlign = 'left';
+    await paintBackdrop(x, PW, PH, hangBackdrop);
     // Title: as big as fits on one line; a long one wraps to two lines.
     const title = showTitle.value.trim() || 'Untitled show';
     const maxTW = PW - M * 2;
     let fs = 340, lines = [title];
-    const setF = () => { x.font = `600 ${fs}px "Funnel Display", sans-serif`; };
+    const setF = () => { x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`; };
     setF();
     while (x.measureText(title).width > maxTW && fs > 200) { fs -= 10; setF(); }
     if (x.measureText(title).width > maxTW) {
@@ -2752,21 +3517,19 @@
       while (lines.length > 2 && fs > 120) { fs -= 10; setF(); lines = wrapText(x, title, maxTW); }
       lines = clampLines(x, lines, 2, maxTW);
     }
-    x.fillStyle = '#1c1b19';
-    x.textBaseline = 'alphabetic';
+    const titleBase = [];
     let ty = M + 120;
-    lines.forEach(l => { ty += fs * 0.92; x.fillText(l, M - fs * 0.04, ty); });
+    lines.forEach(() => { ty += fs * 0.92; titleBase.push(ty); });
     const top = ty + 140;
 
     // Wall text, laid out before the wall so the wall gets whatever is left.
-    const items = walkList().filter(hasLabel);
+    const items = walkList().filter(worthVisiting);
     const colGap = 160, colW = (PW - M * 2 - colGap) / 2, textW = colW - 110;
     const footerY = PH - M + 60;
-    // Each entry's lines and its exact drawn height at a type scale.
     const measureAt = (sc) => items.map(p => {
-      x.font = `500 italic ${58 * sc}px "Host Grotesk", sans-serif`;
+      x.font = `700 ${58 * sc}px "Bricolage Grotesque", sans-serif`;
       const nameLines = clampLines(x, wrapText(x, p.name || shorten(p.why, 70) || describe(p), textW), 2, textW);
-      x.font = `400 ${46 * sc}px "Host Grotesk", sans-serif`;
+      x.font = `400 ${46 * sc}px Inter, sans-serif`;
       const whyLines = p.name && p.why ? clampLines(x, wrapText(x, p.why, textW), 3, textW) : [];
       // Same arithmetic as the drawing below: 50 above, lines, by-line, 50 after.
       const h = (50 + nameLines.length * 70 + whyLines.length * 60 + (p.by ? 70 : 0) + 50) * sc;
@@ -2805,20 +3568,49 @@
       if (!layout) { shown = 0; layout = { at: 0, tall: 0 }; }
     }
     const listH = items.length ? layout.tall + (shown < items.length ? 90 * scale : 0) : 0;
-    // The wall
-    const availW = PW - M * 2;
+    const availW = PW - M * 2 - (cork ? 80 : 0);
     const availH = items.length ? footerY - 140 - top - listH - 170 : footerY - 160 - top;
     const k = Math.min(availW / img.width, availH / img.height);
     const ww = img.width * k, wh = img.height * k;
     const wx = (PW - ww) / 2;
-    const wy = items.length ? top : top + (availH - wh) / 2;
+    // Whatever height the wall can't use is shared above and below the
+    // wall and its list, so nothing piles up over the footer.
+    const wy = top + (availH - wh) / 2;
+    const startY = wy + wh + 170;
+
+    // On cork, the words sit on pinned paper.
+    if (cork) {
+      paperSheet(x, M - 90, M - 70, PW - M * 2 + 180, top - M - 10, -0.4, true);
+      if (items.length) paperSheet(x, M - 90, startY - 110, PW - M * 2 + 180, listH + 150, 0.3, true);
+      paperSheet(x, M - 90, footerY - 100, PW - M * 2 + 180, 150, -0.2, false);
+    }
+    // Kicker: the wordmark, and the month
+    drawWordmark(x, M, M + 44, 66, POSTER_INK);
+    x.fillStyle = POSTER_INK2;
+    x.font = '600 48px Inter, sans-serif';
+    x.textBaseline = 'alphabetic';
+    x.textAlign = 'right';
+    x.fillText(today().toUpperCase(), PW - M, M + 40);
+    x.textAlign = 'left';
+    x.fillStyle = POSTER_INK;
+    setF();
+    lines.forEach((l, i) => x.fillText(l, M - fs * 0.04, titleBase[i]));
+
+    // The wall, in a cream die-cut frame on cork
     x.save();
-    x.shadowColor = 'rgba(0,0,0,0.28)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+    if (cork) {
+      x.shadowColor = 'rgba(45,22,0,0.4)'; x.shadowBlur = 50; x.shadowOffsetY = 20;
+      x.fillStyle = '#fff8ef';
+      x.fillRect(wx - 36, wy - 36, ww + 72, wh + 72);
+      x.shadowColor = 'transparent';
+      x.lineWidth = 4; x.strokeStyle = 'rgba(22,19,31,0.5)'; x.strokeRect(wx - 36, wy - 36, ww + 72, wh + 72);
+    } else {
+      x.shadowColor = 'rgba(45,22,0,0.3)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+    }
     x.drawImage(img, wx, wy, ww, wh);
     x.restore();
 
     if (items.length) {
-      const startY = wy + wh + 170;
       const cols = [measured.slice(0, layout.at), measured.slice(layout.at, shown)];
       const sc = scale;
       cols.forEach((col, ci) => {
@@ -2826,17 +3618,18 @@
         const cx0 = M + ci * (colW + colGap);
         col.forEach(m => {
           const { p } = m;
-          if (p.dot) { x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cx0 + 30, cy + 32 * sc, 19 * sc, 0, Math.PI * 2); x.fill(); }
+          // A gold star for each piece that came true
+          if (p.dot) drawStarAt(x, cx0 + 36, cy + 30 * sc, 34 * sc);
           let ly = cy + 50 * sc;
-          x.fillStyle = '#1c1b19';
-          x.font = `500 italic ${58 * sc}px "Host Grotesk", sans-serif`;
+          x.fillStyle = POSTER_INK;
+          x.font = `700 ${58 * sc}px "Bricolage Grotesque", sans-serif`;
           m.nameLines.forEach(l => { x.fillText(l, cx0 + 110, ly); ly += 70 * sc; });
-          x.fillStyle = '#55524b';
-          x.font = `400 ${46 * sc}px "Host Grotesk", sans-serif`;
+          x.fillStyle = POSTER_INK2;
+          x.font = `400 ${46 * sc}px Inter, sans-serif`;
           m.whyLines.forEach(l => { x.fillText(l, cx0 + 110, ly); ly += 60 * sc; });
           if (p.by) {
-            x.font = `600 ${38 * sc}px "Host Grotesk", sans-serif`;
-            x.fillStyle = '#6f6b63';
+            x.font = `600 ${38 * sc}px Inter, sans-serif`;
+            x.fillStyle = POSTER_INK3;
             x.fillText(p.by.toUpperCase(), cx0 + 110, ly + 6 * sc);
             ly += 70 * sc;
           }
@@ -2845,21 +3638,27 @@
       });
       const more = items.length - shown;
       if (more > 0) {
-        x.fillStyle = '#55524b';
-        x.font = `500 italic ${46 * sc}px "Host Grotesk", sans-serif`;
+        x.fillStyle = POSTER_INK2;
+        x.font = `500 italic ${46 * sc}px Inter, sans-serif`;
         x.fillText(`And ${plural(more, 'more piece')} on the wall.`, M + 110, startY + layout.tall + 60 * sc);
       }
     }
-    // Footer
-    x.fillStyle = '#8a867e';
-    x.font = '500 40px "Host Grotesk", sans-serif';
-    x.fillText('Hung with Visionbort, middleton.io/visionbort', M, footerY);
+    // Footer: the wordmark with its eyes, and where to make one
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 42px Inter, sans-serif';
+    x.textAlign = 'left';
+    const hw = x.measureText('Hung with ').width;
+    x.fillText('Hung with ', M, footerY);
+    const wmW = drawWordmark(x, M + hw, footerY, 50, POSTER_INK);
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 42px Inter, sans-serif';
+    x.fillText(',  middleton.io/visionbort', M + hw + wmW, footerY);
     if (board.pieces.some(p => p.dot)) {
       x.textAlign = 'right';
-      const key = 'A red dot means it came true.';
+      const key = 'A gold star means it came true.';
       x.fillText(key, PW - M, footerY);
       const kw = x.measureText(key).width;
-      x.fillStyle = '#c4122f'; x.beginPath(); x.arc(PW - M - kw - 34, footerY - 14, 16, 0, Math.PI * 2); x.fill();
+      drawStarAt(x, PW - M - kw - 40, footerY - 15, 24);
       x.textAlign = 'left';
     }
     return c;
@@ -2873,34 +3672,108 @@
     c.width = LW; c.height = LH;
     const x = c.getContext('2d');
     if (board.wallpaper) {
-      const bg = await loadImg(board.wallpaper);
+      const bg = await decodedImg(board.wallpaper);
       const k = Math.max(LW / bg.width, LH / bg.height);
       x.drawImage(bg, (LW - bg.width * k) / 2, (LH - bg.height * k) / 2, bg.width * k, bg.height * k);
       x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, 0, LW, LH);
     } else {
-      x.fillStyle = paint().hex;
-      x.fillRect(0, 0, LW, LH);
-      const g = x.createRadialGradient(LW / 2, -LH * 0.1, 10, LW / 2, LH * 0.1, LH * 0.7);
-      g.addColorStop(0, 'rgba(255,246,225,0.22)'); g.addColorStop(1, 'rgba(255,246,225,0)');
-      x.fillStyle = g; x.fillRect(0, 0, LW, LH);
+      await paintBackdrop(x, LW, LH, hangBackdrop, 600);
     }
     // Clock and widgets live in the top third; leave it alone.
     const top = LH * 0.34, bottom = LH * 0.88, M = 64;
     const k = Math.min((LW - M * 2) / img.width, (bottom - top) / img.height);
     const ww = img.width * k, wh = img.height * k;
+    const wx = (LW - ww) / 2, wy = top + (bottom - top - wh) / 2;
     x.save();
-    x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
-    x.drawImage(img, (LW - ww) / 2, top + (bottom - top - wh) / 2, ww, wh);
+    if (hangBackdrop === 'cork' && !board.wallpaper) {
+      x.shadowColor = 'rgba(45,22,0,0.4)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+      x.fillStyle = '#fff8ef'; x.fillRect(wx - 14, wy - 14, ww + 28, wh + 28);
+      x.shadowColor = 'transparent';
+    } else {
+      x.shadowColor = 'rgba(45,22,0,0.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
+    }
+    x.drawImage(img, wx, wy, ww, wh);
     x.restore();
     const title = showTitle.value.trim();
     if (title) {
-      x.fillStyle = paint().tone === 'light' && !board.wallpaper ? '#1c1b19' : '#f1ede4';
-      let fs = 52;
-      x.font = `600 ${fs}px "Funnel Display", sans-serif`;
-      while (x.measureText(title).width > LW - 120 && fs > 30) { fs -= 2; x.font = `600 ${fs}px "Funnel Display", sans-serif`; }
+      const onDark = !!board.wallpaper;
+      let fs = 54;
+      x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
+      while (x.measureText(title).width > LW - 160 && fs > 30) { fs -= 2; x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`; }
+      const line = clampLines(x, wrapText(x, title, LW - 160), 1, LW - 160)[0];
+      const tw = x.measureText(line).width;
+      if (!onDark && hangBackdrop === 'cork') paperSheet(x, (LW - tw) / 2 - 44, LH * 0.925 - fs - 18, tw + 88, fs + 52, -0.6, false);
+      x.fillStyle = onDark ? '#fff8ef' : POSTER_INK;
       x.textAlign = 'center';
-      x.fillText(clampLines(x, wrapText(x, title, LW - 120), 1, LW - 120)[0], LW / 2, LH * 0.925);
+      x.fillText(line, LW / 2, LH * 0.925);
+      x.textAlign = 'left';
     }
+    return c;
+  }
+
+  // ----- Sticker sheet: every piece as a die-cut sticker, ready to print -----
+  let drawPlain = false; // no shadows or pins: a piece on its own
+  async function pieceCanvas(p, k) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(p.w * k)); c.height = Math.max(1, Math.round(p.h * k));
+    const x = c.getContext('2d');
+    x.scale(k, k);
+    x.translate(p.w / 2, p.h / 2);
+    drawPlain = true;
+    try {
+      const L = -p.w / 2, T = -p.h / 2;
+      if (p.type === 'text') drawWords(x, p, L, T, p.w, p.h);
+      else if (p.type === 'sticker') await drawSticker(x, p, L, T, p.w, p.h);
+      else await drawImagePiece(x, p, L, T, p.w, p.h);
+    } finally { drawPlain = false; }
+    return c;
+  }
+  async function renderSheet() {
+    await boardFontsReady();
+    await fontsReady();
+    const SW = 1700, SH = 2200, M = 110, head = 190, foot = 130, gap = 46;
+    const c = document.createElement('canvas');
+    c.width = SW; c.height = SH;
+    const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, SW, SH);
+    // Each piece, flat, die-cut with a light cut line around a white border.
+    const cuts = [];
+    for (const p of readingOrder()) {
+      try {
+        const k = Math.min(2, 900 / Math.max(p.w, p.h));
+        const pc = await pieceCanvas(p, k);
+        const cut = dieCut(pc, { r: Math.round(16 * k / 2) + 6, key: 3, keyColor: '#c9c1b3', noUrl: true });
+        cuts.push({ c: cut.canvas, w: cut.w / k, h: cut.h / k });
+      } catch (e) { /* skip a piece that will not draw */ }
+    }
+    // Shelf-pack in reading order at the biggest scale that fits the page.
+    const AW = SW - M * 2, AH = SH - head - foot - M;
+    const pack = (s) => {
+      let rowX = 0, rowY = 0, rowH = 0;
+      const at = [];
+      for (const it of cuts) {
+        const w = it.w * s, h = it.h * s;
+        if (rowX > 0 && rowX + w > AW) { rowY += rowH + gap; rowX = 0; rowH = 0; }
+        at.push({ it, x: rowX, y: rowY, w, h });
+        rowX += w + gap; rowH = Math.max(rowH, h);
+      }
+      return { at, h: rowY + rowH };
+    };
+    let lo = 0.05, hi = 3;
+    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; const r = pack(mid); if (r.h <= AH && r.at.every(a => a.w <= AW)) lo = mid; else hi = mid; }
+    const placed = pack(lo);
+    const oy = head + (AH - placed.h) / 2;
+    placed.at.forEach(a => x.drawImage(a.it.c, M + a.x, oy + a.y, a.w, a.h));
+    // Header and footer
+    drawWordmark(x, M, 112, 54, POSTER_INK);
+    x.fillStyle = POSTER_INK2;
+    x.font = '600 34px Inter, sans-serif';
+    x.textAlign = 'right';
+    x.fillText(clampLines(x, wrapText(x, showTitle.value.trim() || 'Sticker sheet', 800), 1, 800)[0], SW - M, 108);
+    x.textAlign = 'left';
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 28px Inter, sans-serif';
+    x.fillText('Print on sticker paper and cut along the light lines. Have fun doing it.', M, SH - 70);
     return c;
   }
 
@@ -2988,21 +3861,21 @@
         x.fillStyle = '#1c1b19';
         let tfs = 76;
         const headline = shot.kind === 'open' ? title : 'That is the show.';
-        x.font = `600 ${tfs}px "Funnel Display", sans-serif`;
-        while (x.measureText(headline).width > cardW - 96 && tfs > 52) { tfs -= 4; x.font = `600 ${tfs}px "Funnel Display", sans-serif`; }
+        x.font = `800 ${tfs}px "Bricolage Grotesque", sans-serif`;
+        while (x.measureText(headline).width > cardW - 96 && tfs > 52) { tfs -= 4; x.font = `800 ${tfs}px "Bricolage Grotesque", sans-serif`; }
         const hl = clampLines(x, wrapText(x, headline, cardW - 96), 1, cardW - 96)[0];
         x.fillText(hl, cardX + 48, FH - 120 - ch + 120);
         x.fillStyle = '#55524b';
-        x.font = '400 40px "Host Grotesk", sans-serif';
+        x.font = '400 40px Inter, sans-serif';
         const dots = board.pieces.filter(p => p.dot).length;
-        const sub = shot.kind === 'open' ? `${plural(board.pieces.length, 'piece')} on the wall` : (dots ? `${plural(dots, 'red dot')} so far` : 'Hung with Visionbort');
+        const sub = shot.kind === 'open' ? `${plural(board.pieces.length, 'piece')} on the wall` : (dots ? `${plural(dots, 'gold star')} so far` : 'Hung with Visionbort');
         x.fillText(sub, cardX + 48, FH - 120 - ch + 200);
-        if (shot.kind === 'close' && dots) { x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 10, FH - 120 - ch + 10, 24, 0, Math.PI * 2); x.fill(); }
+        if (shot.kind === 'close' && dots) drawStarAt(x, cardX + cardW - 14, FH - 120 - ch + 14, 34);
       } else if (shot.p) {
         const p = shot.p;
-        x.font = '500 italic 54px "Host Grotesk", sans-serif';
+        x.font = '700 54px "Bricolage Grotesque", sans-serif';
         const nameLines = clampLines(x, wrapText(x, p.name || shorten(p.why, 70) || describe(p), cardW - 96), 2, cardW - 96);
-        x.font = '400 38px "Host Grotesk", sans-serif';
+        x.font = '400 38px Inter, sans-serif';
         const whyLines = p.name && p.why ? clampLines(x, wrapText(x, p.why, cardW - 96), 3, cardW - 96) : [];
         const ch = 80 + nameLines.length * 66 + whyLines.length * 52 + (p.by ? 70 : 0) + 30;
         const top = FH - 120 - ch;
@@ -3010,16 +3883,13 @@
         x.fillRect(cardX, top, cardW, ch);
         let ly = top + 96;
         x.fillStyle = '#1c1b19';
-        x.font = '500 italic 54px "Host Grotesk", sans-serif';
+        x.font = '700 54px "Bricolage Grotesque", sans-serif';
         nameLines.forEach(l => { x.fillText(l, cardX + 48, ly); ly += 66; });
         x.fillStyle = '#55524b';
-        x.font = '400 38px "Host Grotesk", sans-serif';
+        x.font = '400 38px Inter, sans-serif';
         whyLines.forEach(l => { x.fillText(l, cardX + 48, ly); ly += 52; });
-        if (p.by) { x.font = '600 32px "Host Grotesk", sans-serif'; x.fillText(p.by.toUpperCase(), cardX + 48, ly + 20); }
-        if (p.dot) {
-          x.fillStyle = '#fbfaf7'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 30, 0, Math.PI * 2); x.fill();
-          x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 24, 0, Math.PI * 2); x.fill();
-        }
+        if (p.by) { x.font = '600 32px Inter, sans-serif'; x.fillText(p.by.toUpperCase(), cardX + 48, ly + 20); }
+        if (p.dot) drawStarAt(x, cardX + cardW - 10, top + 10, 34);
       }
       x.globalAlpha = 1;
     };
@@ -3093,8 +3963,12 @@
     stopFilm();
     saveBtn.disabled = true;
     document.querySelectorAll('.hang-choice').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fmt === hangFmt)));
+    const hasBackdrop = hangFmt === 'poster' || hangFmt === 'lock';
+    $('#hang-backdrop').hidden = !hasBackdrop;
+    document.querySelectorAll('#hang-backdrop [data-bd]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.bd === hangBackdrop)));
+    const key = hangKey();
     frame.innerHTML = '<div class="spinner" aria-hidden="true"></div>';
-    if (hangBlobs[hangFmt]) return showHangResult(hangBlobs[hangFmt]);
+    if (hangBlobs[key]) return showHangResult(hangBlobs[key]);
     try {
       let blob;
       if (hangFmt === 'film') {
@@ -3103,11 +3977,11 @@
         if (!blob) return;
       } else {
         cap.textContent = 'Preparing a preview';
-        const c = hangFmt === 'poster' ? await renderPoster() : hangFmt === 'lock' ? await renderLock() : await renderWallOnly();
-        blob = await canvasBlob(c, 'image/jpeg', 0.92);
+        const c = hangFmt === 'poster' ? await renderPoster() : hangFmt === 'lock' ? await renderLock() : hangFmt === 'sheet' ? await renderSheet() : await renderWallOnly();
+        blob = hangFmt === 'sheet' ? await canvasBlob(c, 'image/png') : await canvasBlob(c, 'image/jpeg', 0.92);
       }
       if (seq !== hangSeq) return;
-      hangBlobs[hangFmt] = blob;
+      hangBlobs[key] = blob;
       showHangResult(blob);
     } catch (e) {
       if (seq !== hangSeq) return;
@@ -3117,6 +3991,7 @@
         : 'That did not render. Try again, or pick another format.';
     }
   }
+  const hangKey = () => (hangFmt === 'poster' || hangFmt === 'lock') ? hangFmt + ':' + hangBackdrop : hangFmt;
   function showHangResult(blob) {
     const frame = $('#hang-frame');
     const url = URL.createObjectURL(blob);
@@ -3128,19 +4003,19 @@
     } else {
       const img = document.createElement('img');
       img.src = url;
-      img.alt = { poster: 'Poster preview', lock: 'Lock screen preview', wall: 'Preview of the wall' }[hangFmt] || 'Preview';
+      img.alt = { poster: 'Poster preview', lock: 'Lock screen preview', wall: 'Preview of the wall', sheet: 'Sticker sheet preview' }[hangFmt] || 'Preview';
       frame.appendChild(img);
     }
-    const caps = { poster: '18 by 24 inches at 200 dpi, ready to print', lock: 'Sized for a phone lock screen', wall: 'The whole wall at 2x', film: `A vertical walkthrough, about ${filmSeconds()} seconds` };
+    const caps = { poster: '18 by 24 inches at 200 dpi, ready to print', lock: 'Sized for a phone lock screen', wall: 'The whole wall at 2x', sheet: 'Letter size at 200 dpi. Print on sticker paper and cut along the lines.', film: `A vertical walkthrough, about ${filmSeconds()} seconds` };
     $('#hang-cap').textContent = caps[hangFmt];
     $('#hang-save').disabled = false;
   }
   async function saveHang() {
-    const blob = hangBlobs[hangFmt];
+    const blob = hangBlobs[hangKey()];
     if (!blob) return;
     const base = fileSlug(showTitle.value.trim(), 'visionbort');
-    const ext = hangFmt === 'film' ? (blob.type.includes('mp4') ? 'mp4' : 'webm') : 'jpg';
-    const name = `${base}-${hangFmt === 'lock' ? 'lock-screen' : hangFmt}.${ext}`;
+    const ext = hangFmt === 'film' ? (blob.type.includes('mp4') ? 'mp4' : 'webm') : hangFmt === 'sheet' ? 'png' : 'jpg';
+    const name = `${base}-${{ lock: 'lock-screen', sheet: 'sticker-sheet' }[hangFmt] || hangFmt}.${ext}`;
     const file = new File([blob], name, { type: blob.type });
     // On phones the share sheet is where Save Image lives.
     const touch = window.matchMedia('(pointer: coarse)').matches;
@@ -3552,14 +4427,14 @@
     const lines = [];
     if (p.why) lines.push(`Why it matters: ${p.why}`);
     if (p.by) lines.push(`By ${p.by}`);
-    lines.push('', 'How is it going? If it came true, give it a red dot.', `Your wall${show ? ` (${show})` : ''}: ${APP_URL}`);
+    lines.push('', 'How is it going? If it came true, give it a gold star.', `Your wall${show ? ` (${show})` : ''}: ${APP_URL}`);
     return buildIcs([{ uid: `${p.id}-${ymd(date)}`, date, summary: `Check in: ${pieceTitle(p)}`, description: lines.join('\n') }]);
   }
   function showReminder(date) {
     const show = showTitle.value.trim() || 'your wall';
-    const listed = readingOrder().filter(hasLabel);
+    const listed = readingOrder().filter(worthVisiting);
     const lines = ['A few minutes with your wall. What moved? What came true?', ''];
-    listed.slice(0, 20).forEach(p => lines.push(`${p.dot ? '(red dot) ' : ''}${pieceTitle(p)}${p.by ? `, by ${p.by}` : ''}`));
+    listed.slice(0, 20).forEach(p => lines.push(`${p.dot ? '(came true) ' : ''}${pieceTitle(p)}${p.by ? `, by ${p.by}` : ''}`));
     if (listed.length > 20) lines.push(`and ${listed.length - 20} more`);
     lines.push('', APP_URL);
     return buildIcs([{ uid: `show-${ymd(date)}-${Math.random().toString(36).slice(2, 8)}`, date, rrule: 'FREQ=MONTHLY;COUNT=12', summary: `Walk your wall: ${show}`, description: lines.join('\n') }]);
@@ -3625,6 +4500,41 @@
   // For tests and for anyone reading the console.
   window.visionbortCalendar = { parseByWhen, buildIcs };
 
+  // ===== Came true =====
+  // The gold star drops onto the piece, and a small burst of our stickers goes up.
+  function confettiAt(id) {
+    if (reduceMotion()) return;
+    const dom = domOf(id);
+    if (!dom || !dom.animate) return;
+    const r = dom.getBoundingClientRect();
+    let layer = document.getElementById('confetti');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    const cx = r.left + r.width / 2 - 17, cy = r.top + r.height / 2 - 17;
+    for (let i = 0; i < 16; i++) {
+      const img = document.createElement('img');
+      const st = i % 3 === 0 ? 'star' : BRAND_STICKERS[i % BRAND_STICKERS.length].id;
+      img.src = bakedUrl.get('vb:' + st) || brandFile('vb:' + st);
+      img.alt = '';
+      layer.appendChild(img);
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const v = 120 + Math.random() * 170;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v;
+      const turn = (Math.random() - 0.5) * 540, sc = 0.55 + Math.random() * 0.55;
+      const anim = img.animate([
+        { transform: `translate(${cx}px, ${cy}px) scale(0.2) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${cx + dx * 0.8}px, ${cy + dy * 0.8}px) scale(${sc}) rotate(${turn * 0.6}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${cx + dx}px, ${cy + dy + 200}px) scale(${sc}) rotate(${turn}deg)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 400, delay: Math.random() * 90, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' });
+      anim.onfinish = () => img.remove();
+      anim.oncancel = () => img.remove();
+    }
+  }
+
   // ===== Toasts =====
   function toast(msg, opts) {
     opts = opts || {};
@@ -3651,6 +4561,11 @@
     updateEmpty();
     updateUndoButtons();
     buildCtx();
+  }
+  function updateTidyBar() {
+    const bar = $('#tidy-bar');
+    if (bar) bar.hidden = viewMode !== 'arrange' || board.pieces.length < 2;
+    ['#opt-shuffle', '#opt-tidy'].forEach(q => { const b = $(q); if (b) b.disabled = board.pieces.length < 2 && q === '#opt-shuffle' || !board.pieces.length; });
   }
 
   // ===== Events =====
@@ -3714,6 +4629,10 @@
     });
     $('#opt-ask').addEventListener('click', () => { askWhy = !askWhy; lsSet(ASK_KEY, askWhy ? '1' : '0'); updateAskUI(); });
     $('#opt-example').addEventListener('click', () => { closeMenu(); loadExample(); });
+    $('#opt-shuffle').addEventListener('click', () => { closeMenu(); shuffleWall(); });
+    $('#opt-tidy').addEventListener('click', () => { closeMenu(); tidyWall(); });
+    $('#btn-shuffle').addEventListener('click', shuffleWall);
+    $('#btn-tidy').addEventListener('click', tidyWall);
     $('#opt-new').addEventListener('click', () => { closeMenu(); showDialog($('#dlg-new'), $('#new-cancel')); });
     $('#new-cancel').addEventListener('click', closeDialog);
     $('#new-go').addEventListener('click', () => { closeDialog(); newWall(); });
@@ -3756,6 +4675,8 @@
 
     // Card
     $('#card-close').addEventListener('click', () => { closeCard(); });
+    $('#card-next-btn').addEventListener('click', nextInQueue);
+    $('#card-skip').addEventListener('click', () => { const id = cardForId; closeCard(); if (id) focusPiece(id); });
     $('#card-why').addEventListener('input', (e) => cardEdit('why', e.target.value));
     $('#card-name').addEventListener('input', (e) => cardEdit('name', e.target.value));
     $('#card-by').addEventListener('input', (e) => cardEdit('by', e.target.value));
@@ -3765,7 +4686,7 @@
       if (p && p[field] !== p[field].trim()) { p[field] = p[field].trim(); renderLabels(); save(); }
     }));
     $('#card-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#card-by').focus(); });
-    $('#card-by').addEventListener('keydown', (e) => { if (e.key === 'Enter') closeCard(); });
+    $('#card-by').addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (askQueue.length) nextInQueue(); else closeCard(); } });
     $('#cut-close').addEventListener('click', closeDialog);
     $('#cut-cancel').addEventListener('click', closeDialog);
     $('#cut-keep').addEventListener('click', keepCut);
@@ -3832,18 +4753,15 @@
       pushUndo();
       cardDirty = true;
       p.dot = !p.dot;
-      p.dotAt = p.dot ? new Date().toISOString().slice(0, 10) : undefined;
+      p.dotAt = p.dot ? isoDay(new Date()) : undefined; // the local day, not UTC's
       setDotUI(p.dot, p);
-      renderLabels(p.dot ? p.id : null);
       const dom = domOf(p.id);
-      if (dom) dom.setAttribute('aria-label', describe(p));
+      if (dom) { renderStar(dom, p, p.dot); dom.setAttribute('aria-label', describe(p)); }
+      renderLabels();
       save();
       if (p.dot) {
-        const first = !lsGet('visionbort-dot-seen');
-        lsSet('visionbort-dot-seen', '1');
-        toast(first
-          ? 'Red dot. In a gallery it means a piece has found its home; on your wall it means this came true.'
-          : 'Red dot. It came true.', { ms: first ? 9000 : 4500 });
+        confettiAt(p.id);
+        toast('Gold star. It came true.');
       }
     });
 
@@ -3896,6 +4814,53 @@
       previewHang();
     }));
     $('#hang-save').addEventListener('click', saveHang);
+    document.querySelectorAll('#hang-backdrop [data-bd]').forEach(b => b.addEventListener('click', () => {
+      if (hangBackdrop === b.dataset.bd) return;
+      hangBackdrop = b.dataset.bd;
+      previewHang();
+    }));
+  }
+
+  // ===== The eye =====
+  // The eye from the lockup is the mark. Where it shows in the chrome it
+  // watches the pointer, as on the home page; with reduced motion it holds still.
+  function eyeSVG(cls) {
+    return `<svg class="eye ${cls || ''}" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
+      <circle r="45" fill="url(#vb-sclera)"/>
+      <g clip-path="url(#vb-eyeclip)"><g class="eye-look">
+        <circle cx="3" cy="-2" r="25" fill="url(#vb-iris)"/>
+        <circle cx="3" cy="-2" r="25" fill="none" stroke="#0b3f6a" stroke-width="2" stroke-opacity=".8"/>
+        <circle cx="3" cy="-2" r="11.5" fill="#16131f"/>
+        <ellipse cx="-5.5" cy="-11" rx="6" ry="4.2" fill="#fff" transform="rotate(-30 -5.5 -11)"/>
+        <circle cx="10.5" cy="5" r="2" fill="#fff" opacity=".9"/>
+      </g><ellipse cx="0" cy="-43" rx="45" ry="17" fill="#7b6f88" opacity=".16"/></g>
+      <ellipse cx="-19" cy="-22.5" rx="11.7" ry="5.8" fill="#fff" opacity=".85" transform="rotate(-38 -19 -22.5)"/>
+      <circle r="45" fill="none" stroke="#16131f" stroke-width="5"/>
+    </svg>`;
+  }
+  function placeEyes(root) {
+    (root || document).querySelectorAll('[data-eye]').forEach(slot => {
+      if (!slot.firstChild) slot.innerHTML = eyeSVG(slot.dataset.eye);
+    });
+  }
+  let eyePt = null, eyeRaf = 0;
+  function lookAtPointer() {
+    eyeRaf = 0;
+    if (!eyePt || reduceMotion()) return;
+    document.querySelectorAll('.eye-look').forEach(g => {
+      const r = g.ownerSVGElement.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = eyePt.x - (r.left + r.width / 2), dy = eyePt.y - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, d / 260) * 11;
+      g.setAttribute('transform', `translate(${(dx / d * k).toFixed(1)} ${(dy / d * k).toFixed(1)})`);
+    });
+  }
+  function watchEyes() {
+    window.addEventListener('pointermove', (e) => {
+      eyePt = { x: e.clientX, y: e.clientY };
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(lookAtPointer);
+    }, { passive: true });
   }
 
   // ===== Helpers =====
@@ -3933,6 +4898,8 @@
 
   // ===== Boot =====
   async function init() {
+    placeEyes();
+    watchEyes();
     renderStickers();
     renderPaints();
     bind();

@@ -1,28 +1,33 @@
-/* ===== Visionbort: Opening Night =====
-   The board is a gallery wall. Chrome is label-stock paper sitting on top of
-   it; the one accent is the gallery red dot. Every color is a token below. */
+/* ===== Visionbort =====
+   The board is a cork wall (gallery walls are still a paint away). Chrome is
+   cream paper pinned over it, in the home page's Bricolage and Inter, with
+   ink keylines. A gold star on a piece says it came true. Every color is a
+   token below. */
 
 :root {
-  /* Chrome: label stock */
-  --stock: #fbfaf7;
-  --stock-2: #f2f0eb;
-  --stock-3: #e7e4dd;
-  --ink: #1c1b19;
-  --ink-2: #47453f;          /* 9.3:1 on stock */
-  --ink-3: #66635c;          /* 5.9:1 on stock */
-  --rule: rgba(28, 27, 25, 0.12);
-  --rule-2: rgba(28, 27, 25, 0.2);
-  --room: #d9d5cd;           /* the room around the wall */
+  /* Chrome: cream paper */
+  --stock: #fffcf5;
+  --stock-2: #f6eedf;
+  --stock-3: #eadfcb;
+  --ink: #16131f;
+  --ink-2: #4a4556;          /* 8.9:1 on stock */
+  --ink-3: #686277;          /* 5.7:1 on stock */
+  --rule: rgba(22, 19, 31, 0.12);
+  --rule-2: rgba(22, 19, 31, 0.22);
+  --room: #e8d9c0;           /* the room around the wall */
 
-  /* Red means one thing here: it came true. In a gallery a red dot beside
-     a work means it has been sold, that it found its home. Nothing else in
-     the interface is red: actions are ink, warnings are ink. */
-  --dot: #c4122f;            /* white on it: 5.9:1 */
-  --dot-hover: #a50e27;
-  --dot-ink: #a50e27;        /* red text on stock: 6.9:1 */
-  --dot-wash: rgba(196, 18, 47, 0.1);
-  --on-dot: #ffffff;
-  /* Actions and focus are ink, so red stays the dot's alone. */
+  /* Pushpins: the home page's glossy heads */
+  --pin-pool: #2bb2f5; --pin-pool-hi: #a5e4ff; --pin-pool-lo: #0e5f8d;
+  --pin-gum: #ff4fa8; --pin-gum-hi: #ffb6da; --pin-gum-lo: #a51f66;
+  --pin-lemon: #ffd23f; --pin-lemon-hi: #fff3b0; --pin-lemon-lo: #9c7400;
+  --pin-lagoon: #15b5a5; --pin-lagoon-hi: #a2efe6; --pin-lagoon-lo: #0a675d;
+  --pin-tangerine: #f2762e; --pin-tangerine-hi: #ffd0aa; --pin-tangerine-lo: #933a08;
+  --cork: #c79a62;
+
+  /* Came true is a gold star, the one bit of gold in the chrome. */
+  --star: #ffd23f;
+  --star-wash: rgba(255, 210, 63, 0.18);
+  /* Actions and focus are ink. */
   --act: var(--ink);
   --act-hover: #3a3833;
   --on-act: var(--stock);
@@ -32,23 +37,25 @@
   --sel: #ffffff;
   --sel-halo: rgba(20, 19, 17, 0.55);
 
-  /* Labels are always white card stock, whatever the paint */
-  --label-bg: #fbfaf7;
-  --label-ink: #1c1b19;
-  --label-ink-2: #55524b;
+  /* Labels are always cream paper tags, whatever the paint */
+  --label-bg: #fffcf5;
+  --label-bg-2: #fbf3e6;
+  --label-ink: #16131f;
+  --label-ink-2: #4a4556;
 
   /* Type */
-  --font-display: 'Funnel Display', 'Host Grotesk', system-ui, sans-serif;
-  --font-ui: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-emoji: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
 
   /* Shape and depth */
   --radius: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
-  --shadow-chrome: 0 1px 0 rgba(0, 0, 0, 0.03), 0 10px 30px rgba(20, 19, 17, 0.14), 0 2px 6px rgba(20, 19, 17, 0.08);
-  --shadow-dlg: 0 30px 80px rgba(20, 19, 17, 0.35), 0 4px 12px rgba(20, 19, 17, 0.15);
-  --scrim: rgba(20, 19, 17, 0.48);
+  --shadow-chrome: 0 1px 1px rgba(45, 22, 0, 0.14), 0 10px 26px -6px rgba(45, 22, 0, 0.3);
+  --shadow-dlg: 0 30px 80px rgba(45, 22, 0, 0.4), 0 4px 12px rgba(45, 22, 0, 0.18);
+  --scrim: rgba(22, 19, 31, 0.48);
+  --keyline: 1.5px solid var(--ink);
 
   /* Layout */
   --bar-h: 56px;
@@ -62,6 +69,7 @@
   --t: 220ms;
 
   /* Wall paints. The wall picks one through [data-paint]. */
+  --paint-cork: #c79a62;
   --paint-salon: #2e4537;
   --paint-white: #eeebe4;
   --paint-plaster: #d6cfc2;
@@ -83,19 +91,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --stock: #1f1e1c;
-    --stock-2: #2a2926;
-    --stock-3: #36342f;
-    --ink: #f3f1ec;
-    --ink-2: #cdc9c1;        /* 11:1 on stock */
-    --ink-3: #a6a29a;        /* 6.6:1 on stock */
-    --rule: rgba(243, 241, 236, 0.12);
-    --rule-2: rgba(243, 241, 236, 0.22);
-    --room: #121210;
-    --dot: #cf1d3a;          /* white on it: 5.3:1 */
-    --dot-hover: #e0304c;
-    --dot-ink: #ff7d90;      /* red text on stock: 6.4:1 */
-    --dot-wash: rgba(255, 125, 144, 0.14);
+    --stock: #201c26;
+    --stock-2: #2b2632;
+    --stock-3: #38323f;
+    --ink: #f6f0e6;
+    --ink-2: #d2cbd8;        /* 11:1 on stock */
+    --ink-3: #aaa3b2;        /* 6.6:1 on stock */
+    --rule: rgba(246, 240, 230, 0.12);
+    --rule-2: rgba(246, 240, 230, 0.24);
+    --room: #17131b;
+    --star-wash: rgba(255, 210, 63, 0.14);
     --act-hover: #d9d5cd;     /* ink is light in dark mode; hover lightens toward it */
     --shadow-chrome: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.5);
     --shadow-dlg: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -137,16 +142,18 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 38px; padding: 8px 14px;
-  border: 1px solid var(--rule-2); border-radius: var(--radius-pill);
+  border: var(--keyline); border-radius: var(--radius-pill);
   background: var(--stock); color: var(--ink);
-  font-weight: 500; font-size: 14px; white-space: nowrap;
-  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  box-shadow: 0 2px 0 var(--ink);
+  font-weight: 600; font-size: 14px; white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
 }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover:not(:disabled) { background: var(--stock-2); }
 .btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .btn.primary:hover:not(:disabled) { background: var(--act-hover); border-color: var(--act-hover); }
-.btn.primary:disabled { background: var(--stock-3); border-color: var(--stock-3); color: var(--ink-3); }
+.btn.primary:disabled { background: var(--stock-3); border-color: var(--stock-3); color: var(--ink-3); box-shadow: none; }
 .btn.danger { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .btn.lg { min-height: 46px; padding: 11px 20px; font-size: 15px; }
 .ib {
@@ -189,16 +196,19 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   height: var(--bar-h);
   display: flex; align-items: center; gap: 6px;
   padding: 0 10px 0 12px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule-2);
 }
-.mark { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); border-radius: var(--radius-sm); }
-.mark svg { width: 28px; height: 28px; }
+.mark { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink); border-radius: var(--radius-pill); }
+.mark svg { width: 32px; height: 32px; overflow: visible; }
+.eye-slot { display: contents; }
+.eye .eye-look { transition: transform 120ms linear; }
+@media (prefers-reduced-motion: reduce) { .eye .eye-look { transition: none; } }
 #show-title {
   min-width: 0; flex: 0 1 280px;
   height: 36px; padding: 0 10px;
   border: 1px solid transparent; border-radius: var(--radius-sm);
   background: transparent;
-  font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.015em;
   text-overflow: ellipsis;
 }
 #show-title:hover { border-color: var(--rule); }
@@ -210,7 +220,7 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
    collided with Undo on tablets). On short screens, landscape phones, it
    stays in the bar so the wall keeps its height. Keep app.js viewsFloat()
    in step with this query. */
-@media (max-width: 1000px) and (min-height: 501px) {
+@media (min-width: 761px) and (max-width: 1000px) and (min-height: 501px) {
   #views {
     position: fixed; left: 50%; top: calc(var(--bar-h) + 10px); transform: translateX(-50%); z-index: 25;
     box-shadow: var(--shadow-chrome); background: var(--stock);
@@ -267,7 +277,13 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   background: var(--paint);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 40px 90px rgba(0, 0, 0, 0.28);
   --s: 1;
-  --paint: var(--paint-salon);
+  --paint: var(--paint-cork);
+}
+/* Cork: Kevin's cork tile, in a cream die-cut frame like the home page's board */
+#wall[data-paint="cork"] {
+  --paint: var(--paint-cork);
+  background: var(--paint-cork) url("tex/cork.webp") 0 0 / 512px 512px repeat;
+  box-shadow: 0 0 0 14px #fff8ef, 0 0 0 15.5px rgba(22, 19, 31, 0.55), 0 4px 6px 14px rgba(45, 22, 0, 0.2), 0 40px 90px rgba(45, 22, 0, 0.3);
 }
 #wall[data-paint="salon"] { --paint: var(--paint-salon); }
 #wall[data-paint="white"] { --paint: var(--paint-white); }
@@ -291,19 +307,34 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   --wash-floor: rgba(60, 50, 30, 0.08);
   --wash-edge: rgba(60, 50, 30, 0.12);
 }
+/* On cork: the home page's light from the top left, edges a little darker.
+   drawLighting() in app.js paints the same numbers into exports. */
+#wall[data-paint="cork"] #wall-light {
+  box-shadow: none;
+  background:
+    radial-gradient(circle 1152px at 30% 0, rgba(255, 243, 220, 0.3), rgba(255, 243, 220, 0)),
+    linear-gradient(90deg, rgba(60, 32, 6, 0.26), rgba(60, 32, 6, 0) 12%, rgba(60, 32, 6, 0) 88%, rgba(60, 32, 6, 0.26)),
+    linear-gradient(180deg, rgba(60, 32, 6, 0.1), rgba(60, 32, 6, 0) 30%, rgba(60, 32, 6, 0) 70%, rgba(60, 32, 6, 0.22));
+}
 #wall.no-light #wall-light { display: none; }
 #pieces, #labels { position: absolute; inset: 0; }
 #pieces { isolation: isolate; }
 #labels { pointer-events: none; }
 
+/* The empty wall: a paper note pinned in the middle, with the eye on it */
 #wall-empty {
-  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-  width: 640px; text-align: center; pointer-events: none;
-  color: rgba(255, 255, 255, 0.82);
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-1deg);
+  width: 600px; padding: 40px 48px 42px; text-align: center; pointer-events: none;
+  background: linear-gradient(180deg, var(--label-bg), var(--label-bg-2)); color: var(--label-ink);
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.32), 0 6px 10px -2px rgba(45, 22, 0, 0.34), 0 24px 40px -16px rgba(45, 22, 0, 0.4);
 }
-#wall[data-tone="light"] #wall-empty { color: rgba(28, 27, 25, 0.66); }
-.we-kicker { margin: 0 0 10px; font-family: var(--font-display); font-size: 52px; font-weight: 500; letter-spacing: -0.02em; }
-.we-line { margin: 0; font-size: 24px; }
+#wall-empty::before, #wall-empty::after { content: ''; position: absolute; top: -10px; width: 26px; height: 26px; }
+#wall-empty::before { left: 28px; }
+#wall-empty::after { right: 28px; }
+#wall-empty .eye { display: block; width: 92px; height: 92px; margin: 0 auto 14px; overflow: visible; }
+.we-kicker { margin: 0 0 10px; font-family: var(--font-display); font-size: 50px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.we-line { margin: 0; font-size: 22px; color: var(--label-ink-2); }
 
 #drop-hint {
   position: absolute; inset: 12px; z-index: 5; pointer-events: none;
@@ -361,6 +392,37 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .piece[data-frame="oak"] .mat img { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
 .piece[data-frame="oval"] .mat img { border-radius: 50%; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25); }
 .piece[data-frame="white"] .mat { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18); }
+/* The cork wall's styles: a print pushed in with a pin, held with masking
+   tape, or slipped into photo corners. drawImagePiece() matches these. */
+.piece[data-frame="pin"] .art,
+.piece[data-frame="tape"] .art,
+.piece[data-frame="corners"] .art {
+  padding: var(--bw); background: #fff;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.3), 0 3px 5px -1px rgba(45, 22, 0, 0.34), 0 14px 22px -8px rgba(45, 22, 0, 0.38);
+}
+.piece[data-frame="corners"] .art { padding: 0; }
+.art .deco-pin {
+  position: absolute; left: 50%; top: calc(var(--bw) + var(--pr) * 0.32);
+  width: var(--pr); height: var(--pr); margin: calc(var(--pr) / -2) 0 0 calc(var(--pr) / -2);
+  box-shadow: calc(var(--pr) * 0.12) calc(var(--pr) * 0.22) calc(var(--pr) * 0.18) rgba(22, 19, 31, 0.35), 0 0 0 1.5px #16131f;
+  pointer-events: none;
+}
+.deco-tape {
+  position: absolute; left: 50%; top: calc(var(--th) * 0.12);
+  width: var(--tw); height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2);
+  transform: rotate(var(--tape-rot, -2deg));
+  background:
+    linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.35) 30% 36%, transparent 36%),
+    linear-gradient(180deg, rgba(255, 253, 246, 0.84), rgba(247, 242, 228, 0.7) 45%, rgba(236, 227, 205, 0.8));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 16%, 100% 33%, calc(100% - 3px) 50%, 100% 66%, calc(100% - 3px) 83%, 100% 100%, 0 100%, 3px 83%, 0 66%, 3px 50%, 0 33%, 3px 16%);
+  filter: drop-shadow(0 1px 1px rgba(22, 19, 31, 0.16));
+  pointer-events: none;
+}
+.deco-corner { position: absolute; width: calc(var(--cs) + 3px); height: calc(var(--cs) + 3px); background: #16131f; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(22, 19, 31, 0.3)); }
+.deco-corner.tl { left: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.deco-corner.tr { right: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.deco-corner.bl { left: -3px; bottom: -3px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.deco-corner.br { right: -3px; bottom: -3px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 /* Instant photo */
 .piece[data-frame="polaroid"] .art {
   padding: 6% 6% 22%;
@@ -390,6 +452,8 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22));
   user-select: none;
 }
+/* Our stickers: the die-cut edge is baked into the image (see bakeSticker) */
+.piece[data-type="sticker"] .art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; }
 /* Words: wall vinyl. Flat on purpose. */
 .piece[data-type="text"] .art {
   display: flex; align-items: center; justify-content: center;
@@ -431,41 +495,92 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   background: var(--sel); box-shadow: 0 0 0 calc(0.5px / var(--s)) var(--sel-halo);
 }
 
+/* Press, lift, settle. Individual transform properties on the art, so the
+   piece's own rotation (on .piece) is left alone. */
+.piece .art { transition: scale 160ms var(--ease), rotate 160ms var(--ease), filter 160ms var(--ease); }
+.piece.lifted .art { scale: 1.035; rotate: 1deg; filter: drop-shadow(0 22px 18px rgba(45, 22, 0, 0.34)); }
+.piece.lifted { z-index: 100000 !important; }
+.piece.settle .art { animation: settle 440ms cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes settle { 0% { scale: 1.035; } 45% { scale: 0.985; } 100% { scale: 1; } }
+#labels .lbl { transition: opacity 160ms var(--ease); }
+#labels .lbl.moving, #labels.resting .lbl { opacity: 0; }
+/* Shuffle: each piece is tossed up and comes down in its new spot */
+.piece.tossing .art { animation: toss 640ms cubic-bezier(.3, .9, .4, 1) var(--toss-delay, 0ms) both; }
+@keyframes toss { 0% { translate: 0 0; scale: 1; } 38% { translate: 0 -34px; scale: 1.08; } 100% { translate: 0 0; scale: 1; } }
+/* Stickers peel up at a corner on hover */
+@media (hover: hover) {
+  .piece[data-type="sticker"]:not(.lifted):not(.selected):hover .art,
+  .piece.cutout:not(.lifted):not(.selected):hover .art {
+    transform-origin: 0 0;
+    transform: perspective(520px) rotate3d(1, -1, 0, 16deg);
+    filter: drop-shadow(6px 14px 10px rgba(45, 22, 0, 0.32));
+  }
+  .piece[data-type="sticker"] .art, .piece.cutout .art { transition: transform 220ms var(--ease), filter 220ms var(--ease), scale 160ms var(--ease), rotate 160ms var(--ease); }
+}
 .pop-in { animation: pop-in 280ms var(--ease) both; }
 @keyframes pop-in {
   from { opacity: 0.4; transform: rotate(var(--rot, 0deg)) scale(0.94) translateY(10px); }
   to { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(1); }
 }
 
-/* ===== Wall labels ===== */
+/* ===== Pushpins =====
+   One glossy head, in the pin color its element names. The ring is ink in
+   both color schemes: it is part of the pin, not the chrome. */
+.pinhead, .lbl::before, #wall-empty::before, #wall-empty::after, .dlg.paper::before, .dlg.paper::after {
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0, var(--ph) 16%, var(--pc) 52%, var(--pl) 100%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #16131f;
+  --pc: var(--pin-pool); --ph: var(--pin-pool-hi); --pl: var(--pin-pool-lo);
+}
+.pc-gum, #wall-empty::after, .dlg.paper::after { --pc: var(--pin-gum); --ph: var(--pin-gum-hi); --pl: var(--pin-gum-lo); }
+.pc-lemon { --pc: var(--pin-lemon); --ph: var(--pin-lemon-hi); --pl: var(--pin-lemon-lo); }
+.pc-lagoon { --pc: var(--pin-lagoon); --ph: var(--pin-lagoon-hi); --pl: var(--pin-lagoon-lo); }
+.pc-tangerine { --pc: var(--pin-tangerine); --ph: var(--pin-tangerine-hi); --pl: var(--pin-tangerine-lo); }
+
+/* ===== Wall labels: cream paper tags, pinned under their piece ===== */
 .lbl {
   position: absolute;
-  width: 190px;
+  width: 196px;
   overflow-wrap: anywhere;
-  padding: 10px 12px 11px;
-  background: var(--label-bg);
+  padding: 15px 14px 12px;
+  background: linear-gradient(180deg, var(--label-bg), var(--label-bg-2));
   color: var(--label-ink);
   font-family: var(--font-ui);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.3), 0 4px 8px -1px rgba(45, 22, 0, 0.3);
 }
-.lbl-name { margin: 0; font-size: 14px; font-style: italic; font-weight: 500; line-height: 1.25; }
+.lbl::before { content: ''; position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; }
+.lbl-name { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .lbl-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--label-ink-2); }
 .lbl-why:first-child { margin-top: 0; font-size: 13px; color: var(--label-ink); }
-.lbl-by { margin: 6px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink-2); }
-.lbl-dot {
-  position: absolute; right: -6px; top: -6px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--dot); box-shadow: 0 0 0 2px var(--label-bg), 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-.lbl.solo-dot { width: auto; padding: 0; background: none; box-shadow: none; }
-.lbl.solo-dot .lbl-dot { position: static; display: block; width: 18px; height: 18px; }
+.lbl-by { margin: 7px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink-2); }
 body[data-view="labels"] .lbl { width: 230px; }
-.lbl.just-dotted .lbl-dot { animation: dot-in 520ms var(--ease) both; }
-@keyframes dot-in {
-  0% { transform: scale(0); }
-  60% { transform: scale(1.35); }
-  100% { transform: scale(1); }
+/* Came true: a gold star sticker on the piece's corner. It drops in and
+   bounces when it is given. drawPiece() draws the same star in exports. */
+.piece > .star-badge {
+  position: absolute; z-index: 3; right: calc(var(--star) * -0.15); top: calc(var(--star) * -0.15);
+  width: var(--star); height: var(--star); margin: calc(var(--star) * -0.35) calc(var(--star) * -0.35) 0 0;
+  transform: rotate(12deg); pointer-events: none; user-select: none;
+  filter: drop-shadow(0 3px 3px rgba(45, 22, 0, 0.32));
 }
+.piece > .star-badge.dropping { animation: star-drop 680ms cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes star-drop {
+  0% { transform: translateY(-80px) rotate(-30deg) scale(1.7); opacity: 0; }
+  55% { transform: translateY(4px) rotate(16deg) scale(0.9); opacity: 1; }
+  75% { transform: translateY(-6px) rotate(10deg) scale(1.06); }
+  100% { transform: rotate(12deg); }
+}
+/* Confetti of our stickers when something comes true */
+#confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+#confetti img { position: absolute; left: 0; top: 0; width: 34px; height: 34px; object-fit: contain; will-change: transform, opacity; }
+
+/* ===== Shuffle and Tidy ===== */
+#tidy-bar {
+  position: fixed; left: 16px; bottom: calc(16px + var(--safe-b)); z-index: 20;
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+}
+#opt-shuffle, #opt-tidy { display: none; }
 
 /* ===== Zoom ===== */
 #zoom {
@@ -484,7 +599,8 @@ body[data-view="labels"] .lbl { width: 230px; }
   position: fixed; left: 50%; bottom: calc(14px + var(--safe-b)); z-index: 20;
   transform: translateX(-50%);
   display: flex; gap: 2px; padding: 6px;
-  border-radius: 18px; box-shadow: var(--shadow-chrome);
+  border: var(--keyline); border-radius: 18px;
+  box-shadow: 0 3px 0 var(--ink), 0 14px 24px -10px rgba(45, 22, 0, 0.45);
 }
 .tool {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -543,6 +659,19 @@ body[data-view="labels"] .lbl { width: 230px; }
   font-family: var(--font-emoji); font-size: 30px; line-height: 1;
 }
 .grid-stickers button:hover { background: var(--stock-2); }
+/* Our own pack, first: die-cut like the home page's stickers */
+.grid-brand { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+.grid-brand button { position: relative; padding: 0; overflow: hidden; transition: background var(--t-fast); }
+.grid-brand img {
+  position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; object-fit: contain; transform: rotate(-4deg);
+  transition: transform var(--t) var(--ease);
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(1px 0 0 #16131f) drop-shadow(-1px 0 0 #16131f) drop-shadow(0 1px 0 #16131f) drop-shadow(0 -1px 0 #16131f)
+          drop-shadow(0 4px 4px rgba(22, 19, 31, 0.25));
+}
+.grid-brand button:hover img { transform: rotate(-1deg) translateY(-3px) scale(1.04); }
+.pane-sub { margin: 14px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.pane-sub:first-child { margin-top: 2px; }
 
 .grid-paint { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .paint {
@@ -589,12 +718,14 @@ body[data-view="labels"] .lbl { width: 230px; }
   background: var(--stock);
 }
 .dot-toggle:hover { background: var(--stock-2); }
-.dot-swatch { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 2px dashed var(--ink-3); transition: background var(--t), border-color var(--t), transform var(--t) var(--ease); }
+.star-swatch { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--ink-3); transition: border-color var(--t), transform var(--t) var(--ease); }
+.star-swatch img { width: 20px; height: 20px; opacity: 0.35; filter: grayscale(1); transition: opacity var(--t), filter var(--t); }
+.dot-toggle[aria-pressed="true"] .star-swatch { border-color: transparent; transform: scale(1.15) rotate(12deg); }
+.dot-toggle[aria-pressed="true"] .star-swatch img { opacity: 1; filter: none; width: 26px; height: 26px; }
 .dot-text { display: grid; gap: 2px; }
 .dot-text strong { font-size: 14.5px; font-weight: 600; }
 .dot-text small { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
-.dot-toggle[aria-pressed="true"] { border-color: var(--dot); background: var(--dot-wash); }
-.dot-toggle[aria-pressed="true"] .dot-swatch { background: var(--dot); border: 2px solid var(--dot); transform: scale(1.08); }
+.dot-toggle[aria-pressed="true"] { border-color: var(--ink); background: var(--star-wash); }
 
 /* ===== Context bar ===== */
 #ctx {
@@ -645,6 +776,14 @@ body[data-view="labels"] .lbl { width: 230px; }
 .frame-chip.oval { background: var(--frame-oak-1); }
 .frame-chip.oval::after { inset: 4px; border-radius: 50%; box-shadow: 0 0 0 3px var(--mat); }
 .frame-chip.polaroid { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.frame-chip.pin, .frame-chip.tape, .frame-chip.corners { background: #fff; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.frame-chip.pin::after, .frame-chip.tape::after { inset: 3px; }
+.frame-chip.corners::after { inset: 2px; }
+.frame-chip.pin::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 2px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--pin-gum); box-shadow: 0 0 0 1.2px #16131f; }
+.frame-chip.tape::before { content: ''; position: absolute; z-index: 1; left: 5px; right: 5px; top: -3px; height: 7px; background: rgba(240, 232, 212, 0.92); transform: rotate(-4deg); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15); }
+.frame-chip.corners::before { content: ''; position: absolute; z-index: 1; inset: 0; background:
+  linear-gradient(135deg, #16131f 6px, transparent 6px), linear-gradient(225deg, #16131f 6px, transparent 6px),
+  linear-gradient(45deg, #16131f 6px, transparent 6px), linear-gradient(315deg, #16131f 6px, transparent 6px); }
 .frame-chip.polaroid::after { inset: 3px 3px 8px; }
 .frame-chip.circle { background: transparent; }
 .frame-chip.circle::after { inset: 2px; border-radius: 50%; }
@@ -672,8 +811,6 @@ body[data-view="labels"] .lbl { width: 230px; }
 .walk-label .w-name, .lbl-name { text-wrap: balance; }
 .dlg h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
 .dlg p { margin: 0 0 16px; color: var(--ink-2); }
-.dlg .kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-.dlg .kicker::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
 .dlg .lede { font-size: 16px; line-height: 1.5; margin-bottom: 20px; }
 .dlg .fld { margin-bottom: 4px; }
 .dlg .check { margin: 12px 0 20px; }
@@ -686,6 +823,43 @@ body[data-view="labels"] .lbl { width: 230px; }
   .dlg { padding: 18px; }
 }
 #welcome-example { display: block; margin: 12px auto 0; }
+
+/* Welcome: a sheet of cream paper pinned to the cork, the cut-letter
+   wordmark and the motto on top. Paper is paper in dark mode too. */
+.dlg.paper {
+  --stock: #fffcf5; --stock-2: #f6eedf; --stock-3: #eadfcb;
+  --ink: #16131f; --ink-2: #4a4556; --ink-3: #686277;
+  --rule: rgba(22, 19, 31, 0.12); --rule-2: rgba(22, 19, 31, 0.22);
+  --act: #16131f; --act-hover: #2c2836; --on-act: #fffcf5; --focus: #16131f;
+  color-scheme: light;
+  background: linear-gradient(180deg, #fffcf5, #fbf3e6); color: var(--ink);
+  border-radius: 8px; padding-top: 34px; overflow: visible;
+  rotate: -0.5deg;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.32), 0 8px 14px -4px rgba(45, 22, 0, 0.4), 0 40px 70px -20px rgba(45, 22, 0, 0.5);
+}
+.dlg.paper::before, .dlg.paper::after { content: ''; position: absolute; top: -9px; width: 22px; height: 22px; z-index: 2; }
+.dlg.paper::before { left: 22px; }
+.dlg.paper::after { right: 22px; }
+#scrim.cork-scrim { background: rgba(45, 22, 0, 0.3); }
+.wordmark { display: flex; justify-content: center; gap: 0; margin: 0 0 10px; }
+.wm-t {
+  position: relative; display: grid; place-items: center;
+  width: 38px; height: 44px; margin: 0 -1.5px;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1;
+  transform: rotate(var(--r));
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(22, 19, 31, 0.12), 0 1px 1px rgba(45, 22, 0, 0.3), 0 4px 6px -1px rgba(45, 22, 0, 0.3);
+}
+.wm-t.pinned::before {
+  content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0, var(--pin-pool-hi) 16%, var(--pin-pool) 52%, var(--pin-pool-lo) 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35), 0 0 0 1.2px #16131f;
+}
+.wm-eye svg { width: 30px; height: 30px; }
+.dlg .motto { margin: 0 0 18px; text-align: center; font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink-2); }
+.dlg.paper h1 { font-size: 38px; font-weight: 800; text-align: left; }
+@media (max-width: 760px) { .wm-t { width: 30px; height: 36px; font-size: 27px; } .wm-eye svg { width: 24px; height: 24px; } .dlg.paper h1 { font-size: 30px; } }
 .dlg .fine { margin: 16px 0 0; font-size: 12.5px; text-align: center; color: var(--ink-3); }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .dlg-head h2 { margin: 0; }
@@ -726,7 +900,8 @@ body[data-view="labels"] .lbl { width: 230px; }
 .hang-choice small { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
 .hang-choice:hover { background: var(--stock-2); }
 .hang-choice[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.hang-preview { margin: 0; display: grid; gap: 8px; }
+.hang-preview { margin: 0; display: grid; gap: 8px; align-content: start; }
+.hang-backdrop { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .hang-frame {
   --hf: min(52vh, 460px);
   height: var(--hf);
@@ -793,7 +968,7 @@ body[data-view="walk"] #wall { transition: transform 900ms var(--ease); }
 .walk-label .w-name { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
 .walk-label .w-why { margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: var(--label-ink-2); }
 .walk-label .w-by { margin: 12px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink-2); }
-.walk-label .w-dot { position: absolute; right: -9px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px var(--label-bg), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.walk-label .w-star { position: absolute; right: -16px; top: -18px; width: 40px; height: 40px; transform: rotate(12deg); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
 .walk-label.end .w-name { font-size: 34px; }
 .walk-nav {
   position: absolute; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%);
@@ -821,22 +996,31 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 
 /* ===== Phones ===== */
 @media (max-width: 760px) {
-  :root { --bar-h: 52px; --dock-h: 64px; }
-  #bar { gap: 2px; padding: 0 6px 0 8px; }
-  .mark { width: 32px; }
-  #show-title { font-size: 17px; padding: 0 6px; flex: 1 1 auto; }
-  #views button { height: 36px; padding: 0 12px; font-size: 13px; }
+  /* Two rows: the title row, then Arrange / Wall text / Walk through folded
+     into the bar instead of floating loose over the wall. */
+  :root { --bar-h: 98px; --dock-h: 64px; }
+  #bar { gap: 2px; padding: 4px 6px 8px 8px; flex-wrap: wrap; align-content: space-between; }
+  #views {
+    position: static; transform: none; order: 10; flex: 1 0 100%;
+    display: flex; box-shadow: none; background: var(--stock-2);
+  }
+  #views button { flex: 1; height: 34px; padding: 0 8px; font-size: 13px; }
+  .mark { width: 34px; height: 44px; }
+  .mark svg { width: 28px; height: 28px; }
+  #show-title { font-size: 17px; padding: 0 6px; flex: 1 1 0; }
   .ib { width: 40px; height: 40px; }
   #btn-redo { display: none; }
   .bar-end .btn.primary { min-height: 40px; padding: 8px 12px; margin-left: 4px; }
   .lg-only { display: none; }
   .sm-only { display: inline; }
 
-  #dock { left: 8px; right: 8px; transform: none; justify-content: space-between; border-radius: 16px; padding: 4px; }
+  #dock { left: 8px; right: 8px; bottom: calc(8px + var(--safe-b)); transform: none; justify-content: space-between; border-radius: 16px; padding: 4px; }
+  #tidy-bar { display: none; }
+  #opt-shuffle, #opt-tidy { display: flex; }
   .tool { flex: 1; width: auto; height: 54px; font-size: 11px; }
   .tool svg { width: 22px; height: 22px; }
 
-  #zoom { right: 10px; bottom: calc(var(--dock-h) + 22px + var(--safe-b)); padding: 3px; }
+  #zoom { right: 10px; bottom: calc(var(--dock-h) + 16px + var(--safe-b)); padding: 3px; }
   #zoom .ib { display: none; }
   body:not(.zoomed) #zoom { display: none; }
 
@@ -855,7 +1039,7 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 
   #ctx {
     left: 8px !important; right: 8px; top: auto !important;
-    bottom: calc(var(--dock-h) + 22px + var(--safe-b));
+    bottom: calc(var(--dock-h) + 16px + var(--safe-b));
     overflow-x: auto; scrollbar-width: none;
     border-radius: 14px;
   }
@@ -877,7 +1061,8 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   .walk-label .w-name { font-size: 22px; }
   .walk-label .w-why { font-size: 15px; }
   /* Bottom of the screen belongs to the dock, context bar and sheets */
-  #toasts { bottom: auto; top: calc(var(--bar-h) + 62px); }
+  #toasts { bottom: auto; top: calc(var(--bar-h) + 12px); }
+  .tag-hint { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
 @keyframes sheet-up-dlg { from { transform: translate(-50%, 24px); opacity: 0; } }
@@ -919,7 +1104,16 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   .cut-hint, .cut-note { display: none; }
 }
 
-/* The red dot's key, shown in the Wall text view when a dot is on the wall */
+/* Wall text view with nothing labelled yet */
+.tag-hint {
+  position: absolute; left: 50%; top: 18px; z-index: 6; transform: translateX(-50%);
+  margin: 0; padding: 10px 16px; border-radius: var(--radius-pill);
+  background: var(--stock); color: var(--ink-2); font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-chrome); pointer-events: none; white-space: nowrap;
+}
+.card-next { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* The gold star's key, shown in the Wall text view when a star is on the wall */
 #dot-key {
   position: fixed; left: 16px; bottom: calc(16px + var(--safe-b)); z-index: 20;
   display: flex; align-items: center; gap: 8px;
@@ -927,7 +1121,11 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   background: var(--stock); color: var(--ink-2); font-size: 13px;
   box-shadow: var(--shadow-chrome);
 }
-#dot-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: none; }
+#dot-key img { width: 18px; height: 18px; flex: none; }
 @media (max-width: 760px) {
   #dot-key { left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-h) + 22px + var(--safe-b)); white-space: nowrap; }
+}
+@media (max-height: 780px) {
+  .dlg.paper { overflow-y: auto; }
+  .dlg.paper::before, .dlg.paper::after { top: 8px; }
 }
