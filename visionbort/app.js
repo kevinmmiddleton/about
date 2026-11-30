@@ -31,6 +31,7 @@
   const MIN_ON_WALL = 40;            // world units of a piece that must stay on the wall
   const MAX_UNDO = 60;
   const LABEL_GAP = 14;
+  const CORK_TILE = 512;             // world units per cork tile
 
   const PAINTS = [
     { id: 'salon', label: 'Salon green', tone: 'dark', ink: '#f1ede4', hex: '#2e4537' },
@@ -115,6 +116,8 @@
   let panelTab = null;
   let cardForId = null;
   let cardDirty = false;
+  let askQueue = [];       // new pieces still waiting for "why" after a batch add
+  let askTotal = 0;
   let undoStack = [];
   let redoStack = [];
   let saveTimer = null;
@@ -123,7 +126,6 @@
   let askWhy = true;
   let openDialog = null;
   let dialogReturnFocus = null;
-  let fontEmbedCSS = null;
 
   function emptyBoard() {
     return {
@@ -1317,6 +1319,10 @@
   function openCard(id, opts) {
     const p = byId(id);
     if (!p) return;
+    if (!(opts && opts.fromQueue)) endQueue();
+    const pos = askTotal > 1 ? askTotal - askQueue.length : 0;
+    $('#card-title').textContent = pos ? `Wall text, ${pos} of ${askTotal}` : 'Wall text';
+    $('#card-next').hidden = !askQueue.length;
     if (opts && opts.focus) setTimeout(() => $('#card-why').focus(), 30);
     const wasOpen = !!cardForId;
     cardForId = id;
@@ -1360,6 +1366,7 @@
     if (dx || dy) { userZoomed = true; setView(view.s, view.tx + dx, view.ty + dy); }
   }
   function closeCard() {
+    endQueue();
     if (!cardForId) return;
     const wasFocusInCard = card.contains(document.activeElement);
     const id = cardForId;
@@ -1392,12 +1399,13 @@
   }
 
   // ===== Words =====
+  const WORDS_PLACEHOLDER = 'Your words';
   let redoBeforeWords = null;
   function addWords() {
     // Measure first, so the open-space search places the real box. Placing a
     // 420x100 guess and then resizing let new words land on each other.
     const props = {
-      type: 'text', content: 'Your words', family: FONTS[0].family, size: WORDS_SIZE,
+      type: 'text', content: WORDS_PLACEHOLDER, family: FONTS[0].family, size: WORDS_SIZE,
       color: null, weight: 600, italic: false, x: 0, y: 0, w: 420, h: 100,
     };
     fitTextBox(props, true);
@@ -1453,15 +1461,10 @@
     art.dataset.before = p.content;
     art.addEventListener('blur', commitTextEdit, { once: true });
   }
-  // Escape: put the words back the way they were. A fresh piece goes away.
-  function cancelTextEdit() {
-    const id = editingTextId;
-    if (!id) return;
-    const dom = domOf(id);
-    const art = dom && dom.querySelector('.art');
-    if (art) art.textContent = art.dataset.fresh === '1' ? '' : art.dataset.before;
-    commitTextEdit();
-  }
+  // Escape is "done typing": it keeps what was typed. It used to put the
+  // words back, which for a new piece meant throwing away everything just
+  // typed into it, so Words looked like it did nothing. Undo takes an edit back.
+  function cancelTextEdit() { commitTextEdit(); }
   function commitTextEdit() {
     const id = editingTextId;
     if (!id) return;
@@ -1475,9 +1478,11 @@
     art.removeAttribute('role');
     art.removeAttribute('aria-label');
     dom.classList.remove('editing');
-    const next = (art.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
     const before = art.dataset.before;
     const fresh = art.dataset.fresh === '1';
+    let next = (art.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+    // A new piece nobody typed into leaves no trace either.
+    if (fresh && next === WORDS_PLACEHOLDER) next = '';
     if (!next) {
       if (fresh) {
         // Never typed in: leave no trace, and give back the redo history the
@@ -1650,17 +1655,33 @@
     // Clipboard images arrive named "image" or "image.png"; that isn't a name.
     return /^(image|pasted image|untitled)$/i.test(t) ? '' : t;
   }
+  // With "Ask why" on, every new piece gets asked, one after another. A batch
+  // of photos used to skip the question entirely and only say so in a toast.
   function afterHang(added) {
     if (!added.length) return;
-    const last = added[added.length - 1];
-    select(last.id);
-    if (added.length > 1) {
-      toast(`Hung ${added.length} pieces. Select one to give it wall text.`);
-    } else if (askWhy) {
-      openCard(last.id);
+    if (askWhy) {
+      // Select first: opening the card on an unselected piece rebuilds the
+      // wall, and focus landing back on the old piece re-selected it.
+      select(added[0].id);
+      askQueue = added.slice(1).map(p => p.id);
+      askTotal = added.length;
+      openCard(added[0].id, { fromQueue: true });
       setTimeout(() => $('#card-why').focus(), 60);
+      return;
     }
+    select(added[added.length - 1].id);
+    if (added.length > 1) toast(`Hung ${added.length} pieces. Select one to give it wall text.`);
   }
+  function nextInQueue() {
+    while (askQueue.length && !byId(askQueue[0])) askQueue.shift();
+    if (!askQueue.length) { endQueue(); closeCard(); return; }
+    const id = askQueue.shift();
+    const q = askQueue, t = askTotal;
+    select(id);              // moves the open card along, which ends a queue
+    askQueue = q; askTotal = t;
+    openCard(id, { fromQueue: true, focus: true });
+  }
+  function endQueue() { askQueue = []; askTotal = 0; }
 
   // ===== Find (Unsplash) =====
   let findTimer = null;
@@ -1778,6 +1799,8 @@
     ['find', 'stickers', 'wall'].forEach(t => $('#tool-' + t).setAttribute('aria-expanded', 'false'));
     refitIfAuto();
   }
+  function isBrandSticker(src) { return typeof src === 'string' && src.startsWith('vb:'); }
+  async function brandStickerSrc(src) { return `stickers/${src.slice(3)}.svg`; }
   function renderStickers() {
     const grid = $('#sticker-grid');
     STICKERS.forEach(e => {
@@ -2061,11 +2084,13 @@
         const dom = domOf(g.id);
         if (dom) dom.classList.remove('dragging');
         if (g.moved) { renderLabels(); save(); buildCtx(); }
-        else if (g.wasSelected) {
+        else if (g.wasSelected || viewMode === 'labels') {
           const p = byId(g.id);
+          // In the Wall text view a click is for the wall text, mouse or not.
+          if (p && viewMode === 'labels') openCard(p.id);
           // Tapping a selected piece: words go into editing, anything else
           // opens its wall text.
-          if (p && p.type === 'text' && (e.pointerType !== 'mouse')) startTextEdit(p.id);
+          else if (p && p.type === 'text' && (e.pointerType !== 'mouse')) startTextEdit(p.id);
           else if (p && e.pointerType !== 'mouse') openCard(p.id);
         }
       } else if (g.kind === 'resize' || g.kind === 'rot') {
@@ -2425,6 +2450,9 @@
   function updateDotKey() {
     const key = document.getElementById('dot-key');
     if (key) key.hidden = !(viewMode === 'labels' && board.pieces.some(p => p.dot));
+    // With nothing labelled, the Wall text view looked exactly like Arrange.
+    const hint = document.getElementById('labels-empty');
+    if (hint) hint.hidden = !(viewMode === 'labels' && board.pieces.length && !board.pieces.some(hasLabel));
   }
   function syncViewSeg() {
     document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.view === viewMode)));
@@ -2638,6 +2666,12 @@
   let filmStop = null;
   const FILM_MAX = 7, FILM_OPEN = 1500, FILM_HOLD = 1300, FILM_CLOSE = 1700, FILM_MOVE = 600;
 
+  // The wall, drawn onto a canvas at 2x. Exports used to go through
+  // html-to-image, which copies the DOM into an SVG foreignObject and paints
+  // that SVG onto a canvas. WebKit paints the SVG before the photos inside it
+  // have decoded, so in Safari the poster came out with empty frames and only
+  // their shadows. Everything is drawn here directly instead, from images that
+  // are decoded first.
   let captureChain = Promise.resolve();
   function captureWall(withLabels) {
     const run = captureChain.then(() => captureWallNow(withLabels));
@@ -2647,32 +2681,288 @@
   async function captureWallNow(withLabels) {
     const key = withLabels ? 'labels' : 'bare';
     if (hangCache[key]) return hangCache[key];
-    const prevSel = selectedId;
-    select(null);
-    labelsEl.style.display = withLabels ? '' : 'none';
-    try {
-      if (!window.htmlToImage) throw new Error('export library not loaded');
-      if (fontEmbedCSS === null) {
-        try { fontEmbedCSS = await htmlToImage.getFontEmbedCSS(wall); } catch (e) { fontEmbedCSS = ''; }
-      }
-      const opts = {
-        pixelRatio: 2,
-        width: W(), height: H(),
-        style: { transform: 'none', left: '0', top: '0' },
-        fontEmbedCSS: fontEmbedCSS || undefined,
-        filter: (n) => !(n.classList && (n.classList.contains('sel-box') || n.id === 'wall-empty')),
-      };
-      // Safari draws foreignObject images lazily; the first pass often comes
-      // back with holes where photos should be.
-      if (/Apple/.test(navigator.vendor)) { try { await htmlToImage.toCanvas(wall, Object.assign({}, opts, { pixelRatio: 0.25 })); } catch (e) { /* warm-up only */ } }
-      const url = await htmlToImage.toPng(wall, opts);
-      const img = await loadImg(url);
-      hangCache[key] = img;
-      return img;
-    } finally {
-      labelsEl.style.display = '';
-      if (prevSel && byId(prevSel)) select(prevSel);
+    await boardFontsReady();
+    const c = await drawWall(2, withLabels);
+    hangCache[key] = c;
+    return c;
+  }
+
+  // ----- Canvas drawing of the wall, its pieces and its labels -----
+  const imgCache = new Map();
+  function decodedImg(src) {
+    if (!imgCache.has(src)) {
+      const pr = loadImg(src).then(async (im) => { try { await im.decode(); } catch (e) { /* drawn anyway */ } return im; });
+      pr.catch(() => imgCache.delete(src));
+      imgCache.set(src, pr);
     }
+    return imgCache.get(src);
+  }
+  // Every face on the wall, loaded before anything is drawn with it.
+  async function boardFontsReady() {
+    const loads = [];
+    board.pieces.forEach(p => {
+      if (p.type === 'text') loads.push(document.fonts.load(`${p.italic ? 'italic ' : ''}${p.weight || 600} 40px ${p.family || FONTS[0].family}`, p.content));
+      if (p.type === 'sticker' && !isBrandSticker(p.src)) loads.push(document.fonts.load('40px "Noto Color Emoji"', p.src));
+    });
+    loads.push(document.fonts.load('700 20px "Bricolage Grotesque"'), document.fonts.load('400 20px Inter'), document.fonts.load('600 20px Inter'));
+    try { await Promise.all(loads); } catch (e) { /* fallback faces */ }
+  }
+  let drawK = 1; // shadows are in device pixels, so they scale by hand
+  function shade(x, blur, dy, a, dx) {
+    x.shadowColor = `rgba(22, 19, 31, ${a})`;
+    x.shadowBlur = blur * drawK;
+    x.shadowOffsetX = (dx || 0) * drawK;
+    x.shadowOffsetY = dy * drawK;
+  }
+  function noShade(x) { x.shadowColor = 'rgba(0,0,0,0)'; x.shadowBlur = 0; x.shadowOffsetX = 0; x.shadowOffsetY = 0; }
+  // object-fit: cover, anchored to the top like the wall's photos.
+  function drawCover(x, im, dx, dy, dw, dh) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const s = Math.max(dw / iw, dh / ih);
+    const sw = dw / s, sh = dh / s;
+    x.drawImage(im, (iw - sw) / 2, 0, sw, sh, dx, dy, dw, dh);
+  }
+  function drawContain(x, im, dx, dy, dw, dh) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const s = Math.min(dw / iw, dh / ih);
+    x.drawImage(im, dx + (dw - iw * s) / 2, dy + (dh - ih * s) / 2, iw * s, ih * s);
+  }
+  // CSS polygon() in % or px, as a path in the piece's own box.
+  function polygonPath(css, L, T, w, h) {
+    const m = /polygon\((.*)\)/.exec(css || '');
+    if (!m) return null;
+    const path = new Path2D();
+    m[1].split(',').forEach((pair, i) => {
+      const [a, b] = pair.trim().split(/\s+/);
+      const px = a.endsWith('%') ? L + parseFloat(a) / 100 * w : L + parseFloat(a);
+      const py = b.endsWith('%') ? T + parseFloat(b) / 100 * h : T + parseFloat(b);
+      if (i) path.lineTo(px, py); else path.moveTo(px, py);
+    });
+    path.closePath();
+    return path;
+  }
+  function rectPath(l, t, w, h) { const p = new Path2D(); p.rect(l, t, w, h); return p; }
+  function ellipsePath(l, t, w, h) { const p = new Path2D(); p.ellipse(l + w / 2, t + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); return p; }
+
+  async function drawWall(k, withLabels) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(W() * k); c.height = Math.round(H() * k);
+    const x = c.getContext('2d');
+    drawK = k;
+    x.scale(k, k);
+    await paintWallBg(x, W(), H());
+    const order = board.pieces.slice().sort((a, b) => (a.z || 0) - (b.z || 0));
+    for (const p of order) {
+      x.save();
+      try { await drawPiece(x, p); } catch (e) { /* one piece never sinks the export */ }
+      x.restore();
+    }
+    if (withLabels) drawLabels(x);
+    drawK = 1;
+    return c;
+  }
+
+  async function paintWallBg(x, w, h, opts) {
+    opts = opts || {};
+    const pt = opts.paint || paint();
+    const wallpaper = opts.paint ? null : board.wallpaper;
+    x.save();
+    if (wallpaper) {
+      const im = await decodedImg(wallpaper);
+      drawCover(x, im, 0, 0, w, h);
+    } else {
+      x.fillStyle = pt.hex;
+      x.fillRect(0, 0, w, h);
+      if (pt.tex) await tileTexture(x, pt.tex, w, h, CORK_TILE);
+    }
+    if (opts.light != null ? opts.light : board.light) drawLighting(x, w, h, wallpaper ? 'dark' : pt.id === 'cork' ? 'cork' : pt.tone);
+    x.restore();
+  }
+  async function tileTexture(x, src, w, h, tile) {
+    let im;
+    try { im = await decodedImg(src); } catch (e) { return; }
+    const pat = x.createPattern(im, 'repeat');
+    if (pat && pat.setTransform && window.DOMMatrix) {
+      pat.setTransform(new DOMMatrix().scale(tile / im.naturalWidth));
+      x.fillStyle = pat;
+      x.fillRect(0, 0, w, h);
+    } else {
+      for (let ty = 0; ty < h; ty += tile) for (let tx = 0; tx < w; tx += tile) x.drawImage(im, tx, ty, tile + 0.5, tile + 0.5);
+    }
+  }
+  // The same light as #wall-light in styles.css.
+  function drawLighting(x, w, h, tone) {
+    if (tone === 'cork') {
+      let g = x.createRadialGradient(w * 0.3, 0, 0, w * 0.3, 0, Math.max(w, h) * 0.72);
+      g.addColorStop(0, 'rgba(255,243,220,0.30)'); g.addColorStop(1, 'rgba(255,243,220,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      g = x.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, 'rgba(60,32,6,0.26)'); g.addColorStop(0.12, 'rgba(60,32,6,0)'); g.addColorStop(0.88, 'rgba(60,32,6,0)'); g.addColorStop(1, 'rgba(60,32,6,0.26)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, 'rgba(60,32,6,0.10)'); g.addColorStop(0.3, 'rgba(60,32,6,0)'); g.addColorStop(0.7, 'rgba(60,32,6,0)'); g.addColorStop(1, 'rgba(60,32,6,0.22)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      return;
+    }
+    const light = tone === 'light';
+    const top = light ? 'rgba(255,250,238,0.45)' : 'rgba(255,246,225,0.16)';
+    const floor = light ? 'rgba(60,50,30,0.08)' : 'rgba(0,0,0,0.16)';
+    const edge = light ? 'rgba(60,50,30,0.12)' : 'rgba(0,0,0,0.22)';
+    let g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, top); g.addColorStop(0.38, 'rgba(0,0,0,0)'); g.addColorStop(0.72, 'rgba(0,0,0,0)'); g.addColorStop(1, floor);
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    const e = 120;
+    [[0, 0, e, 0, 0, 0, e, h], [w, 0, w - e, 0, w - e, 0, e, h], [0, 0, 0, e, 0, 0, w, e], [0, h, 0, h - e, 0, h - e, w, e]].forEach(([x0, y0, x1, y1, rx, ry, rw, rh]) => {
+      const gg = x.createLinearGradient(x0, y0, x1, y1);
+      gg.addColorStop(0, edge); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg; x.fillRect(rx, ry, rw, rh);
+    });
+  }
+
+  async function drawPiece(x, p) {
+    x.translate(p.x + p.w / 2, p.y + p.h / 2);
+    x.rotate((p.rot || 0) * Math.PI / 180);
+    const w = p.w, h = p.h, L = -w / 2, T = -h / 2;
+    if (p.type === 'text') drawWords(x, p, L, T, w, h);
+    else if (p.type === 'sticker') await drawSticker(x, p, L, T, w, h);
+    else await drawImagePiece(x, p, L, T, w, h);
+  }
+
+  function drawWords(x, p, L, T, w, h) {
+    const size = p.size || WORDS_SIZE;
+    x.font = `${p.italic ? 'italic ' : ''}${p.weight || 600} ${size}px ${p.family || FONTS[0].family}`;
+    x.fillStyle = p.color || paint().ink;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    const lines = wrapText(x, p.content || '', w + 1);
+    const lh = size * 1.05;
+    let y = -((lines.length - 1) * lh) / 2;
+    lines.forEach(l => { x.fillText(l, 0, y); y += lh; });
+  }
+
+  async function drawSticker(x, p, L, T, w, h) {
+    const m = Math.min(w, h);
+    if (isBrandSticker(p.src)) {
+      const im = await decodedImg(await brandStickerSrc(p.src));
+      shade(x, 12, 8, 0.24);
+      drawContain(x, im, L, T, w, h);
+      return;
+    }
+    x.font = `${m * 0.8}px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    shade(x, 12, 10, 0.22);
+    x.fillText(p.src, 0, m * 0.04);
+  }
+
+  async function drawImagePiece(x, p, L, T, w, h) {
+    const im = await decodedImg(p.src);
+    if (p.kind === 'drawing') { drawContain(x, im, L, T, w, h); return; }
+    if (p.cutout) { shade(x, 16, 12, 0.3); drawContain(x, im, L, T, w, h); return; }
+    const m = Math.min(w, h);
+    const fw = clamp(m * 0.045, 8, 26), mw = clamp(m * 0.09, 10, 44);
+    const f = p.frame || 'none';
+    const framed = (fill, inner) => {
+      shade(x, 36, 18, 0.32);
+      x.fillStyle = fill;
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      inner();
+    };
+    const oak = () => {
+      const g = x.createLinearGradient(L, T, L + w * 0.35, T + h);
+      g.addColorStop(0, '#c99d6c'); g.addColorStop(0.45, '#b88a5a'); g.addColorStop(1, '#8f6339');
+      return g;
+    };
+    const mat = (inset) => {
+      x.fillStyle = '#f5f2ea';
+      x.fillRect(L + inset, T + inset, w - inset * 2, h - inset * 2);
+      const g = x.createLinearGradient(0, T + inset, 0, T + inset + 6);
+      g.addColorStop(0, 'rgba(0,0,0,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g;
+      x.fillRect(L + inset, T + inset, w - inset * 2, 6);
+    };
+    if (f === 'black' || f === 'oak') {
+      framed(f === 'black' ? '#171615' : oak(), () => {
+        mat(fw);
+        drawCover(x, im, L + fw + mw, T + fw + mw, w - (fw + mw) * 2, h - (fw + mw) * 2);
+      });
+    } else if (f === 'white') {
+      framed('#f7f5f0', () => drawCover(x, im, L + fw, T + fw, w - fw * 2, h - fw * 2));
+    } else if (f === 'oval') {
+      framed(oak(), () => {
+        mat(fw);
+        const i = fw + mw;
+        x.save();
+        x.clip(ellipsePath(L + i, T + i, w - i * 2, h - i * 2));
+        drawCover(x, im, L + i, T + i, w - i * 2, h - i * 2);
+        x.restore();
+      });
+    } else if (f === 'polaroid') {
+      shade(x, 26, 12, 0.28);
+      x.fillStyle = '#fbf9f4';
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      drawCover(x, im, L + w * 0.06, T + w * 0.06, w * 0.88, h - w * 0.28);
+    } else if (f === 'circle' || f === 'torn' || f === 'star' || f === 'heart' || f === 'diamond') {
+      const path = f === 'circle' ? ellipsePath(L, T, w, h) : polygonPath(clipFor(p), L, T, w, h) || rectPath(L, T, w, h);
+      shade(x, 14, 10, 0.3);
+      x.fillStyle = '#ffffff';
+      x.fill(path);
+      noShade(x);
+      x.save();
+      x.clip(path);
+      drawCover(x, im, L, T, w, h);
+      x.restore();
+    } else {
+      shade(x, 26, 12, 0.28);
+      x.fillStyle = '#ffffff';
+      x.fillRect(L, T, w, h);
+      noShade(x);
+      drawCover(x, im, L, T, w, h);
+    }
+  }
+
+  // Wall text, drawn where the wall shows it.
+  function drawLabels(x) {
+    labelsEl.querySelectorAll('.lbl').forEach(el => {
+      const p = byId(el.dataset.for);
+      if (!p) return;
+      const lx = el.offsetLeft, ly = el.offsetTop, lw = el.offsetWidth, lh = el.offsetHeight;
+      x.save();
+      if (el.classList.contains('solo-dot')) {
+        drawDotPin(x, lx + lw / 2, ly + lh / 2, lw / 2);
+        x.restore();
+        return;
+      }
+      shade(x, 10, 4, 0.18);
+      x.fillStyle = '#fbfaf7';
+      x.fillRect(lx, ly, lw, lh);
+      noShade(x);
+      el.querySelectorAll('p').forEach(line => {
+        const cls = line.className;
+        const fs = parseFloat(getComputedStyle(line).fontSize) || 13;
+        const cs = getComputedStyle(line);
+        x.font = `${cs.fontStyle === 'italic' ? 'italic ' : ''}${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+        x.fillStyle = cs.color;
+        x.textAlign = 'left';
+        x.textBaseline = 'top';
+        const top = line.offsetTop;
+        const lhPx = parseFloat(cs.lineHeight) || fs * 1.3;
+        const txt = cls.includes('lbl-by') ? line.textContent.toUpperCase() : line.textContent;
+        wrapText(x, txt, line.offsetWidth + 1).forEach((t, i) => x.fillText(t, lx + line.offsetLeft, ly + top + i * lhPx + (lhPx - fs) / 2));
+      });
+      const dot = el.querySelector('.lbl-dot');
+      if (dot) drawDotPin(x, lx + dot.offsetLeft + dot.offsetWidth / 2, ly + dot.offsetTop + dot.offsetHeight / 2, dot.offsetWidth / 2);
+      x.restore();
+    });
+  }
+  // The red dot: it came true.
+  function drawDotPin(x, cx, cy, r) {
+    shade(x, 4, 2, 0.3);
+    x.beginPath(); x.arc(cx, cy, r + 2, 0, Math.PI * 2); x.fillStyle = '#fbfaf7'; x.fill();
+    noShade(x);
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = '#c4122f'; x.fill();
   }
 
   async function fontsReady() {
@@ -3756,6 +4046,8 @@
 
     // Card
     $('#card-close').addEventListener('click', () => { closeCard(); });
+    $('#card-next-btn').addEventListener('click', nextInQueue);
+    $('#card-skip').addEventListener('click', () => { const id = cardForId; closeCard(); if (id) focusPiece(id); });
     $('#card-why').addEventListener('input', (e) => cardEdit('why', e.target.value));
     $('#card-name').addEventListener('input', (e) => cardEdit('name', e.target.value));
     $('#card-by').addEventListener('input', (e) => cardEdit('by', e.target.value));
@@ -3765,7 +4057,7 @@
       if (p && p[field] !== p[field].trim()) { p[field] = p[field].trim(); renderLabels(); save(); }
     }));
     $('#card-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#card-by').focus(); });
-    $('#card-by').addEventListener('keydown', (e) => { if (e.key === 'Enter') closeCard(); });
+    $('#card-by').addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (askQueue.length) nextInQueue(); else closeCard(); } });
     $('#cut-close').addEventListener('click', closeDialog);
     $('#cut-cancel').addEventListener('click', closeDialog);
     $('#cut-keep').addEventListener('click', keepCut);

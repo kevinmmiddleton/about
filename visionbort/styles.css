@@ -919,6 +919,15 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   .cut-hint, .cut-note { display: none; }
 }
 
+/* Wall text view with nothing labelled yet */
+.tag-hint {
+  position: absolute; left: 50%; top: 18px; z-index: 6; transform: translateX(-50%);
+  margin: 0; padding: 10px 16px; border-radius: var(--radius-pill);
+  background: var(--stock); color: var(--ink-2); font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-chrome); pointer-events: none; white-space: nowrap;
+}
+.card-next { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
 /* The red dot's key, shown in the Wall text view when a dot is on the wall */
 #dot-key {
   position: fixed; left: 16px; bottom: calc(16px + var(--safe-b)); z-index: 20;
