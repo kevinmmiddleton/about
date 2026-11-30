@@ -1,18 +1,28 @@
-/* ===== Visionbort: Opening Night =====
-   The board is a gallery wall. Chrome is label-stock paper sitting on top of
-   it; the one accent is the gallery red dot. Every color is a token below. */
+/* ===== Visionbort =====
+   The board is a cork wall (gallery walls are still a paint away). Chrome is
+   cream paper pinned over it, in the home page's Bricolage and Inter, with
+   ink keylines. The one red is the dot that says a piece came true. Every
+   color is a token below. */
 
 :root {
-  /* Chrome: label stock */
-  --stock: #fbfaf7;
-  --stock-2: #f2f0eb;
-  --stock-3: #e7e4dd;
-  --ink: #1c1b19;
-  --ink-2: #47453f;          /* 9.3:1 on stock */
-  --ink-3: #66635c;          /* 5.9:1 on stock */
-  --rule: rgba(28, 27, 25, 0.12);
-  --rule-2: rgba(28, 27, 25, 0.2);
-  --room: #d9d5cd;           /* the room around the wall */
+  /* Chrome: cream paper */
+  --stock: #fffcf5;
+  --stock-2: #f6eedf;
+  --stock-3: #eadfcb;
+  --ink: #16131f;
+  --ink-2: #4a4556;          /* 8.9:1 on stock */
+  --ink-3: #686277;          /* 5.7:1 on stock */
+  --rule: rgba(22, 19, 31, 0.12);
+  --rule-2: rgba(22, 19, 31, 0.22);
+  --room: #e8d9c0;           /* the room around the wall */
+
+  /* Pushpins: the home page's glossy heads */
+  --pin-pool: #2bb2f5; --pin-pool-hi: #a5e4ff; --pin-pool-lo: #0e5f8d;
+  --pin-gum: #ff4fa8; --pin-gum-hi: #ffb6da; --pin-gum-lo: #a51f66;
+  --pin-lemon: #ffd23f; --pin-lemon-hi: #fff3b0; --pin-lemon-lo: #9c7400;
+  --pin-lagoon: #15b5a5; --pin-lagoon-hi: #a2efe6; --pin-lagoon-lo: #0a675d;
+  --pin-tangerine: #f2762e; --pin-tangerine-hi: #ffd0aa; --pin-tangerine-lo: #933a08;
+  --cork: #c79a62;
 
   /* Red means one thing here: it came true. In a gallery a red dot beside
      a work means it has been sold, that it found its home. Nothing else in
@@ -32,23 +42,25 @@
   --sel: #ffffff;
   --sel-halo: rgba(20, 19, 17, 0.55);
 
-  /* Labels are always white card stock, whatever the paint */
-  --label-bg: #fbfaf7;
-  --label-ink: #1c1b19;
-  --label-ink-2: #55524b;
+  /* Labels are always cream paper tags, whatever the paint */
+  --label-bg: #fffcf5;
+  --label-bg-2: #fbf3e6;
+  --label-ink: #16131f;
+  --label-ink-2: #4a4556;
 
   /* Type */
-  --font-display: 'Funnel Display', 'Host Grotesk', system-ui, sans-serif;
-  --font-ui: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-emoji: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
 
   /* Shape and depth */
   --radius: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
-  --shadow-chrome: 0 1px 0 rgba(0, 0, 0, 0.03), 0 10px 30px rgba(20, 19, 17, 0.14), 0 2px 6px rgba(20, 19, 17, 0.08);
-  --shadow-dlg: 0 30px 80px rgba(20, 19, 17, 0.35), 0 4px 12px rgba(20, 19, 17, 0.15);
-  --scrim: rgba(20, 19, 17, 0.48);
+  --shadow-chrome: 0 1px 1px rgba(45, 22, 0, 0.14), 0 10px 26px -6px rgba(45, 22, 0, 0.3);
+  --shadow-dlg: 0 30px 80px rgba(45, 22, 0, 0.4), 0 4px 12px rgba(45, 22, 0, 0.18);
+  --scrim: rgba(22, 19, 31, 0.48);
+  --keyline: 1.5px solid var(--ink);
 
   /* Layout */
   --bar-h: 56px;
@@ -62,6 +74,7 @@
   --t: 220ms;
 
   /* Wall paints. The wall picks one through [data-paint]. */
+  --paint-cork: #c79a62;
   --paint-salon: #2e4537;
   --paint-white: #eeebe4;
   --paint-plaster: #d6cfc2;
@@ -83,15 +96,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --stock: #1f1e1c;
-    --stock-2: #2a2926;
-    --stock-3: #36342f;
-    --ink: #f3f1ec;
-    --ink-2: #cdc9c1;        /* 11:1 on stock */
-    --ink-3: #a6a29a;        /* 6.6:1 on stock */
-    --rule: rgba(243, 241, 236, 0.12);
-    --rule-2: rgba(243, 241, 236, 0.22);
-    --room: #121210;
+    --stock: #201c26;
+    --stock-2: #2b2632;
+    --stock-3: #38323f;
+    --ink: #f6f0e6;
+    --ink-2: #d2cbd8;        /* 11:1 on stock */
+    --ink-3: #aaa3b2;        /* 6.6:1 on stock */
+    --rule: rgba(246, 240, 230, 0.12);
+    --rule-2: rgba(246, 240, 230, 0.24);
+    --room: #17131b;
     --dot: #cf1d3a;          /* white on it: 5.3:1 */
     --dot-hover: #e0304c;
     --dot-ink: #ff7d90;      /* red text on stock: 6.4:1 */
@@ -137,16 +150,18 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 38px; padding: 8px 14px;
-  border: 1px solid var(--rule-2); border-radius: var(--radius-pill);
+  border: var(--keyline); border-radius: var(--radius-pill);
   background: var(--stock); color: var(--ink);
-  font-weight: 500; font-size: 14px; white-space: nowrap;
-  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+  box-shadow: 0 2px 0 var(--ink);
+  font-weight: 600; font-size: 14px; white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
 }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover:not(:disabled) { background: var(--stock-2); }
 .btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .btn.primary:hover:not(:disabled) { background: var(--act-hover); border-color: var(--act-hover); }
-.btn.primary:disabled { background: var(--stock-3); border-color: var(--stock-3); color: var(--ink-3); }
+.btn.primary:disabled { background: var(--stock-3); border-color: var(--stock-3); color: var(--ink-3); box-shadow: none; }
 .btn.danger { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .btn.lg { min-height: 46px; padding: 11px 20px; font-size: 15px; }
 .ib {
@@ -189,16 +204,19 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   height: var(--bar-h);
   display: flex; align-items: center; gap: 6px;
   padding: 0 10px 0 12px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule-2);
 }
-.mark { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ink); border-radius: var(--radius-sm); }
-.mark svg { width: 28px; height: 28px; }
+.mark { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink); border-radius: var(--radius-pill); }
+.mark svg { width: 32px; height: 32px; overflow: visible; }
+.eye-slot { display: contents; }
+.eye .eye-look { transition: transform 120ms linear; }
+@media (prefers-reduced-motion: reduce) { .eye .eye-look { transition: none; } }
 #show-title {
   min-width: 0; flex: 0 1 280px;
   height: 36px; padding: 0 10px;
   border: 1px solid transparent; border-radius: var(--radius-sm);
   background: transparent;
-  font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.015em;
   text-overflow: ellipsis;
 }
 #show-title:hover { border-color: var(--rule); }
@@ -267,7 +285,13 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   background: var(--paint);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 40px 90px rgba(0, 0, 0, 0.28);
   --s: 1;
-  --paint: var(--paint-salon);
+  --paint: var(--paint-cork);
+}
+/* Cork: Kevin's cork tile, in a cream die-cut frame like the home page's board */
+#wall[data-paint="cork"] {
+  --paint: var(--paint-cork);
+  background: var(--paint-cork) url("tex/cork.webp") 0 0 / 512px 512px repeat;
+  box-shadow: 0 0 0 14px #fff8ef, 0 0 0 15.5px rgba(22, 19, 31, 0.55), 0 4px 6px 14px rgba(45, 22, 0, 0.2), 0 40px 90px rgba(45, 22, 0, 0.3);
 }
 #wall[data-paint="salon"] { --paint: var(--paint-salon); }
 #wall[data-paint="white"] { --paint: var(--paint-white); }
@@ -291,19 +315,34 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   --wash-floor: rgba(60, 50, 30, 0.08);
   --wash-edge: rgba(60, 50, 30, 0.12);
 }
+/* On cork: the home page's light from the top left, edges a little darker.
+   drawLighting() in app.js paints the same numbers into exports. */
+#wall[data-paint="cork"] #wall-light {
+  box-shadow: none;
+  background:
+    radial-gradient(circle 1152px at 30% 0, rgba(255, 243, 220, 0.3), rgba(255, 243, 220, 0)),
+    linear-gradient(90deg, rgba(60, 32, 6, 0.26), rgba(60, 32, 6, 0) 12%, rgba(60, 32, 6, 0) 88%, rgba(60, 32, 6, 0.26)),
+    linear-gradient(180deg, rgba(60, 32, 6, 0.1), rgba(60, 32, 6, 0) 30%, rgba(60, 32, 6, 0) 70%, rgba(60, 32, 6, 0.22));
+}
 #wall.no-light #wall-light { display: none; }
 #pieces, #labels { position: absolute; inset: 0; }
 #pieces { isolation: isolate; }
 #labels { pointer-events: none; }
 
+/* The empty wall: a paper note pinned in the middle, with the eye on it */
 #wall-empty {
-  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-  width: 640px; text-align: center; pointer-events: none;
-  color: rgba(255, 255, 255, 0.82);
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-1deg);
+  width: 600px; padding: 40px 48px 42px; text-align: center; pointer-events: none;
+  background: linear-gradient(180deg, var(--label-bg), var(--label-bg-2)); color: var(--label-ink);
+  border-radius: 8px;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.32), 0 6px 10px -2px rgba(45, 22, 0, 0.34), 0 24px 40px -16px rgba(45, 22, 0, 0.4);
 }
-#wall[data-tone="light"] #wall-empty { color: rgba(28, 27, 25, 0.66); }
-.we-kicker { margin: 0 0 10px; font-family: var(--font-display); font-size: 52px; font-weight: 500; letter-spacing: -0.02em; }
-.we-line { margin: 0; font-size: 24px; }
+#wall-empty::before, #wall-empty::after { content: ''; position: absolute; top: -10px; width: 26px; height: 26px; }
+#wall-empty::before { left: 28px; }
+#wall-empty::after { right: 28px; }
+#wall-empty .eye { display: block; width: 92px; height: 92px; margin: 0 auto 14px; overflow: visible; }
+.we-kicker { margin: 0 0 10px; font-family: var(--font-display); font-size: 50px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.we-line { margin: 0; font-size: 22px; color: var(--label-ink-2); }
 
 #drop-hint {
   position: absolute; inset: 12px; z-index: 5; pointer-events: none;
@@ -390,6 +429,8 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.22));
   user-select: none;
 }
+/* Our stickers: the die-cut edge is baked into the image (see bakeSticker) */
+.piece[data-type="sticker"] .art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; }
 /* Words: wall vinyl. Flat on purpose. */
 .piece[data-type="text"] .art {
   display: flex; align-items: center; justify-content: center;
@@ -437,35 +478,59 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   to { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(1); }
 }
 
-/* ===== Wall labels ===== */
+/* ===== Pushpins =====
+   One glossy head, in the pin color its element names. The ring is ink in
+   both color schemes: it is part of the pin, not the chrome. */
+.pinhead, .lbl::before, #wall-empty::before, #wall-empty::after, .dlg.paper::before, .dlg.paper::after, .lbl-dot {
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0, var(--ph) 16%, var(--pc) 52%, var(--pl) 100%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #16131f;
+  --pc: var(--pin-pool); --ph: var(--pin-pool-hi); --pl: var(--pin-pool-lo);
+}
+.pc-gum, #wall-empty::after, .dlg.paper::after { --pc: var(--pin-gum); --ph: var(--pin-gum-hi); --pl: var(--pin-gum-lo); }
+.pc-lemon { --pc: var(--pin-lemon); --ph: var(--pin-lemon-hi); --pl: var(--pin-lemon-lo); }
+.pc-lagoon { --pc: var(--pin-lagoon); --ph: var(--pin-lagoon-hi); --pl: var(--pin-lagoon-lo); }
+.pc-tangerine { --pc: var(--pin-tangerine); --ph: var(--pin-tangerine-hi); --pl: var(--pin-tangerine-lo); }
+
+/* ===== Wall labels: cream paper tags, pinned under their piece ===== */
 .lbl {
   position: absolute;
-  width: 190px;
+  width: 196px;
   overflow-wrap: anywhere;
-  padding: 10px 12px 11px;
-  background: var(--label-bg);
+  padding: 15px 14px 12px;
+  background: linear-gradient(180deg, var(--label-bg), var(--label-bg-2));
   color: var(--label-ink);
   font-family: var(--font-ui);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.3), 0 4px 8px -1px rgba(45, 22, 0, 0.3);
 }
-.lbl-name { margin: 0; font-size: 14px; font-style: italic; font-weight: 500; line-height: 1.25; }
+.lbl::before { content: ''; position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; }
+.lbl-name { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .lbl-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--label-ink-2); }
 .lbl-why:first-child { margin-top: 0; font-size: 13px; color: var(--label-ink); }
-.lbl-by { margin: 6px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink-2); }
+.lbl-by { margin: 7px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink-2); }
+/* The red dot: it came true. A red pin, and the only red on the wall. */
 .lbl-dot {
-  position: absolute; right: -6px; top: -6px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--dot); box-shadow: 0 0 0 2px var(--label-bg), 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: absolute; right: -7px; top: -7px;
+  width: 18px; height: 18px;
+  --pc: var(--dot); --ph: #ff9aa8; --pl: #6e0717;
 }
-.lbl.solo-dot { width: auto; padding: 0; background: none; box-shadow: none; }
-.lbl.solo-dot .lbl-dot { position: static; display: block; width: 18px; height: 18px; }
+.lbl.solo-dot { width: auto; padding: 0; background: none; box-shadow: none; transform: none; }
+.lbl.solo-dot::before { content: none; }
+.lbl.solo-dot .lbl-dot { position: static; display: block; width: 22px; height: 22px; }
 body[data-view="labels"] .lbl { width: 230px; }
-.lbl.just-dotted .lbl-dot { animation: dot-in 520ms var(--ease) both; }
-@keyframes dot-in {
-  0% { transform: scale(0); }
-  60% { transform: scale(1.35); }
-  100% { transform: scale(1); }
+/* Came true: the pin drops in and bounces */
+.lbl.just-dotted .lbl-dot { animation: pin-drop 640ms cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes pin-drop {
+  0% { transform: translateY(-54px) scale(1.6); opacity: 0; box-shadow: 0 30px 14px rgba(0, 0, 0, 0.1), 0 0 0 1.5px #16131f; }
+  55% { transform: translateY(3px) scale(0.9); opacity: 1; }
+  75% { transform: translateY(-5px) scale(1.06); }
+  100% { transform: none; }
 }
+/* Confetti of our stickers when something comes true */
+#confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+#confetti img { position: absolute; left: 0; top: 0; width: 34px; height: 34px; object-fit: contain; will-change: transform, opacity; }
 
 /* ===== Zoom ===== */
 #zoom {
@@ -484,7 +549,8 @@ body[data-view="labels"] .lbl { width: 230px; }
   position: fixed; left: 50%; bottom: calc(14px + var(--safe-b)); z-index: 20;
   transform: translateX(-50%);
   display: flex; gap: 2px; padding: 6px;
-  border-radius: 18px; box-shadow: var(--shadow-chrome);
+  border: var(--keyline); border-radius: 18px;
+  box-shadow: 0 3px 0 var(--ink), 0 14px 24px -10px rgba(45, 22, 0, 0.45);
 }
 .tool {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -543,6 +609,19 @@ body[data-view="labels"] .lbl { width: 230px; }
   font-family: var(--font-emoji); font-size: 30px; line-height: 1;
 }
 .grid-stickers button:hover { background: var(--stock-2); }
+/* Our own pack, first: die-cut like the home page's stickers */
+.grid-brand { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+.grid-brand button { position: relative; padding: 0; overflow: hidden; transition: background var(--t-fast); }
+.grid-brand img {
+  position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; object-fit: contain; transform: rotate(-4deg);
+  transition: transform var(--t) var(--ease);
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(1px 0 0 #16131f) drop-shadow(-1px 0 0 #16131f) drop-shadow(0 1px 0 #16131f) drop-shadow(0 -1px 0 #16131f)
+          drop-shadow(0 4px 4px rgba(22, 19, 31, 0.25));
+}
+.grid-brand button:hover img { transform: rotate(-1deg) translateY(-3px) scale(1.04); }
+.pane-sub { margin: 14px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.pane-sub:first-child { margin-top: 2px; }
 
 .grid-paint { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .paint {
@@ -726,7 +805,8 @@ body[data-view="labels"] .lbl { width: 230px; }
 .hang-choice small { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
 .hang-choice:hover { background: var(--stock-2); }
 .hang-choice[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.hang-preview { margin: 0; display: grid; gap: 8px; }
+.hang-preview { margin: 0; display: grid; gap: 8px; align-content: start; }
+.hang-backdrop { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .hang-frame {
   --hf: min(52vh, 460px);
   height: var(--hf);

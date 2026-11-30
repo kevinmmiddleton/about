@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Visionbort: Create the Year You Want</title>
-  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
+  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1f1e1c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://middleton.io/visionbort/">
@@ -16,26 +16,27 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Visionbort: Create the Year You Want">
-  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
+  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
   <meta property="og:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
   <meta property="og:url" content="https://middleton.io/visionbort/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Visionbort: Create the Year You Want">
-  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.">
+  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
   <meta name="twitter:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- UI: Funnel Display + Host Grotesk. Board lettering: the six faces boards
+  <!-- UI: Bricolage Grotesque + Inter, the home page's pair. Board lettering:
+       those, Funnel Display (older walls), and the five other faces boards
        already use. Noto Color Emoji makes stickers look the same on every OS. -->
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&display=swap" rel="stylesheet" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=20661269">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:ital,wght@0,400..700;1,400..600&family=Funnel+Display:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&display=swap" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css?v=8289b6b4">
     <!-- JSON-LD -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Visionbort",
-  "description": "Make a vision board you can hang. Photos, cutouts, and words on a gallery wall, with a label for why each piece matters and a red dot when it comes true.",
+  "description": "Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.",
   "url": "https://middleton.io/visionbort/",
   "isPartOf": {
     "@type": "WebSite",
@@ -59,6 +60,15 @@
 </script>
 </head>
 <body>
+<!-- Gradients for the eye. Kept out of the display:none sprite below, where
+     some browsers refuse to paint gradients from. -->
+<svg id="vb-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vb-sclera" cx=".40" cy=".36" r=".72"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbf8f6"/><stop offset=".85" stop-color="#e6dfe6"/><stop offset="1" stop-color="#cfc6d3"/></radialGradient>
+    <radialGradient id="vb-iris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bff0ff"/><stop offset=".45" stop-color="#2BB2F5"/><stop offset=".82" stop-color="#147fc2"/><stop offset="1" stop-color="#0b4a7a"/></radialGradient>
+    <clipPath id="vb-eyeclip"><circle r="45"/></clipPath>
+  </defs>
+</svg>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-arrow-clockwise" viewBox="0 0 256 256"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol>
   <symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
@@ -102,13 +112,7 @@
 
   <!-- ===== Top bar ===== -->
   <header id="bar" class="chrome">
-    <a class="mark" href="https://middleton.io/visionbort/" aria-label="Visionbort">
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-        <rect x="4" y="5" width="21" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <rect x="8.5" y="9.5" width="12" height="13" fill="currentColor" opacity=".16"/>
-        <circle cx="25.5" cy="25.5" r="4.5" fill="var(--dot)" stroke="var(--stock)" stroke-width="2"/>
-      </svg>
-    </a>
+    <a class="mark" href="https://middleton.io/visionbort/" aria-label="Visionbort"><span class="eye-slot" data-eye></span></a>
     <label class="vh" for="show-title">Show title</label>
     <input id="show-title" type="text" maxlength="48" placeholder="Name your show" autocomplete="off" spellcheck="false">
 
@@ -150,6 +154,7 @@
       <div id="pieces"></div>
       <div id="labels" aria-hidden="true"></div>
       <div id="wall-empty">
+        <span class="eye-slot we-eye-slot" data-eye="we-eye"></span>
         <p class="we-kicker">An empty wall</p>
         <p class="we-line">Drop photos here, paste a cutout, or start from the dock below.</p>
       </div>
@@ -200,7 +205,10 @@
     </section>
 
     <section class="pane" data-pane="stickers" hidden>
-      <div id="sticker-grid" class="grid-stickers"></div>
+      <h3 class="pane-sub" id="brand-h">Visionbort</h3>
+      <div id="brand-grid" class="grid-stickers grid-brand" role="group" aria-labelledby="brand-h"></div>
+      <h3 class="pane-sub" id="emoji-h">Emoji</h3>
+      <div id="sticker-grid" class="grid-stickers" role="group" aria-labelledby="emoji-h"></div>
       <p class="pane-note">Tip: lift a subject out of a photo on your iPhone or Mac (touch and hold it), copy, then paste here. It hangs as a die-cut sticker.</p>
     </section>
 
@@ -218,7 +226,7 @@
         <button type="button" class="btn" id="wp-find"><svg aria-hidden="true"><use href="#i-magnifying-glass"/></svg><span>Find a photo</span></button>
         <button type="button" class="btn" id="wp-clear" hidden><svg aria-hidden="true"><use href="#i-x"/></svg><span>Remove</span></button>
       </div>
-      <label class="check"><input type="checkbox" id="opt-light" checked><span>Gallery lighting</span></label>
+      <label class="check"><input type="checkbox" id="opt-light" checked><span>Lighting</span></label>
     </section>
   </aside>
 
@@ -372,12 +380,23 @@
           <svg aria-hidden="true"><use href="#i-frame-corners"/></svg>
           <span><strong>The wall</strong><small>Exactly as you hung it</small></span>
         </button>
+        <button type="button" role="radio" class="hang-choice" data-fmt="sheet" aria-checked="false">
+          <svg aria-hidden="true"><use href="#i-sticker"/></svg>
+          <span><strong>Sticker sheet</strong><small>Your wall, die-cut, to print on sticker paper</small></span>
+        </button>
         <button type="button" role="radio" class="hang-choice" data-fmt="film" aria-checked="false">
           <svg aria-hidden="true"><use href="#i-film-strip"/></svg>
           <span><strong>Walkthrough film</strong><small>A short vertical video that visits each piece</small></span>
         </button>
       </div>
       <figure class="hang-preview">
+        <div id="hang-backdrop" class="hang-backdrop">
+          <span id="bd-label">Backdrop</span>
+          <div class="seg" role="radiogroup" aria-labelledby="bd-label" data-manual>
+            <button type="button" role="radio" data-bd="paper" aria-checked="true">Paper</button>
+            <button type="button" role="radio" data-bd="cork" aria-checked="false">Cork</button>
+          </div>
+        </div>
         <div id="hang-frame" class="hang-frame"><div class="spinner" aria-hidden="true"></div></div>
         <figcaption id="hang-cap" aria-live="polite">Preparing a preview</figcaption>
       </figure>
@@ -394,6 +413,6 @@
   <input type="file" id="file-photos" accept="image/*" multiple hidden>
   <input type="file" id="file-wallpaper" accept="image/*" hidden>
 
-  <script src="app.js?v=677b499c"></script>
+  <script src="app.js?v=4295f2d2"></script>
 </body>
 </html>

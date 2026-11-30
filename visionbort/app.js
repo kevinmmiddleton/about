@@ -33,7 +33,10 @@
   const LABEL_GAP = 14;
   const CORK_TILE = 512;             // world units per cork tile
 
+  // Cork comes first and is the default: the home page is a cork wall, and a
+  // pinned print is the whole idea. The gallery paints stay as options.
   const PAINTS = [
+    { id: 'cork', label: 'Cork', tone: 'light', ink: '#16131f', hex: '#c79a62', tex: 'tex/cork.webp' },
     { id: 'salon', label: 'Salon green', tone: 'dark', ink: '#f1ede4', hex: '#2e4537' },
     { id: 'white', label: 'Gallery white', tone: 'light', ink: '#1c1b19', hex: '#eeebe4' },
     { id: 'plaster', label: 'Plaster', tone: 'light', ink: '#1c1b19', hex: '#d6cfc2' },
@@ -52,7 +55,8 @@
     { id: 'torn', label: 'Magazine cut' },
   ];
   const FONTS = [
-    { id: 'gallery', label: 'Gallery', family: "'Funnel Display', sans-serif" },
+    { id: 'bricolage', label: 'Bricolage', family: "'Bricolage Grotesque', sans-serif" },
+    { id: 'gallery', label: 'Funnel', family: "'Funnel Display', sans-serif" },
     { id: 'playfair', label: 'Playfair', family: "'Playfair Display', serif" },
     { id: 'cormorant', label: 'Cormorant', family: "'Cormorant Garamond', serif" },
     { id: 'bebas', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif" },
@@ -82,6 +86,29 @@
     '🌊':'Wave','🎭':'Theater','🥂':'Cheers','🎓':'Graduation','💐':'Bouquet','🕊️':'Peace',
     '🌻':'Sunflower','⚡':'Energy','🎪':'Circus','🗝️':'Key',
   };
+  // Our own pack, first row of the Stickers panel. Files in stickers/.
+  const BRAND_STICKERS = [
+    { id: 'eye', label: 'The Visionbort eye' },
+    { id: 'star', label: 'Gold star' },
+    { id: 'cup', label: 'Iced coffee' },
+    { id: 'brain', label: 'Brain in glasses' },
+    { id: 'browser', label: 'Happy browser' },
+    { id: 'phone', label: 'Smiling phone' },
+    { id: 'office-hours', label: 'Office Hours sign' },
+    { id: 'shortlist', label: 'Legal pad' },
+  ];
+  const BRAND_STICKER_EDGE = 180;
+  // Pushpin colors, from the home page. A piece keeps its color for good.
+  const PIN_COLORS = {
+    pool: ['#2bb2f5', '#a5e4ff', '#0e5f8d'], gum: ['#ff4fa8', '#ffb6da', '#a51f66'],
+    lemon: ['#ffd23f', '#fff3b0', '#9c7400'], lagoon: ['#15b5a5', '#a2efe6', '#0a675d'],
+    tangerine: ['#f2762e', '#ffd0aa', '#933a08'],
+  };
+  const PIN_NAMES = Object.keys(PIN_COLORS);
+  function hashId(id) { let h = 7; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
+  const pinColorOf = (id) => PIN_NAMES[hashId(id) % PIN_NAMES.length];
+  const tiltOf = (id) => ((hashId(id) >> 4) % 7 - 3) * 0.6;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WHY_PROMPTS = [
     'What would having this mean to you?',
     'Why does this one matter?',
@@ -127,9 +154,11 @@
   let openDialog = null;
   let dialogReturnFocus = null;
 
+  // A new wall started on a phone held upright is tall, so it fills the screen.
   function emptyBoard() {
+    const upright = window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
     return {
-      v: 2, title: '', paint: 'salon', shape: 'wide', light: true,
+      v: 2, title: '', paint: 'cork', shape: upright ? 'tall' : 'wide', light: true,
       wallpaper: null, pieces: [], nextId: 1, maxZ: 0,
     };
   }
@@ -795,6 +824,13 @@
       } else {
         art.appendChild(img);
       }
+    } else if (p.type === 'sticker' && isBrandSticker(p.src)) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.draggable = false;
+      img.src = bakedUrl.get(p.src) || brandFile(p.src);
+      if (!bakedUrl.has(p.src)) brandStickerSrc(p.src).then(u => { img.src = u; });
+      art.appendChild(img);
     } else if (p.type === 'sticker') {
       art.textContent = p.src;
     } else {
@@ -838,7 +874,7 @@
   function describe(p) {
     let what;
     if (p.type === 'image') what = p.kind === 'drawing' ? 'Drawing' : (p.cutout ? 'Cutout' : 'Photo');
-    else if (p.type === 'sticker') what = 'Sticker, ' + (STICKER_NAMES[p.src] || 'emoji');
+    else if (p.type === 'sticker') what = 'Sticker, ' + (isBrandSticker(p.src) ? brandLabel(p.src) : (STICKER_NAMES[p.src] || 'emoji'));
     else what = 'Words, ' + (p.content || '');
     const name = p.name || (p.type === 'image' ? p.alt : '');
     let s = name ? `${what}: ${name}` : what;
@@ -898,8 +934,11 @@
     board.pieces.forEach(p => {
       if (!hasLabel(p)) return;
       const el = document.createElement('div');
-      el.className = 'lbl';
+      // A paper tag, pinned, a degree or two off straight.
+      el.className = 'lbl pc-' + pinColorOf(p.id);
       el.dataset.for = p.id;
+      el.dataset.tilt = tiltOf(p.id);
+      el.style.setProperty('--tilt', tiltOf(p.id) + 'deg');
       // Compact: a title (or the start of the why) and the date. Wall text
       // view: the whole why.
       const nameText = p.name || (full ? '' : shorten(p.why, 54));
@@ -1333,6 +1372,7 @@
     thumb.style.backgroundImage = '';
     thumb.textContent = '';
     if (p.type === 'image') thumb.style.backgroundImage = `url("${p.src}")`;
+    else if (p.type === 'sticker' && isBrandSticker(p.src)) thumb.style.backgroundImage = `url("${bakedUrl.get(p.src) || brandFile(p.src)}")`;
     else if (p.type === 'sticker') thumb.textContent = p.src;
     else { thumb.classList.add('text'); thumb.textContent = p.content; thumb.style.fontFamily = p.family; }
     $('#card-why').value = p.why || '';
@@ -1597,25 +1637,39 @@
       return out;
     } catch (e) { return c; }
   }
-  function dieCut(source) {
-    const r = Math.max(4, Math.round(Math.max(source.width, source.height) * 0.018));
-    const pad = r + 2;
+  // The home page's die-cut sticker: a white border that follows the shape,
+  // an ink keyline around that, baked into the pixels so every export keeps
+  // it. o.keyColor makes it a cut line instead (the sticker sheet).
+  function dieCut(source, o) {
+    o = o || {};
+    const big = Math.max(source.width, source.height);
+    const r = o.r || Math.max(5, Math.round(big * 0.024));
+    const key = o.key != null ? o.key : Math.max(2, Math.round(r * 0.26));
+    const pad = r + key + 2;
+    const w = source.width + pad * 2, h = source.height + pad * 2;
+    // Stamp the silhouette in a ring to grow it by rad, then fill it one color.
+    const grown = (rad, color) => {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      const steps = 32;
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        g.drawImage(source, pad + Math.cos(a) * rad, pad + Math.sin(a) * rad);
+      }
+      g.drawImage(source, pad, pad);
+      g.globalCompositeOperation = 'source-in';
+      g.fillStyle = color;
+      g.fillRect(0, 0, w, h);
+      return c;
+    };
     const out = document.createElement('canvas');
-    out.width = source.width + pad * 2;
-    out.height = source.height + pad * 2;
-    const o = out.getContext('2d');
-    // Stamp the silhouette in a ring to grow it by r, then paint it white.
-    const steps = 28;
-    for (let i = 0; i < steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      o.drawImage(source, pad + Math.cos(a) * r, pad + Math.sin(a) * r);
-    }
-    o.globalCompositeOperation = 'source-in';
-    o.fillStyle = '#ffffff';
-    o.fillRect(0, 0, out.width, out.height);
-    o.globalCompositeOperation = 'source-over';
-    o.drawImage(source, pad, pad);
-    return { url: out.toDataURL('image/png'), w: out.width, h: out.height };
+    out.width = w; out.height = h;
+    const x = out.getContext('2d');
+    if (key) x.drawImage(grown(r + key, o.keyColor || '#16131f'), 0, 0);
+    x.drawImage(grown(r, '#ffffff'), 0, 0);
+    x.drawImage(source, pad, pad);
+    return { url: o.noUrl ? null : out.toDataURL('image/png'), w, h, canvas: out };
   }
 
   function sizeFor(ratio, edge) {
@@ -1799,9 +1853,58 @@
     ['find', 'stickers', 'wall'].forEach(t => $('#tool-' + t).setAttribute('aria-expanded', 'false'));
     refitIfAuto();
   }
+  // Our stickers are stored as 'vb:<id>'. Each SVG is baked once into a
+  // die-cut PNG (white border, ink keyline), used on the wall and in exports.
   function isBrandSticker(src) { return typeof src === 'string' && src.startsWith('vb:'); }
-  async function brandStickerSrc(src) { return `stickers/${src.slice(3)}.svg`; }
+  const brandFile = (src) => `stickers/${String(src).slice(3)}.svg`;
+  const brandLabel = (src) => (BRAND_STICKERS.find(b => 'vb:' + b.id === src) || {}).label || 'Sticker';
+  const baked = new Map();     // src -> Promise<{ url, ratio }>
+  const bakedUrl = new Map();  // src -> url, once ready
+  function bakeSticker(src) {
+    if (!baked.has(src)) {
+      const pr = (async () => {
+        const text = await (await fetch(brandFile(src))).text();
+        const vb = ((/viewBox="([^"]+)"/.exec(text) || [])[1] || '0 0 100 100').split(/[\s,]+/).map(Number);
+        const k = 420 / Math.max(vb[2], vb[3]);
+        const w = Math.round(vb[2] * k), h = Math.round(vb[3] * k);
+        const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text.replace('<svg ', `<svg width="${w}" height="${h}" `)));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        const cut = dieCut(c, { r: 12, key: 3 });
+        bakedUrl.set(src, cut.url);
+        return { url: cut.url, ratio: cut.w / cut.h };
+      })();
+      pr.catch(() => baked.delete(src));
+      baked.set(src, pr);
+    }
+    return baked.get(src);
+  }
+  async function brandStickerSrc(src) {
+    try { return (await bakeSticker(src)).url; } catch (e) { return brandFile(src); }
+  }
   function renderStickers() {
+    const brand = $('#brand-grid');
+    BRAND_STICKERS.forEach(st => {
+      const src = 'vb:' + st.id;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', st.label);
+      b.title = st.label;
+      const img = document.createElement('img');
+      img.src = brandFile(src);
+      img.alt = '';
+      b.appendChild(img);
+      b.addEventListener('click', async () => {
+        let ratio = 1;
+        try { ratio = (await bakeSticker(src)).ratio; } catch (e) { /* square is fine */ }
+        const sz = sizeFor(ratio, BRAND_STICKER_EDGE);
+        const p = addPiece({ type: 'sticker', src, w: sz.w, h: sz.h, rot: Math.round(Math.random() * 16 - 8) }, { noSelect: true });
+        if (isPhone()) closePanel();
+        select(p.id);
+      });
+      brand.appendChild(b);
+    });
     const grid = $('#sticker-grid');
     STICKERS.forEach(e => {
       const b = document.createElement('button');
@@ -1895,7 +1998,7 @@
   // ===== Example show =====
   const EXAMPLE = {
     title: '2027',
-    paint: 'salon',
+    paint: 'cork',
     wide: [
       { t: 'image', f: 'lisbon', frame: 'black', x: 110, y: 90, w: 270, h: 360, name: 'Lisbon in the spring', why: 'Two weeks, no laptop. Ride the 28 end to end and eat the custard tarts warm.', by: 'April 2027' },
       { t: 'image', f: 'swim', frame: 'oak', x: 470, y: 110, w: 420, h: 250, rot: -1, name: 'Open water mile', why: 'A full mile in a lake without stopping.', by: 'August', dot: true },
@@ -1943,7 +2046,7 @@
     closeCard();
     applyWall();
     // Words need their real width, which needs the font.
-    try { await Promise.all([document.fonts.load('600 72px "Funnel Display"'), document.fonts.load('italic 400 72px "Cormorant Garamond"')]); } catch (e) { /* ok */ }
+    try { await Promise.all([document.fonts.load('700 72px "Bricolage Grotesque"'), document.fonts.load('italic 400 72px "Cormorant Garamond"')]); } catch (e) { /* ok */ }
     board.pieces.forEach(p => {
       if (p.type !== 'text') return;
       const x = p.x, y = p.y;
@@ -2661,6 +2764,7 @@
 
   // ===== Hang the show (export) =====
   let hangFmt = 'poster';
+  let hangBackdrop = 'paper'; // poster and lock screen: cream paper or cork
   let hangCache = {};
   let hangBlobs = {};
   let filmStop = null;
@@ -2709,6 +2813,7 @@
   }
   let drawK = 1; // shadows are in device pixels, so they scale by hand
   function shade(x, blur, dy, a, dx) {
+    if (drawPlain) return;
     x.shadowColor = `rgba(22, 19, 31, ${a})`;
     x.shadowBlur = blur * drawK;
     x.shadowOffsetX = (dx || 0) * drawK;
@@ -2935,10 +3040,16 @@
         x.restore();
         return;
       }
-      shade(x, 10, 4, 0.18);
-      x.fillStyle = '#fbfaf7';
-      x.fillRect(lx, ly, lw, lh);
+      x.translate(lx + lw / 2, ly + lh / 2);
+      x.rotate((parseFloat(el.dataset.tilt) || 0) * Math.PI / 180);
+      x.translate(-(lx + lw / 2), -(ly + lh / 2));
+      shade(x, 8, 4, 0.3);
+      const g = x.createLinearGradient(0, ly, 0, ly + lh);
+      g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#fbf3e6');
+      x.fillStyle = g;
+      x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, lh, 4) : x.rect(lx, ly, lw, lh); x.fill();
       noShade(x);
+      drawPinHead(x, lx + lw / 2, ly + 1, 7, PIN_COLORS[pinColorOf(p.id)]);
       el.querySelectorAll('p').forEach(line => {
         const cls = line.className;
         const fs = parseFloat(getComputedStyle(line).fontSize) || 13;
@@ -2957,21 +3068,29 @@
       x.restore();
     });
   }
-  // The red dot: it came true.
-  function drawDotPin(x, cx, cy, r) {
-    shade(x, 4, 2, 0.3);
-    x.beginPath(); x.arc(cx, cy, r + 2, 0, Math.PI * 2); x.fillStyle = '#fbfaf7'; x.fill();
+  // A glossy pin head, as the CSS draws it.
+  function drawPinHead(x, cx, cy, r, col) {
+    x.save();
+    shade(x, 2, 2, 0.35);
+    const g = x.createRadialGradient(cx - r * 0.28, cy - r * 0.4, 0, cx - r * 0.28, cy - r * 0.4, r * 1.45);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.16, col[1]); g.addColorStop(0.52, col[0]); g.addColorStop(1, col[2]);
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.fillStyle = g; x.fill();
     noShade(x);
-    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = '#c4122f'; x.fill();
+    x.lineWidth = 1.5; x.strokeStyle = '#16131f'; x.stroke();
+    x.restore();
   }
+  // The red dot: it came true.
+  function drawDotPin(x, cx, cy, r) { drawPinHead(x, cx, cy, r, ['#c4122f', '#ff9aa8', '#6e0717']); }
 
   async function fontsReady() {
     try {
       await Promise.all([
-        document.fonts.load('600 120px "Funnel Display"'),
-        document.fonts.load('400 40px "Host Grotesk"'),
-        document.fonts.load('italic 500 40px "Host Grotesk"'),
-        document.fonts.load('600 40px "Host Grotesk"'),
+        document.fonts.load('800 120px "Bricolage Grotesque"'),
+        document.fonts.load('700 40px "Bricolage Grotesque"'),
+        document.fonts.load('400 40px Inter'),
+        document.fonts.load('italic 500 40px Inter'),
+        document.fonts.load('600 40px Inter'),
       ]);
     } catch (e) { /* draw with fallbacks */ }
   }
@@ -3011,30 +3130,102 @@
     return new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   }
 
+  // ----- Brand pieces for exports -----
+  const CORK_PAINT = PAINTS[0];
+  const POSTER_INK = '#16131f', POSTER_INK2 = '#4a4556', POSTER_INK3 = '#6b6577';
+  function drawEyeAt(x, cx, cy, r) {
+    x.save();
+    const g = x.createRadialGradient(cx - r * 0.2, cy - r * 0.28, 0, cx, cy, r * 1.1);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#fbf8f6'); g.addColorStop(0.85, '#e6dfe6'); g.addColorStop(1, '#cfc6d3');
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = g; x.fill();
+    x.save(); x.clip();
+    const ix = cx + r * 0.07, iy = cy - r * 0.05, ir = r * 0.56;
+    const gi = x.createRadialGradient(ix, iy, 0, ix, iy, ir);
+    gi.addColorStop(0, '#bff0ff'); gi.addColorStop(0.45, '#2bb2f5'); gi.addColorStop(0.82, '#147fc2'); gi.addColorStop(1, '#0b4a7a');
+    x.beginPath(); x.arc(ix, iy, ir, 0, Math.PI * 2); x.fillStyle = gi; x.fill();
+    x.beginPath(); x.arc(ix, iy, ir * 0.46, 0, Math.PI * 2); x.fillStyle = POSTER_INK; x.fill();
+    x.beginPath(); x.ellipse(ix - ir * 0.34, iy - ir * 0.36, ir * 0.24, ir * 0.17, -0.5, 0, Math.PI * 2); x.fillStyle = '#ffffff'; x.fill();
+    x.restore();
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.lineWidth = Math.max(1.5, r * 0.11); x.strokeStyle = POSTER_INK; x.stroke();
+    x.restore();
+  }
+  // "visionbort" with the two o's as eyes sitting on the x-height, as in the
+  // home page's nav. Returns the width drawn.
+  function drawWordmark(x, left, baseline, fs, color, measureOnly) {
+    x.save();
+    x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
+    x.textAlign = 'left';
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = color || POSTER_INK;
+    const xh = fs * 0.54, er = xh / 2, gap = fs * 0.015;
+    let cx = left;
+    ['visi', 'o', 'nb', 'o', 'rt'].forEach(part => {
+      if (part === 'o') {
+        if (!measureOnly) drawEyeAt(x, cx + gap + er, baseline - er + fs * 0.012, er);
+        cx += er * 2 + gap * 2;
+      } else {
+        if (!measureOnly) x.fillText(part, cx, baseline);
+        cx += x.measureText(part).width;
+      }
+    });
+    x.restore();
+    return cx - left;
+  }
+  function drawStarAt(x, cx, cy, R) {
+    x.save();
+    x.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * 0.48 : R;
+      if (i) x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); else x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    x.closePath();
+    const g = x.createLinearGradient(0, cy - R, 0, cy + R);
+    g.addColorStop(0, '#ffe580'); g.addColorStop(0.55, '#ffd23f'); g.addColorStop(1, '#e0a800');
+    x.fillStyle = g; x.fill();
+    x.lineJoin = 'round'; x.lineWidth = Math.max(2, R * 0.11); x.strokeStyle = POSTER_INK; x.stroke();
+    x.restore();
+  }
+  // Paper: cream with a soft fall of light. Cork: Kevin's tile, lit like the wall.
+  async function paintBackdrop(x, w, h, kind, tile) {
+    if (kind === 'cork') {
+      x.fillStyle = CORK_PAINT.hex; x.fillRect(0, 0, w, h);
+      await tileTexture(x, CORK_PAINT.tex, w, h, tile || 900);
+      drawLighting(x, w, h, 'cork');
+    } else {
+      const g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#f8efe0');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+    }
+  }
+  // A pinned sheet of paper, for text on a cork backdrop.
+  function paperSheet(x, l, t, w, h, rot, pins) {
+    x.save();
+    x.translate(l + w / 2, t + h / 2); x.rotate(rot * Math.PI / 180); x.translate(-(l + w / 2), -(t + h / 2));
+    x.shadowColor = 'rgba(45,22,0,0.38)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+    const g = x.createLinearGradient(0, t, 0, t + h);
+    g.addColorStop(0, '#fffcf5'); g.addColorStop(1, '#fbf3e6');
+    x.fillStyle = g;
+    x.beginPath(); x.roundRect ? x.roundRect(l, t, w, h, 14) : x.rect(l, t, w, h); x.fill();
+    x.shadowColor = 'transparent';
+    if (pins) { drawPinHead(x, l + 44, t + 6, 22, PIN_COLORS.pool); drawPinHead(x, l + w - 44, t + 6, 22, PIN_COLORS.gum); }
+    x.restore();
+  }
+
   async function renderPoster() {
     const img = await captureWall(false);
     await fontsReady();
+    const cork = hangBackdrop === 'cork';
     const PW = 3600, PH = 4800, M = 240;
     const c = document.createElement('canvas');
     c.width = PW; c.height = PH;
     const x = c.getContext('2d');
-    x.fillStyle = '#f4f1ea';
-    x.fillRect(0, 0, PW, PH);
-    // Kicker with the red dot
-    x.fillStyle = '#c4122f';
-    x.beginPath(); x.arc(M + 22, M + 22, 22, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#55524b';
-    x.font = '600 52px "Host Grotesk", sans-serif';
-    x.textBaseline = 'middle';
-    x.fillText('VISIONBORT', M + 68, M + 24);
-    x.textAlign = 'right';
-    x.fillText(today().toUpperCase(), PW - M, M + 24);
-    x.textAlign = 'left';
+    await paintBackdrop(x, PW, PH, hangBackdrop);
     // Title: as big as fits on one line; a long one wraps to two lines.
     const title = showTitle.value.trim() || 'Untitled show';
     const maxTW = PW - M * 2;
     let fs = 340, lines = [title];
-    const setF = () => { x.font = `600 ${fs}px "Funnel Display", sans-serif`; };
+    const setF = () => { x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`; };
     setF();
     while (x.measureText(title).width > maxTW && fs > 200) { fs -= 10; setF(); }
     if (x.measureText(title).width > maxTW) {
@@ -3042,21 +3233,19 @@
       while (lines.length > 2 && fs > 120) { fs -= 10; setF(); lines = wrapText(x, title, maxTW); }
       lines = clampLines(x, lines, 2, maxTW);
     }
-    x.fillStyle = '#1c1b19';
-    x.textBaseline = 'alphabetic';
+    const titleBase = [];
     let ty = M + 120;
-    lines.forEach(l => { ty += fs * 0.92; x.fillText(l, M - fs * 0.04, ty); });
+    lines.forEach(() => { ty += fs * 0.92; titleBase.push(ty); });
     const top = ty + 140;
 
     // Wall text, laid out before the wall so the wall gets whatever is left.
     const items = walkList().filter(hasLabel);
     const colGap = 160, colW = (PW - M * 2 - colGap) / 2, textW = colW - 110;
     const footerY = PH - M + 60;
-    // Each entry's lines and its exact drawn height at a type scale.
     const measureAt = (sc) => items.map(p => {
-      x.font = `500 italic ${58 * sc}px "Host Grotesk", sans-serif`;
+      x.font = `700 ${58 * sc}px "Bricolage Grotesque", sans-serif`;
       const nameLines = clampLines(x, wrapText(x, p.name || shorten(p.why, 70) || describe(p), textW), 2, textW);
-      x.font = `400 ${46 * sc}px "Host Grotesk", sans-serif`;
+      x.font = `400 ${46 * sc}px Inter, sans-serif`;
       const whyLines = p.name && p.why ? clampLines(x, wrapText(x, p.why, textW), 3, textW) : [];
       // Same arithmetic as the drawing below: 50 above, lines, by-line, 50 after.
       const h = (50 + nameLines.length * 70 + whyLines.length * 60 + (p.by ? 70 : 0) + 50) * sc;
@@ -3095,20 +3284,49 @@
       if (!layout) { shown = 0; layout = { at: 0, tall: 0 }; }
     }
     const listH = items.length ? layout.tall + (shown < items.length ? 90 * scale : 0) : 0;
-    // The wall
-    const availW = PW - M * 2;
+    const availW = PW - M * 2 - (cork ? 80 : 0);
     const availH = items.length ? footerY - 140 - top - listH - 170 : footerY - 160 - top;
     const k = Math.min(availW / img.width, availH / img.height);
     const ww = img.width * k, wh = img.height * k;
     const wx = (PW - ww) / 2;
-    const wy = items.length ? top : top + (availH - wh) / 2;
+    // Whatever height the wall can't use is shared above and below the
+    // wall and its list, so nothing piles up over the footer.
+    const wy = top + (availH - wh) / 2;
+    const startY = wy + wh + 170;
+
+    // On cork, the words sit on pinned paper.
+    if (cork) {
+      paperSheet(x, M - 90, M - 70, PW - M * 2 + 180, top - M - 10, -0.4, true);
+      if (items.length) paperSheet(x, M - 90, startY - 110, PW - M * 2 + 180, listH + 150, 0.3, true);
+      paperSheet(x, M - 90, footerY - 100, PW - M * 2 + 180, 150, -0.2, false);
+    }
+    // Kicker: the wordmark, and the month
+    drawWordmark(x, M, M + 44, 66, POSTER_INK);
+    x.fillStyle = POSTER_INK2;
+    x.font = '600 48px Inter, sans-serif';
+    x.textBaseline = 'alphabetic';
+    x.textAlign = 'right';
+    x.fillText(today().toUpperCase(), PW - M, M + 40);
+    x.textAlign = 'left';
+    x.fillStyle = POSTER_INK;
+    setF();
+    lines.forEach((l, i) => x.fillText(l, M - fs * 0.04, titleBase[i]));
+
+    // The wall, in a cream die-cut frame on cork
     x.save();
-    x.shadowColor = 'rgba(0,0,0,0.28)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+    if (cork) {
+      x.shadowColor = 'rgba(45,22,0,0.4)'; x.shadowBlur = 50; x.shadowOffsetY = 20;
+      x.fillStyle = '#fff8ef';
+      x.fillRect(wx - 36, wy - 36, ww + 72, wh + 72);
+      x.shadowColor = 'transparent';
+      x.lineWidth = 4; x.strokeStyle = 'rgba(22,19,31,0.5)'; x.strokeRect(wx - 36, wy - 36, ww + 72, wh + 72);
+    } else {
+      x.shadowColor = 'rgba(45,22,0,0.3)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+    }
     x.drawImage(img, wx, wy, ww, wh);
     x.restore();
 
     if (items.length) {
-      const startY = wy + wh + 170;
       const cols = [measured.slice(0, layout.at), measured.slice(layout.at, shown)];
       const sc = scale;
       cols.forEach((col, ci) => {
@@ -3116,17 +3334,18 @@
         const cx0 = M + ci * (colW + colGap);
         col.forEach(m => {
           const { p } = m;
-          if (p.dot) { x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cx0 + 30, cy + 32 * sc, 19 * sc, 0, Math.PI * 2); x.fill(); }
+          // A gold star for each piece that came true
+          if (p.dot) drawStarAt(x, cx0 + 36, cy + 30 * sc, 34 * sc);
           let ly = cy + 50 * sc;
-          x.fillStyle = '#1c1b19';
-          x.font = `500 italic ${58 * sc}px "Host Grotesk", sans-serif`;
+          x.fillStyle = POSTER_INK;
+          x.font = `700 ${58 * sc}px "Bricolage Grotesque", sans-serif`;
           m.nameLines.forEach(l => { x.fillText(l, cx0 + 110, ly); ly += 70 * sc; });
-          x.fillStyle = '#55524b';
-          x.font = `400 ${46 * sc}px "Host Grotesk", sans-serif`;
+          x.fillStyle = POSTER_INK2;
+          x.font = `400 ${46 * sc}px Inter, sans-serif`;
           m.whyLines.forEach(l => { x.fillText(l, cx0 + 110, ly); ly += 60 * sc; });
           if (p.by) {
-            x.font = `600 ${38 * sc}px "Host Grotesk", sans-serif`;
-            x.fillStyle = '#6f6b63';
+            x.font = `600 ${38 * sc}px Inter, sans-serif`;
+            x.fillStyle = POSTER_INK3;
             x.fillText(p.by.toUpperCase(), cx0 + 110, ly + 6 * sc);
             ly += 70 * sc;
           }
@@ -3135,21 +3354,27 @@
       });
       const more = items.length - shown;
       if (more > 0) {
-        x.fillStyle = '#55524b';
-        x.font = `500 italic ${46 * sc}px "Host Grotesk", sans-serif`;
+        x.fillStyle = POSTER_INK2;
+        x.font = `500 italic ${46 * sc}px Inter, sans-serif`;
         x.fillText(`And ${plural(more, 'more piece')} on the wall.`, M + 110, startY + layout.tall + 60 * sc);
       }
     }
-    // Footer
-    x.fillStyle = '#8a867e';
-    x.font = '500 40px "Host Grotesk", sans-serif';
-    x.fillText('Hung with Visionbort, middleton.io/visionbort', M, footerY);
+    // Footer: the wordmark with its eyes, and where to make one
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 42px Inter, sans-serif';
+    x.textAlign = 'left';
+    const hw = x.measureText('Hung with ').width;
+    x.fillText('Hung with ', M, footerY);
+    const wmW = drawWordmark(x, M + hw, footerY, 50, POSTER_INK);
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 42px Inter, sans-serif';
+    x.fillText(',  middleton.io/visionbort', M + hw + wmW, footerY);
     if (board.pieces.some(p => p.dot)) {
       x.textAlign = 'right';
-      const key = 'A red dot means it came true.';
+      const key = 'A gold star means it came true.';
       x.fillText(key, PW - M, footerY);
       const kw = x.measureText(key).width;
-      x.fillStyle = '#c4122f'; x.beginPath(); x.arc(PW - M - kw - 34, footerY - 14, 16, 0, Math.PI * 2); x.fill();
+      drawStarAt(x, PW - M - kw - 40, footerY - 15, 24);
       x.textAlign = 'left';
     }
     return c;
@@ -3163,34 +3388,108 @@
     c.width = LW; c.height = LH;
     const x = c.getContext('2d');
     if (board.wallpaper) {
-      const bg = await loadImg(board.wallpaper);
+      const bg = await decodedImg(board.wallpaper);
       const k = Math.max(LW / bg.width, LH / bg.height);
       x.drawImage(bg, (LW - bg.width * k) / 2, (LH - bg.height * k) / 2, bg.width * k, bg.height * k);
       x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, 0, LW, LH);
     } else {
-      x.fillStyle = paint().hex;
-      x.fillRect(0, 0, LW, LH);
-      const g = x.createRadialGradient(LW / 2, -LH * 0.1, 10, LW / 2, LH * 0.1, LH * 0.7);
-      g.addColorStop(0, 'rgba(255,246,225,0.22)'); g.addColorStop(1, 'rgba(255,246,225,0)');
-      x.fillStyle = g; x.fillRect(0, 0, LW, LH);
+      await paintBackdrop(x, LW, LH, hangBackdrop, 600);
     }
     // Clock and widgets live in the top third; leave it alone.
     const top = LH * 0.34, bottom = LH * 0.88, M = 64;
     const k = Math.min((LW - M * 2) / img.width, (bottom - top) / img.height);
     const ww = img.width * k, wh = img.height * k;
+    const wx = (LW - ww) / 2, wy = top + (bottom - top - wh) / 2;
     x.save();
-    x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
-    x.drawImage(img, (LW - ww) / 2, top + (bottom - top - wh) / 2, ww, wh);
+    if (hangBackdrop === 'cork' && !board.wallpaper) {
+      x.shadowColor = 'rgba(45,22,0,0.4)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+      x.fillStyle = '#fff8ef'; x.fillRect(wx - 14, wy - 14, ww + 28, wh + 28);
+      x.shadowColor = 'transparent';
+    } else {
+      x.shadowColor = 'rgba(45,22,0,0.35)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
+    }
+    x.drawImage(img, wx, wy, ww, wh);
     x.restore();
     const title = showTitle.value.trim();
     if (title) {
-      x.fillStyle = paint().tone === 'light' && !board.wallpaper ? '#1c1b19' : '#f1ede4';
-      let fs = 52;
-      x.font = `600 ${fs}px "Funnel Display", sans-serif`;
-      while (x.measureText(title).width > LW - 120 && fs > 30) { fs -= 2; x.font = `600 ${fs}px "Funnel Display", sans-serif`; }
+      const onDark = !!board.wallpaper;
+      let fs = 54;
+      x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
+      while (x.measureText(title).width > LW - 160 && fs > 30) { fs -= 2; x.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`; }
+      const line = clampLines(x, wrapText(x, title, LW - 160), 1, LW - 160)[0];
+      const tw = x.measureText(line).width;
+      if (!onDark && hangBackdrop === 'cork') paperSheet(x, (LW - tw) / 2 - 44, LH * 0.925 - fs - 18, tw + 88, fs + 52, -0.6, false);
+      x.fillStyle = onDark ? '#fff8ef' : POSTER_INK;
       x.textAlign = 'center';
-      x.fillText(clampLines(x, wrapText(x, title, LW - 120), 1, LW - 120)[0], LW / 2, LH * 0.925);
+      x.fillText(line, LW / 2, LH * 0.925);
+      x.textAlign = 'left';
     }
+    return c;
+  }
+
+  // ----- Sticker sheet: every piece as a die-cut sticker, ready to print -----
+  let drawPlain = false; // no shadows or pins: a piece on its own
+  async function pieceCanvas(p, k) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(p.w * k)); c.height = Math.max(1, Math.round(p.h * k));
+    const x = c.getContext('2d');
+    x.scale(k, k);
+    x.translate(p.w / 2, p.h / 2);
+    drawPlain = true;
+    try {
+      const L = -p.w / 2, T = -p.h / 2;
+      if (p.type === 'text') drawWords(x, p, L, T, p.w, p.h);
+      else if (p.type === 'sticker') await drawSticker(x, p, L, T, p.w, p.h);
+      else await drawImagePiece(x, p, L, T, p.w, p.h);
+    } finally { drawPlain = false; }
+    return c;
+  }
+  async function renderSheet() {
+    await boardFontsReady();
+    await fontsReady();
+    const SW = 1700, SH = 2200, M = 110, head = 190, foot = 130, gap = 46;
+    const c = document.createElement('canvas');
+    c.width = SW; c.height = SH;
+    const x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, SW, SH);
+    // Each piece, flat, die-cut with a light cut line around a white border.
+    const cuts = [];
+    for (const p of readingOrder()) {
+      try {
+        const k = Math.min(2, 900 / Math.max(p.w, p.h));
+        const pc = await pieceCanvas(p, k);
+        const cut = dieCut(pc, { r: Math.round(16 * k / 2) + 6, key: 3, keyColor: '#c9c1b3', noUrl: true });
+        cuts.push({ c: cut.canvas, w: cut.w / k, h: cut.h / k });
+      } catch (e) { /* skip a piece that will not draw */ }
+    }
+    // Shelf-pack in reading order at the biggest scale that fits the page.
+    const AW = SW - M * 2, AH = SH - head - foot - M;
+    const pack = (s) => {
+      let rowX = 0, rowY = 0, rowH = 0;
+      const at = [];
+      for (const it of cuts) {
+        const w = it.w * s, h = it.h * s;
+        if (rowX > 0 && rowX + w > AW) { rowY += rowH + gap; rowX = 0; rowH = 0; }
+        at.push({ it, x: rowX, y: rowY, w, h });
+        rowX += w + gap; rowH = Math.max(rowH, h);
+      }
+      return { at, h: rowY + rowH };
+    };
+    let lo = 0.05, hi = 3;
+    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; const r = pack(mid); if (r.h <= AH && r.at.every(a => a.w <= AW)) lo = mid; else hi = mid; }
+    const placed = pack(lo);
+    const oy = head + (AH - placed.h) / 2;
+    placed.at.forEach(a => x.drawImage(a.it.c, M + a.x, oy + a.y, a.w, a.h));
+    // Header and footer
+    drawWordmark(x, M, 112, 54, POSTER_INK);
+    x.fillStyle = POSTER_INK2;
+    x.font = '600 34px Inter, sans-serif';
+    x.textAlign = 'right';
+    x.fillText(clampLines(x, wrapText(x, showTitle.value.trim() || 'Sticker sheet', 800), 1, 800)[0], SW - M, 108);
+    x.textAlign = 'left';
+    x.fillStyle = POSTER_INK3;
+    x.font = '500 28px Inter, sans-serif';
+    x.fillText('Print on sticker paper and cut along the light lines. Have fun doing it.', M, SH - 70);
     return c;
   }
 
@@ -3278,21 +3577,21 @@
         x.fillStyle = '#1c1b19';
         let tfs = 76;
         const headline = shot.kind === 'open' ? title : 'That is the show.';
-        x.font = `600 ${tfs}px "Funnel Display", sans-serif`;
-        while (x.measureText(headline).width > cardW - 96 && tfs > 52) { tfs -= 4; x.font = `600 ${tfs}px "Funnel Display", sans-serif`; }
+        x.font = `800 ${tfs}px "Bricolage Grotesque", sans-serif`;
+        while (x.measureText(headline).width > cardW - 96 && tfs > 52) { tfs -= 4; x.font = `800 ${tfs}px "Bricolage Grotesque", sans-serif`; }
         const hl = clampLines(x, wrapText(x, headline, cardW - 96), 1, cardW - 96)[0];
         x.fillText(hl, cardX + 48, FH - 120 - ch + 120);
         x.fillStyle = '#55524b';
-        x.font = '400 40px "Host Grotesk", sans-serif';
+        x.font = '400 40px Inter, sans-serif';
         const dots = board.pieces.filter(p => p.dot).length;
         const sub = shot.kind === 'open' ? `${plural(board.pieces.length, 'piece')} on the wall` : (dots ? `${plural(dots, 'red dot')} so far` : 'Hung with Visionbort');
         x.fillText(sub, cardX + 48, FH - 120 - ch + 200);
         if (shot.kind === 'close' && dots) { x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 10, FH - 120 - ch + 10, 24, 0, Math.PI * 2); x.fill(); }
       } else if (shot.p) {
         const p = shot.p;
-        x.font = '500 italic 54px "Host Grotesk", sans-serif';
+        x.font = '700 54px "Bricolage Grotesque", sans-serif';
         const nameLines = clampLines(x, wrapText(x, p.name || shorten(p.why, 70) || describe(p), cardW - 96), 2, cardW - 96);
-        x.font = '400 38px "Host Grotesk", sans-serif';
+        x.font = '400 38px Inter, sans-serif';
         const whyLines = p.name && p.why ? clampLines(x, wrapText(x, p.why, cardW - 96), 3, cardW - 96) : [];
         const ch = 80 + nameLines.length * 66 + whyLines.length * 52 + (p.by ? 70 : 0) + 30;
         const top = FH - 120 - ch;
@@ -3300,12 +3599,12 @@
         x.fillRect(cardX, top, cardW, ch);
         let ly = top + 96;
         x.fillStyle = '#1c1b19';
-        x.font = '500 italic 54px "Host Grotesk", sans-serif';
+        x.font = '700 54px "Bricolage Grotesque", sans-serif';
         nameLines.forEach(l => { x.fillText(l, cardX + 48, ly); ly += 66; });
         x.fillStyle = '#55524b';
-        x.font = '400 38px "Host Grotesk", sans-serif';
+        x.font = '400 38px Inter, sans-serif';
         whyLines.forEach(l => { x.fillText(l, cardX + 48, ly); ly += 52; });
-        if (p.by) { x.font = '600 32px "Host Grotesk", sans-serif'; x.fillText(p.by.toUpperCase(), cardX + 48, ly + 20); }
+        if (p.by) { x.font = '600 32px Inter, sans-serif'; x.fillText(p.by.toUpperCase(), cardX + 48, ly + 20); }
         if (p.dot) {
           x.fillStyle = '#fbfaf7'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 30, 0, Math.PI * 2); x.fill();
           x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 24, 0, Math.PI * 2); x.fill();
@@ -3383,8 +3682,12 @@
     stopFilm();
     saveBtn.disabled = true;
     document.querySelectorAll('.hang-choice').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fmt === hangFmt)));
+    const hasBackdrop = hangFmt === 'poster' || hangFmt === 'lock';
+    $('#hang-backdrop').hidden = !hasBackdrop;
+    document.querySelectorAll('#hang-backdrop [data-bd]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.bd === hangBackdrop)));
+    const key = hangKey();
     frame.innerHTML = '<div class="spinner" aria-hidden="true"></div>';
-    if (hangBlobs[hangFmt]) return showHangResult(hangBlobs[hangFmt]);
+    if (hangBlobs[key]) return showHangResult(hangBlobs[key]);
     try {
       let blob;
       if (hangFmt === 'film') {
@@ -3393,11 +3696,11 @@
         if (!blob) return;
       } else {
         cap.textContent = 'Preparing a preview';
-        const c = hangFmt === 'poster' ? await renderPoster() : hangFmt === 'lock' ? await renderLock() : await renderWallOnly();
-        blob = await canvasBlob(c, 'image/jpeg', 0.92);
+        const c = hangFmt === 'poster' ? await renderPoster() : hangFmt === 'lock' ? await renderLock() : hangFmt === 'sheet' ? await renderSheet() : await renderWallOnly();
+        blob = hangFmt === 'sheet' ? await canvasBlob(c, 'image/png') : await canvasBlob(c, 'image/jpeg', 0.92);
       }
       if (seq !== hangSeq) return;
-      hangBlobs[hangFmt] = blob;
+      hangBlobs[key] = blob;
       showHangResult(blob);
     } catch (e) {
       if (seq !== hangSeq) return;
@@ -3407,6 +3710,7 @@
         : 'That did not render. Try again, or pick another format.';
     }
   }
+  const hangKey = () => (hangFmt === 'poster' || hangFmt === 'lock') ? hangFmt + ':' + hangBackdrop : hangFmt;
   function showHangResult(blob) {
     const frame = $('#hang-frame');
     const url = URL.createObjectURL(blob);
@@ -3418,19 +3722,19 @@
     } else {
       const img = document.createElement('img');
       img.src = url;
-      img.alt = { poster: 'Poster preview', lock: 'Lock screen preview', wall: 'Preview of the wall' }[hangFmt] || 'Preview';
+      img.alt = { poster: 'Poster preview', lock: 'Lock screen preview', wall: 'Preview of the wall', sheet: 'Sticker sheet preview' }[hangFmt] || 'Preview';
       frame.appendChild(img);
     }
-    const caps = { poster: '18 by 24 inches at 200 dpi, ready to print', lock: 'Sized for a phone lock screen', wall: 'The whole wall at 2x', film: `A vertical walkthrough, about ${filmSeconds()} seconds` };
+    const caps = { poster: '18 by 24 inches at 200 dpi, ready to print', lock: 'Sized for a phone lock screen', wall: 'The whole wall at 2x', sheet: 'Letter size at 200 dpi. Print on sticker paper and cut along the lines.', film: `A vertical walkthrough, about ${filmSeconds()} seconds` };
     $('#hang-cap').textContent = caps[hangFmt];
     $('#hang-save').disabled = false;
   }
   async function saveHang() {
-    const blob = hangBlobs[hangFmt];
+    const blob = hangBlobs[hangKey()];
     if (!blob) return;
     const base = fileSlug(showTitle.value.trim(), 'visionbort');
-    const ext = hangFmt === 'film' ? (blob.type.includes('mp4') ? 'mp4' : 'webm') : 'jpg';
-    const name = `${base}-${hangFmt === 'lock' ? 'lock-screen' : hangFmt}.${ext}`;
+    const ext = hangFmt === 'film' ? (blob.type.includes('mp4') ? 'mp4' : 'webm') : hangFmt === 'sheet' ? 'png' : 'jpg';
+    const name = `${base}-${{ lock: 'lock-screen', sheet: 'sticker-sheet' }[hangFmt] || hangFmt}.${ext}`;
     const file = new File([blob], name, { type: blob.type });
     // On phones the share sheet is where Save Image lives.
     const touch = window.matchMedia('(pointer: coarse)').matches;
@@ -3915,6 +4219,41 @@
   // For tests and for anyone reading the console.
   window.visionbortCalendar = { parseByWhen, buildIcs };
 
+  // ===== Came true =====
+  // The red pin drops in (CSS), and a small burst of our stickers goes up.
+  function confettiAt(id) {
+    if (reduceMotion()) return;
+    const dom = domOf(id);
+    if (!dom || !dom.animate) return;
+    const r = dom.getBoundingClientRect();
+    let layer = document.getElementById('confetti');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    const cx = r.left + r.width / 2 - 17, cy = r.top + r.height / 2 - 17;
+    for (let i = 0; i < 16; i++) {
+      const img = document.createElement('img');
+      const st = i % 3 === 0 ? 'star' : BRAND_STICKERS[i % BRAND_STICKERS.length].id;
+      img.src = bakedUrl.get('vb:' + st) || brandFile('vb:' + st);
+      img.alt = '';
+      layer.appendChild(img);
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const v = 120 + Math.random() * 170;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v;
+      const turn = (Math.random() - 0.5) * 540, sc = 0.55 + Math.random() * 0.55;
+      const anim = img.animate([
+        { transform: `translate(${cx}px, ${cy}px) scale(0.2) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${cx + dx * 0.8}px, ${cy + dy * 0.8}px) scale(${sc}) rotate(${turn * 0.6}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${cx + dx}px, ${cy + dy + 200}px) scale(${sc}) rotate(${turn}deg)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 400, delay: Math.random() * 90, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'both' });
+      anim.onfinish = () => img.remove();
+      anim.oncancel = () => img.remove();
+    }
+  }
+
   // ===== Toasts =====
   function toast(msg, opts) {
     opts = opts || {};
@@ -4131,6 +4470,7 @@
       if (dom) dom.setAttribute('aria-label', describe(p));
       save();
       if (p.dot) {
+        confettiAt(p.id);
         const first = !lsGet('visionbort-dot-seen');
         lsSet('visionbort-dot-seen', '1');
         toast(first
@@ -4188,6 +4528,53 @@
       previewHang();
     }));
     $('#hang-save').addEventListener('click', saveHang);
+    document.querySelectorAll('#hang-backdrop [data-bd]').forEach(b => b.addEventListener('click', () => {
+      if (hangBackdrop === b.dataset.bd) return;
+      hangBackdrop = b.dataset.bd;
+      previewHang();
+    }));
+  }
+
+  // ===== The eye =====
+  // The eye from the lockup is the mark. Where it shows in the chrome it
+  // watches the pointer, as on the home page; with reduced motion it holds still.
+  function eyeSVG(cls) {
+    return `<svg class="eye ${cls || ''}" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false">
+      <circle r="45" fill="url(#vb-sclera)"/>
+      <g clip-path="url(#vb-eyeclip)"><g class="eye-look">
+        <circle cx="3" cy="-2" r="25" fill="url(#vb-iris)"/>
+        <circle cx="3" cy="-2" r="25" fill="none" stroke="#0b3f6a" stroke-width="2" stroke-opacity=".8"/>
+        <circle cx="3" cy="-2" r="11.5" fill="#16131f"/>
+        <ellipse cx="-5.5" cy="-11" rx="6" ry="4.2" fill="#fff" transform="rotate(-30 -5.5 -11)"/>
+        <circle cx="10.5" cy="5" r="2" fill="#fff" opacity=".9"/>
+      </g><ellipse cx="0" cy="-43" rx="45" ry="17" fill="#7b6f88" opacity=".16"/></g>
+      <ellipse cx="-19" cy="-22.5" rx="11.7" ry="5.8" fill="#fff" opacity=".85" transform="rotate(-38 -19 -22.5)"/>
+      <circle r="45" fill="none" stroke="#16131f" stroke-width="5"/>
+    </svg>`;
+  }
+  function placeEyes(root) {
+    (root || document).querySelectorAll('[data-eye]').forEach(slot => {
+      if (!slot.firstChild) slot.innerHTML = eyeSVG(slot.dataset.eye);
+    });
+  }
+  let eyePt = null, eyeRaf = 0;
+  function lookAtPointer() {
+    eyeRaf = 0;
+    if (!eyePt || reduceMotion()) return;
+    document.querySelectorAll('.eye-look').forEach(g => {
+      const r = g.ownerSVGElement.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = eyePt.x - (r.left + r.width / 2), dy = eyePt.y - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, d / 260) * 11;
+      g.setAttribute('transform', `translate(${(dx / d * k).toFixed(1)} ${(dy / d * k).toFixed(1)})`);
+    });
+  }
+  function watchEyes() {
+    window.addEventListener('pointermove', (e) => {
+      eyePt = { x: e.clientX, y: e.clientY };
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(lookAtPointer);
+    }, { passive: true });
   }
 
   // ===== Helpers =====
@@ -4225,6 +4612,8 @@
 
   // ===== Boot =====
   async function init() {
+    placeEyes();
+    watchEyes();
     renderStickers();
     renderPaints();
     bind();
