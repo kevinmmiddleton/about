@@ -392,6 +392,15 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 
 /* v11 doors: for you, for your team */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-eyebrow { margin: 0; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); max-width: none; text-wrap: balance; }
+.proof { padding-block: 0 var(--space-2xl); }
+.proof blockquote { max-width: 62ch; }
+.problem { padding-block: 0 var(--section-gap-s); }
+.problem .container { display: grid; gap: var(--space-lg); }
+.problem ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); max-width: 60ch; }
+.problem li { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); padding-left: var(--space-lg); position: relative; text-wrap: pretty; }
+.problem li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 10px; height: 3px; border-radius: 2px; background: var(--color-accent); }
+.problem .problem-close { margin: 0; color: var(--color-ink); font-weight: 600; }
 .doors { padding-top: 0; }
 .door-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
 .door { border-top: 2px solid var(--color-ink); padding-top: var(--space-lg); display: grid; gap: var(--space-lg); align-content: start; }
@@ -588,15 +597,33 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 <section class="hero" aria-labelledby="hero-h">
   <div class="container">
     <div class="hero-copy">
+      <p class="hero-eyebrow">For owners and small teams who run the business on email, spreadsheets and phone calls</p>
       <h1 class="display" id="hero-h">Get started with AI on your real work.</h1>
       <p class="lead">For you, or your whole team. I set AI up in the apps you already pay for, without breaking anything you rely on, and a person approves what goes out.</p>
-      <p class="muted hero-for">For owners and small teams who run the business on email, spreadsheets and phone calls.</p>
       <div class="actions">
         <a class="btn" href="https://calendly.com/kevin-middleton/let-s-talk" target="_blank" rel="noopener noreferrer">Book a free call<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a class="text-link" href="#pricing">See prices</a>
       </div>
     </div>
     <div class="hero-stage" aria-hidden="true"><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="What a client says">
+  <div class="container">
+    <blockquote><p>“Kevin brings structure without killing creativity, clarity without slowing momentum, and a rare ability to help teams move faster together.”</p><footer><b>Matt Triplett</b>, founder, Triplified</footer></blockquote>
+  </div>
+</section>
+
+<section class="problem" aria-labelledby="problem-h">
+  <div class="container">
+    <h2 class="h2" id="problem-h">Sound familiar?</h2>
+    <ul>
+      <li>You pay for ChatGPT, and almost nobody on the team uses it.</li>
+      <li>You know AI could save hours a week. You don’t know where to start.</li>
+      <li>Someone tried it once, it made something up, and now nobody trusts it.</li>
+    </ul>
+    <p class="problem-close">That’s where I come in. We start with one task you already do every week.</p>
   </div>
 </section>
 
@@ -712,6 +739,8 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
       <details open><summary>We’re a small, traditional business. Is this for us?</summary><p>Yes. Some of the best wins are in businesses that run on email, spreadsheets and phone calls. I start with one task you already do every week.</p></details>
       <details open><summary>I’m not technical. Can I still do this?</summary><p>Yes. I set AI up in the apps you already pay for, so there’s no new software to buy. We do the setup together in a working session, and you leave with the basics, so it stops feeling fragile. Your playbook is written so your team can run it without me.</p></details>
       <details open><summary>How much of my time does this take?</summary><p>It runs in set sessions, so you know up front. On your own: one 2-hour setup, or two 2-hour sessions for the Executive setup. For a team: a 2-hour Plan session, then about three weeks of set working sessions, starting with a 60-minute walkthrough. Once it’s running, your part is approving what AI drafts before it goes out. Repeat work with a clear right answer runs on its own, with a log you can check any time.</p></details>
+      <details open><summary>What if AI gets something wrong?</summary><p>Anything a customer or client will read is drafted by AI and approved by a person before it goes out. Repeat work has to clear a bar your team sets during testing, and it keeps a log you can check. When something misses, we fix the rule in your playbook so it doesn’t happen again.</p></details>
+      <details open><summary>What if my team doesn’t use it?</summary><p>That’s why we start with one task your team already does every week, on their real work, in the apps they already use. Every workflow has an owner on your side, and Keep it running covers questions as they come up.</p></details>
       <details open><summary>Will this replace people on my team?</summary><p>That’s not what I set up. People keep the judgment calls and get time back from the repeat work. Every task has an owner on your side.</p></details>
       <details open><summary>Do you need access to our systems?</summary><p>For a team rollout, yes, scoped to the task, and I’m happy to sign your NDA. I work inside your own accounts, so your data stays in your tools and you own everything I build. On business plans of Claude and ChatGPT, your data isn’t used to train their models by default.</p></details>
       <details open><summary>Which AI do you use?</summary><p>Whatever fits your team and your company’s rules. Mostly Claude, and ChatGPT when that’s what you have.</p></details>
