@@ -1,8 +1,8 @@
 /* ===== Visionbort =====
    The board is a cork wall (gallery walls are still a paint away). Chrome is
    cream paper pinned over it, in the home page's Bricolage and Inter, with
-   ink keylines. The one red is the dot that says a piece came true. Every
-   color is a token below. */
+   ink keylines. A gold star on a piece says it came true. Every color is a
+   token below. */
 
 :root {
   /* Chrome: cream paper */
@@ -24,15 +24,10 @@
   --pin-tangerine: #f2762e; --pin-tangerine-hi: #ffd0aa; --pin-tangerine-lo: #933a08;
   --cork: #c79a62;
 
-  /* Red means one thing here: it came true. In a gallery a red dot beside
-     a work means it has been sold, that it found its home. Nothing else in
-     the interface is red: actions are ink, warnings are ink. */
-  --dot: #c4122f;            /* white on it: 5.9:1 */
-  --dot-hover: #a50e27;
-  --dot-ink: #a50e27;        /* red text on stock: 6.9:1 */
-  --dot-wash: rgba(196, 18, 47, 0.1);
-  --on-dot: #ffffff;
-  /* Actions and focus are ink, so red stays the dot's alone. */
+  /* Came true is a gold star, the one bit of gold in the chrome. */
+  --star: #ffd23f;
+  --star-wash: rgba(255, 210, 63, 0.18);
+  /* Actions and focus are ink. */
   --act: var(--ink);
   --act-hover: #3a3833;
   --on-act: var(--stock);
@@ -105,10 +100,7 @@
     --rule: rgba(246, 240, 230, 0.12);
     --rule-2: rgba(246, 240, 230, 0.24);
     --room: #17131b;
-    --dot: #cf1d3a;          /* white on it: 5.3:1 */
-    --dot-hover: #e0304c;
-    --dot-ink: #ff7d90;      /* red text on stock: 6.4:1 */
-    --dot-wash: rgba(255, 125, 144, 0.14);
+    --star-wash: rgba(255, 210, 63, 0.14);
     --act-hover: #d9d5cd;     /* ink is light in dark mode; hover lightens toward it */
     --shadow-chrome: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px rgba(0, 0, 0, 0.5);
     --shadow-dlg: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -534,7 +526,7 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 /* ===== Pushpins =====
    One glossy head, in the pin color its element names. The ring is ink in
    both color schemes: it is part of the pin, not the chrome. */
-.pinhead, .lbl::before, #wall-empty::before, #wall-empty::after, .dlg.paper::before, .dlg.paper::after, .lbl-dot {
+.pinhead, .lbl::before, #wall-empty::before, #wall-empty::after, .dlg.paper::before, .dlg.paper::after {
   border-radius: 50%;
   background: radial-gradient(circle at 36% 30%, #fff 0, var(--ph) 16%, var(--pc) 52%, var(--pl) 100%);
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #16131f;
@@ -563,23 +555,21 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .lbl-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--label-ink-2); }
 .lbl-why:first-child { margin-top: 0; font-size: 13px; color: var(--label-ink); }
 .lbl-by { margin: 7px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-ink-2); }
-/* The red dot: it came true. A red pin, and the only red on the wall. */
-.lbl-dot {
-  position: absolute; right: -7px; top: -7px;
-  width: 18px; height: 18px;
-  --pc: var(--dot); --ph: #ff9aa8; --pl: #6e0717;
-}
-.lbl.solo-dot { width: auto; padding: 0; background: none; box-shadow: none; transform: none; }
-.lbl.solo-dot::before { content: none; }
-.lbl.solo-dot .lbl-dot { position: static; display: block; width: 22px; height: 22px; }
 body[data-view="labels"] .lbl { width: 230px; }
-/* Came true: the pin drops in and bounces */
-.lbl.just-dotted .lbl-dot { animation: pin-drop 640ms cubic-bezier(.3, 1.2, .5, 1) both; }
-@keyframes pin-drop {
-  0% { transform: translateY(-54px) scale(1.6); opacity: 0; box-shadow: 0 30px 14px rgba(0, 0, 0, 0.1), 0 0 0 1.5px #16131f; }
-  55% { transform: translateY(3px) scale(0.9); opacity: 1; }
-  75% { transform: translateY(-5px) scale(1.06); }
-  100% { transform: none; }
+/* Came true: a gold star sticker on the piece's corner. It drops in and
+   bounces when it is given. drawPiece() draws the same star in exports. */
+.piece > .star-badge {
+  position: absolute; z-index: 3; right: calc(var(--star) * -0.15); top: calc(var(--star) * -0.15);
+  width: var(--star); height: var(--star); margin: calc(var(--star) * -0.35) calc(var(--star) * -0.35) 0 0;
+  transform: rotate(12deg); pointer-events: none; user-select: none;
+  filter: drop-shadow(0 3px 3px rgba(45, 22, 0, 0.32));
+}
+.piece > .star-badge.dropping { animation: star-drop 680ms cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes star-drop {
+  0% { transform: translateY(-80px) rotate(-30deg) scale(1.7); opacity: 0; }
+  55% { transform: translateY(4px) rotate(16deg) scale(0.9); opacity: 1; }
+  75% { transform: translateY(-6px) rotate(10deg) scale(1.06); }
+  100% { transform: rotate(12deg); }
 }
 /* Confetti of our stickers when something comes true */
 #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
@@ -728,12 +718,14 @@ body[data-view="labels"] .lbl { width: 230px; }
   background: var(--stock);
 }
 .dot-toggle:hover { background: var(--stock-2); }
-.dot-swatch { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 2px dashed var(--ink-3); transition: background var(--t), border-color var(--t), transform var(--t) var(--ease); }
+.star-swatch { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--ink-3); transition: border-color var(--t), transform var(--t) var(--ease); }
+.star-swatch img { width: 20px; height: 20px; opacity: 0.35; filter: grayscale(1); transition: opacity var(--t), filter var(--t); }
+.dot-toggle[aria-pressed="true"] .star-swatch { border-color: transparent; transform: scale(1.15) rotate(12deg); }
+.dot-toggle[aria-pressed="true"] .star-swatch img { opacity: 1; filter: none; width: 26px; height: 26px; }
 .dot-text { display: grid; gap: 2px; }
 .dot-text strong { font-size: 14.5px; font-weight: 600; }
 .dot-text small { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
-.dot-toggle[aria-pressed="true"] { border-color: var(--dot); background: var(--dot-wash); }
-.dot-toggle[aria-pressed="true"] .dot-swatch { background: var(--dot); border: 2px solid var(--dot); transform: scale(1.08); }
+.dot-toggle[aria-pressed="true"] { border-color: var(--ink); background: var(--star-wash); }
 
 /* ===== Context bar ===== */
 #ctx {
@@ -819,8 +811,6 @@ body[data-view="labels"] .lbl { width: 230px; }
 .walk-label .w-name, .lbl-name { text-wrap: balance; }
 .dlg h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
 .dlg p { margin: 0 0 16px; color: var(--ink-2); }
-.dlg .kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-.dlg .kicker::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
 .dlg .lede { font-size: 16px; line-height: 1.5; margin-bottom: 20px; }
 .dlg .fld { margin-bottom: 4px; }
 .dlg .check { margin: 12px 0 20px; }
@@ -978,7 +968,7 @@ body[data-view="walk"] #wall { transition: transform 900ms var(--ease); }
 .walk-label .w-name { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
 .walk-label .w-why { margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: var(--label-ink-2); }
 .walk-label .w-by { margin: 12px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--label-ink-2); }
-.walk-label .w-dot { position: absolute; right: -9px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px var(--label-bg), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.walk-label .w-star { position: absolute; right: -16px; top: -18px; width: 40px; height: 40px; transform: rotate(12deg); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
 .walk-label.end .w-name { font-size: 34px; }
 .walk-nav {
   position: absolute; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%);
@@ -1123,7 +1113,7 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 }
 .card-next { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-/* The red dot's key, shown in the Wall text view when a dot is on the wall */
+/* The gold star's key, shown in the Wall text view when a star is on the wall */
 #dot-key {
   position: fixed; left: 16px; bottom: calc(16px + var(--safe-b)); z-index: 20;
   display: flex; align-items: center; gap: 8px;
@@ -1131,7 +1121,7 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   background: var(--stock); color: var(--ink-2); font-size: 13px;
   box-shadow: var(--shadow-chrome);
 }
-#dot-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: none; }
+#dot-key img { width: 18px; height: 18px; flex: none; }
 @media (max-width: 760px) {
   #dot-key { left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-h) + 22px + var(--safe-b)); white-space: nowrap; }
 }

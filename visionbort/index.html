@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Visionbort: Create the Year You Want</title>
-  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
+  <meta name="description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1f1e1c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://middleton.io/visionbort/">
@@ -16,27 +16,27 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Visionbort: Create the Year You Want">
-  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
-  <meta property="og:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
+  <meta property="og:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
+  <meta property="og:image" content="https://middleton.io/visionbort/og-image.png?v=20261129">
   <meta property="og:url" content="https://middleton.io/visionbort/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Visionbort: Create the Year You Want">
-  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.">
-  <meta name="twitter:image" content="https://middleton.io/visionbort/og-image.png?v=20261121">
+  <meta name="twitter:description" content="Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.">
+  <meta name="twitter:image" content="https://middleton.io/visionbort/og-image.png?v=20261129">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- UI: Bricolage Grotesque + Inter, the home page's pair. Board lettering:
        those, Funnel Display (older walls), and the five other faces boards
        already use. Noto Color Emoji makes stickers look the same on every OS. -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:ital,wght@0,400..700;1,400..600&family=Funnel+Display:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Color+Emoji&display=swap" rel="stylesheet" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=112bdd3f">
+  <link rel="stylesheet" href="styles.css?v=ed63ff73">
     <!-- JSON-LD -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Visionbort",
-  "description": "Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a red dot when it comes true.",
+  "description": "Make a vision board you can hang. Photos, cutouts, stickers, and words pinned to a cork wall, with a tag for why each piece matters and a gold star when it comes true.",
   "url": "https://middleton.io/visionbort/",
   "isPartOf": {
     "@type": "WebSite",
@@ -268,9 +268,9 @@
           <p class="remind-note">Saves a calendar event with this wall text. Your calendar does the reminding; nothing is sent anywhere.</p>
         </div>
       </div>
-      <button type="button" class="dot-toggle" id="card-dot" aria-pressed="false" aria-label="Mark it yours" aria-describedby="dot-note">
-        <span class="dot-swatch" aria-hidden="true"></span>
-        <span class="dot-text"><strong>Mark it yours</strong><small id="dot-note">Galleries put a red dot on a piece that has found its home. Add one when this comes true.</small></span>
+      <button type="button" class="dot-toggle" id="card-dot" aria-pressed="false" aria-label="Came true" aria-describedby="dot-note">
+        <span class="star-swatch" aria-hidden="true"><img src="stickers/star.svg" alt=""></span>
+        <span class="dot-text"><strong>Came true</strong><small id="dot-note">When this comes true, give it a gold star.</small></span>
       </button>
       <div id="card-next" class="card-next" hidden>
         <button type="button" class="btn primary" id="card-next-btn">Next piece</button>
@@ -315,7 +315,7 @@
     </div>
     <p class="motto" id="welcome-motto">Have fun doing it.</p>
     <h1 id="welcome-h">Create the year you want.</h1>
-    <p class="lede">Pin up photos, cutouts, stickers, and words. Give each piece a tag that says why it matters, and a red dot when it comes true.</p>
+    <p class="lede">Pin up photos, cutouts, stickers, and words. Give each piece a tag that says why it matters, and a gold star when it comes true.</p>
     <label class="fld"><span>Name your show</span>
       <input id="welcome-title" type="text" maxlength="48" placeholder="2027, or The Year of Yes" autocomplete="off">
     </label>
@@ -418,13 +418,13 @@
     </div>
   </section>
 
-  <p id="dot-key" hidden><i aria-hidden="true"></i>A red dot means it came true.</p>
+  <p id="dot-key" hidden><img src="stickers/star.svg" alt="" aria-hidden="true">A gold star means it came true.</p>
 
   <div id="toasts" role="status" aria-live="polite"></div>
 
   <input type="file" id="file-photos" accept="image/*" multiple hidden>
   <input type="file" id="file-wallpaper" accept="image/*" hidden>
 
-  <script src="app.js?v=a2ac2b7c"></script>
+  <script src="app.js?v=af9369ef"></script>
 </body>
 </html>

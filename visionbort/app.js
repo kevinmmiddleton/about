@@ -804,7 +804,32 @@
     } else {
       styleArt(dom.querySelector('.art'), p);
     }
+    renderStar(dom, p);
     renderSelection(dom, p);
+  }
+
+  // Came true: a gold star sticker stuck on the piece's top right corner. It
+  // lives in the piece, so it moves, turns and exports with it.
+  const starSize = (p) => clamp(Math.min(p.w, p.h) * 0.24, 38, 72);
+  function renderStar(dom, p, drop) {
+    let st = dom.querySelector(':scope > .star-badge');
+    if (!p.dot) { if (st) st.remove(); return; }
+    if (!st) {
+      st = document.createElement('img');
+      st.className = 'star-badge';
+      st.alt = '';
+      st.draggable = false;
+      st.src = bakedUrl.get('vb:star') || brandFile('vb:star');
+      if (!bakedUrl.has('vb:star')) brandStickerSrc('vb:star').then(u => { st.src = u; });
+      dom.appendChild(st);
+    }
+    st.style.setProperty('--star', starSize(p) + 'px');
+    if (drop && !reduceMotion()) {
+      st.classList.remove('dropping');
+      void st.offsetWidth;
+      st.classList.add('dropping');
+      st.addEventListener('animationend', () => st.classList.remove('dropping'), { once: true });
+    }
   }
 
   function contentSig(p) {
@@ -919,7 +944,7 @@
     const tidy = (t) => String(t).trim().replace(/[.!?]+$/, '');
     if (p.why) s += `. Why it matters: ${tidy(p.why)}`;
     if (p.by) s += `. By ${tidy(p.by)}`;
-    if (p.dot) s += '. Marked yours';
+    if (p.dot) s += '. Came true';
     return s;
   }
 
@@ -955,7 +980,11 @@
   }
 
   // ===== Wall labels =====
-  function hasLabel(p) { return !!(p.name || p.why || p.by || p.dot); }
+  // A tag is words: a title, a why, a date. "Came true" is the gold star on
+  // the piece itself (saved as p.dot, the old red dot's field, so walls saved
+  // before keep it). The walk and the poster visit pieces with either.
+  function hasLabel(p) { return !!(p.name || p.why || p.by); }
+  function worthVisiting(p) { return hasLabel(p) || !!p.dot; }
 
   // Axis-aligned bounds of a rotated piece, for placing its label.
   function bbox(p) {
@@ -966,7 +995,7 @@
     return { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
   }
 
-  function renderLabels(justDottedId) {
+  function renderLabels() {
     labelsEl.innerHTML = '';
     updateDotKey();
     const full = viewMode === 'labels';
@@ -983,16 +1012,9 @@
       // view: the whole why.
       const nameText = p.name || (full ? '' : shorten(p.why, 54));
       const whyText = full ? p.why : '';
-      if (!nameText && !whyText && !p.by) el.classList.add('solo-dot');
       if (nameText) addLine(el, 'lbl-name', nameText);
       if (whyText) addLine(el, 'lbl-why', whyText);
       if (p.by) addLine(el, 'lbl-by', p.by);
-      if (p.dot) {
-        const d = document.createElement('span');
-        d.className = 'lbl-dot';
-        el.appendChild(d);
-        if (p.id === justDottedId) el.classList.add('just-dotted');
-      }
       labelsEl.appendChild(el);
       placeLabel(el, p);
     });
@@ -1000,17 +1022,13 @@
 
   // Under the piece, left-aligned to it. Above it when there is no room
   // below, or when another tag already took the spot below; failing both,
-  // just under the tag in the way. A lone red dot sits on the piece's lower
-  // right corner.
+  // on the wall wherever there is room.
   let placedLabels = [];
   function placeLabel(el, p) {
     const b = bbox(p);
     const lw = el.offsetWidth, lh = el.offsetHeight;
     let x, y;
-    if (el.classList.contains('solo-dot')) {
-      x = b.x + b.w - lw / 2 - 6;
-      y = b.y + b.h - lh / 2 - 6;
-    } else {
+    {
       const others = placedLabels.filter(r => r.id !== p.id);
       const hit = (cx, cy) => others.find(r => cx < r.x + r.w + 6 && r.x < cx + lw + 6 && cy < r.y + r.h + 6 && r.y < cy + lh + 6);
       const fits = (cx, cy) => cx >= 8 && cy >= 8 && cx + lw <= W() - 8 && cy + lh <= H() - 8;
@@ -1472,7 +1490,7 @@
     if (isPhone()) refitIfAuto();
     if (wasFocusInCard) focusPiece(id);
   }
-  const DOT_NOTE_OFF = 'Galleries put a red dot on a piece that has found its home. Add one when this comes true.';
+  const DOT_NOTE_OFF = 'When this comes true, give it a gold star.';
   function setDotUI(on, p) {
     const b = $('#card-dot');
     b.setAttribute('aria-pressed', String(on));
@@ -1481,7 +1499,7 @@
       const d = new Date(p.dotAt + 'T12:00:00');
       if (!isNaN(d)) when = ' on ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     }
-    $('#dot-note').textContent = on ? `Marked yours${when}. Press again to take the dot off.` : DOT_NOTE_OFF;
+    $('#dot-note').textContent = on ? `Came true${when}. Press again to take the star off.` : DOT_NOTE_OFF;
   }
   function cardEdit(field, value) {
     const p = byId(cardForId);
@@ -2776,7 +2794,7 @@
     // Read the wall like a visitor: left to right, top to bottom. Labeled
     // pieces if there are any, else every piece that isn't words, else all.
     const order = readingOrder();
-    const labeled = order.filter(hasLabel);
+    const labeled = order.filter(worthVisiting);
     if (labeled.length) return labeled;
     const art = order.filter(p => p.type !== 'text');
     return art.length ? art : order;
@@ -2821,9 +2839,9 @@
         const stops = total === n ? '' : ` The walk visits the ${total === 1 ? 'one' : total} with wall text.`;
         addLine(label, 'w-why', `${plural(n, 'piece')} on the wall.${stops} Use the arrows, or swipe, to walk it.`);
       } else {
-        addLine(label, 'w-why', dots ? `${dots} of ${n} have a red dot so far, one for each thing that came true.` : 'No red dots yet. When something comes true, give it one.');
+        addLine(label, 'w-why', dots ? `${dots} of ${n} have a gold star so far, one for each thing that came true.` : 'No gold stars yet. When something comes true, give it one.');
       }
-      if (dots && walkIdx >= total) label.appendChild(Object.assign(document.createElement('span'), { className: 'w-dot' }));
+      if (dots && walkIdx >= total) label.appendChild(walkStar());
       // Fit the wall into the space above the card, so the card covers nothing.
       const lr = label.getBoundingClientRect();
       const availH = (lr.top > 0 ? lr.top - r.top : r.height * 0.7) - 40;
@@ -2843,7 +2861,7 @@
     } else {
       addLine(label, 'w-name', describe(p));
     }
-    if (p.dot) label.appendChild(Object.assign(document.createElement('span'), { className: 'w-dot', title: 'Yours' }));
+    if (p.dot) label.appendChild(walkStar());
     const lr = label.getBoundingClientRect();
     const besideRoom = r.width - lr.right - 40;
     const beside = besideRoom > r.width * 0.45;
@@ -2855,6 +2873,13 @@
     const tx = freeLeft + aw / 2 - (b.x + b.w / 2) * s;
     const ty = freeTop + ah / 2 - (b.y + b.h / 2) * s;
     setView(s, tx, ty);
+  }
+  function walkStar() {
+    const st = document.createElement('img');
+    st.className = 'w-star';
+    st.src = bakedUrl.get('vb:star') || brandFile('vb:star');
+    st.alt = 'Came true';
+    return st;
   }
   function addLine(parent, cls, text) {
     const el = document.createElement('p');
@@ -3138,6 +3163,17 @@
     if (p.type === 'text') drawWords(x, p, L, T, w, h);
     else if (p.type === 'sticker') await drawSticker(x, p, L, T, w, h);
     else await drawImagePiece(x, p, L, T, w, h);
+    if (p.dot && !drawPlain) {
+      noShade(x);
+      const r = starSize(p) / 2;
+      const im = await decodedImg(await brandStickerSrc('vb:star'));
+      x.save();
+      x.translate(L + w - r * 0.35, T + r * 0.35);
+      x.rotate(12 * Math.PI / 180);
+      shade(x, 6, 3, 0.3);
+      drawContain(x, im, -r, -r, r * 2, r * 2);
+      x.restore();
+    }
   }
 
   function drawWords(x, p, L, T, w, h) {
@@ -3255,11 +3291,6 @@
       if (!p) return;
       const lx = el.offsetLeft, ly = el.offsetTop, lw = el.offsetWidth, lh = el.offsetHeight;
       x.save();
-      if (el.classList.contains('solo-dot')) {
-        drawDotPin(x, lx + lw / 2, ly + lh / 2, lw / 2);
-        x.restore();
-        return;
-      }
       x.translate(lx + lw / 2, ly + lh / 2);
       x.rotate((parseFloat(el.dataset.tilt) || 0) * Math.PI / 180);
       x.translate(-(lx + lw / 2), -(ly + lh / 2));
@@ -3283,8 +3314,6 @@
         const txt = cls.includes('lbl-by') ? line.textContent.toUpperCase() : line.textContent;
         wrapText(x, txt, line.offsetWidth + 1).forEach((t, i) => x.fillText(t, lx + line.offsetLeft, ly + top + i * lhPx + (lhPx - fs) / 2));
       });
-      const dot = el.querySelector('.lbl-dot');
-      if (dot) drawDotPin(x, lx + dot.offsetLeft + dot.offsetWidth / 2, ly + dot.offsetTop + dot.offsetHeight / 2, dot.offsetWidth / 2);
       x.restore();
     });
   }
@@ -3336,8 +3365,7 @@
     x.lineWidth = 1.5; x.strokeStyle = '#16131f'; x.stroke();
     x.restore();
   }
-  // The red dot: it came true.
-  function drawDotPin(x, cx, cy, r) { drawPinHead(x, cx, cy, r, ['#c4122f', '#ff9aa8', '#6e0717']); }
+
 
   async function fontsReady() {
     try {
@@ -3495,7 +3523,7 @@
     const top = ty + 140;
 
     // Wall text, laid out before the wall so the wall gets whatever is left.
-    const items = walkList().filter(hasLabel);
+    const items = walkList().filter(worthVisiting);
     const colGap = 160, colW = (PW - M * 2 - colGap) / 2, textW = colW - 110;
     const footerY = PH - M + 60;
     const measureAt = (sc) => items.map(p => {
@@ -3840,9 +3868,9 @@
         x.fillStyle = '#55524b';
         x.font = '400 40px Inter, sans-serif';
         const dots = board.pieces.filter(p => p.dot).length;
-        const sub = shot.kind === 'open' ? `${plural(board.pieces.length, 'piece')} on the wall` : (dots ? `${plural(dots, 'red dot')} so far` : 'Hung with Visionbort');
+        const sub = shot.kind === 'open' ? `${plural(board.pieces.length, 'piece')} on the wall` : (dots ? `${plural(dots, 'gold star')} so far` : 'Hung with Visionbort');
         x.fillText(sub, cardX + 48, FH - 120 - ch + 200);
-        if (shot.kind === 'close' && dots) { x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 10, FH - 120 - ch + 10, 24, 0, Math.PI * 2); x.fill(); }
+        if (shot.kind === 'close' && dots) drawStarAt(x, cardX + cardW - 14, FH - 120 - ch + 14, 34);
       } else if (shot.p) {
         const p = shot.p;
         x.font = '700 54px "Bricolage Grotesque", sans-serif';
@@ -3861,10 +3889,7 @@
         x.font = '400 38px Inter, sans-serif';
         whyLines.forEach(l => { x.fillText(l, cardX + 48, ly); ly += 52; });
         if (p.by) { x.font = '600 32px Inter, sans-serif'; x.fillText(p.by.toUpperCase(), cardX + 48, ly + 20); }
-        if (p.dot) {
-          x.fillStyle = '#fbfaf7'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 30, 0, Math.PI * 2); x.fill();
-          x.fillStyle = '#c4122f'; x.beginPath(); x.arc(cardX + cardW - 6, top + 6, 24, 0, Math.PI * 2); x.fill();
-        }
+        if (p.dot) drawStarAt(x, cardX + cardW - 10, top + 10, 34);
       }
       x.globalAlpha = 1;
     };
@@ -4402,14 +4427,14 @@
     const lines = [];
     if (p.why) lines.push(`Why it matters: ${p.why}`);
     if (p.by) lines.push(`By ${p.by}`);
-    lines.push('', 'How is it going? If it came true, give it a red dot.', `Your wall${show ? ` (${show})` : ''}: ${APP_URL}`);
+    lines.push('', 'How is it going? If it came true, give it a gold star.', `Your wall${show ? ` (${show})` : ''}: ${APP_URL}`);
     return buildIcs([{ uid: `${p.id}-${ymd(date)}`, date, summary: `Check in: ${pieceTitle(p)}`, description: lines.join('\n') }]);
   }
   function showReminder(date) {
     const show = showTitle.value.trim() || 'your wall';
-    const listed = readingOrder().filter(hasLabel);
+    const listed = readingOrder().filter(worthVisiting);
     const lines = ['A few minutes with your wall. What moved? What came true?', ''];
-    listed.slice(0, 20).forEach(p => lines.push(`${p.dot ? '(red dot) ' : ''}${pieceTitle(p)}${p.by ? `, by ${p.by}` : ''}`));
+    listed.slice(0, 20).forEach(p => lines.push(`${p.dot ? '(came true) ' : ''}${pieceTitle(p)}${p.by ? `, by ${p.by}` : ''}`));
     if (listed.length > 20) lines.push(`and ${listed.length - 20} more`);
     lines.push('', APP_URL);
     return buildIcs([{ uid: `show-${ymd(date)}-${Math.random().toString(36).slice(2, 8)}`, date, rrule: 'FREQ=MONTHLY;COUNT=12', summary: `Walk your wall: ${show}`, description: lines.join('\n') }]);
@@ -4476,7 +4501,7 @@
   window.visionbortCalendar = { parseByWhen, buildIcs };
 
   // ===== Came true =====
-  // The red pin drops in (CSS), and a small burst of our stickers goes up.
+  // The gold star drops onto the piece, and a small burst of our stickers goes up.
   function confettiAt(id) {
     if (reduceMotion()) return;
     const dom = domOf(id);
@@ -4728,19 +4753,15 @@
       pushUndo();
       cardDirty = true;
       p.dot = !p.dot;
-      p.dotAt = p.dot ? new Date().toISOString().slice(0, 10) : undefined;
+      p.dotAt = p.dot ? isoDay(new Date()) : undefined; // the local day, not UTC's
       setDotUI(p.dot, p);
-      renderLabels(p.dot ? p.id : null);
       const dom = domOf(p.id);
-      if (dom) dom.setAttribute('aria-label', describe(p));
+      if (dom) { renderStar(dom, p, p.dot); dom.setAttribute('aria-label', describe(p)); }
+      renderLabels();
       save();
       if (p.dot) {
         confettiAt(p.id);
-        const first = !lsGet('visionbort-dot-seen');
-        lsSet('visionbort-dot-seen', '1');
-        toast(first
-          ? 'Red dot. In a gallery it means a piece has found its home; on your wall it means this came true.'
-          : 'Red dot. It came true.', { ms: first ? 9000 : 4500 });
+        toast('Gold star. It came true.');
       }
     });
 

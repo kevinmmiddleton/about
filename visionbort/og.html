@@ -2,43 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Source for og-image.png (1280x720). Render this page at 1280x720 and
-       screenshot it. og-wall.jpg is the example show, exported from the app
-       with the wall-only format. -->
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Source for og-image.png (1200x630, the size of the site's other share
+       cards). Render this page at 1200x630 and screenshot it. og-wall.jpg is
+       the example show, exported from the app with The wall format. -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --stock: #f4f1ea;
-      --ink: #1c1b19;
-      --ink-2: #47453f;
-      --dot: #c4122f;
-      --room: #d9d5cd;
-    }
+    :root { --ink: #16131f; --ink-2: #4a4556; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      width: 1280px; height: 720px; overflow: hidden;
-      background: var(--stock);
-      color: var(--ink);
-      font-family: 'Host Grotesk', system-ui, sans-serif;
-      display: grid; grid-template-columns: 470px 1fr;
+      width: 1200px; height: 630px; overflow: hidden; position: relative;
+      background: #c79a62 url("tex/cork.webp") 0 0 / 380px 380px;
+      font-family: Inter, system-ui, sans-serif; color: var(--ink);
     }
-    .copy { padding: 76px 0 64px 72px; display: flex; flex-direction: column; }
-    .kicker { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
-    .kicker i { width: 16px; height: 16px; border-radius: 50%; background: var(--dot); }
-    h1 { margin-top: 36px; font-family: 'Funnel Display', sans-serif; font-weight: 600; font-size: 74px; line-height: 0.98; letter-spacing: -0.03em; }
-    p { margin-top: 28px; font-size: 24px; line-height: 1.4; color: var(--ink-2); max-width: 360px; }
-    .url { margin-top: auto; font-size: 20px; font-weight: 500; color: var(--ink-2); }
-    .room { background: var(--room); display: grid; place-items: center; padding-right: 8px; }
-    .room img { width: 760px; height: auto; display: block; box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 30px 70px rgba(0,0,0,.3); transform: translateX(-24px); }
+    /* the home page's light from the top left, edges a little darker */
+    body::before { content: ''; position: absolute; inset: 0; background:
+      radial-gradient(circle 860px at 30% 0, rgba(255, 243, 220, 0.3), rgba(255, 243, 220, 0)),
+      linear-gradient(90deg, rgba(60, 32, 6, 0.26), rgba(60, 32, 6, 0) 12%, rgba(60, 32, 6, 0) 88%, rgba(60, 32, 6, 0.26)),
+      linear-gradient(180deg, rgba(60, 32, 6, 0.1), rgba(60, 32, 6, 0) 30%, rgba(60, 32, 6, 0) 70%, rgba(60, 32, 6, 0.24)); }
+    .pin { position: absolute; width: 22px; height: 22px; border-radius: 50%; z-index: 3;
+      background: radial-gradient(circle at 36% 30%, #fff 0, var(--h) 16%, var(--c) 52%, var(--l) 100%);
+      box-shadow: 3px 4px 4px rgba(22, 19, 31, 0.35), 0 0 0 1.5px #16131f; }
+    .pool { --c: #2bb2f5; --h: #a5e4ff; --l: #0e5f8d; }
+    .gum { --c: #ff4fa8; --h: #ffb6da; --l: #a51f66; }
+    .lemon { --c: #ffd23f; --h: #fff3b0; --l: #9c7400; }
+    /* the paper note with the words */
+    .note {
+      position: absolute; left: 52px; top: 62px; width: 470px; padding: 40px 40px 34px;
+      background: linear-gradient(180deg, #fffcf5, #fbf3e6); border-radius: 8px; transform: rotate(-1.2deg);
+      box-shadow: 0 1px 1px rgba(45, 22, 0, 0.32), 0 8px 14px -4px rgba(45, 22, 0, 0.4), 0 30px 50px -20px rgba(45, 22, 0, 0.5);
+    }
+    .note .pin.a { left: 20px; top: -9px; } .note .pin.b { right: 20px; top: -9px; }
+    .mark { display: flex; align-items: baseline; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; line-height: 1; }
+    .mark svg { width: 19px; height: 19px; margin: 0 0.5px; position: relative; top: 1px; }
+    .motto { margin-top: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; color: var(--ink-2); }
+    h1 { margin-top: 30px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 60px; line-height: 0.98; letter-spacing: -0.03em; }
+    p { margin-top: 22px; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
+    .url { margin-top: 26px; font-size: 18px; font-weight: 600; }
+    /* the wall, framed and pinned */
+    .wall {
+      position: absolute; left: 556px; top: 104px; width: 610px; padding: 12px; background: #fff8ef;
+      transform: rotate(1.6deg); border-radius: 3px;
+      box-shadow: 0 0 0 1.5px rgba(22, 19, 31, 0.5), 0 2px 3px rgba(45, 22, 0, 0.3), 0 30px 50px -14px rgba(45, 22, 0, 0.55);
+    }
+    .wall img { display: block; width: 100%; height: auto; }
+    .wall .pin.a { left: 26px; top: -8px; } .wall .pin.b { right: 26px; top: -8px; }
+    .sticker { position: absolute; z-index: 4; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(1.2px 0 0 #16131f) drop-shadow(-1.2px 0 0 #16131f) drop-shadow(0 1.2px 0 #16131f) drop-shadow(0 -1.2px 0 #16131f) drop-shadow(0 8px 8px rgba(45, 22, 0, 0.35)); }
+    .s-eye { width: 104px; left: 1078px; top: 470px; transform: rotate(-8deg); }
+    .s-star { width: 82px; left: 512px; top: 470px; transform: rotate(14deg); }
   </style>
 </head>
 <body>
-  <div class="copy">
-    <span class="kicker"><i></i>Visionbort</span>
+  <div class="note">
+    <span class="pin pool a"></span><span class="pin gum b"></span>
+    <div class="mark" aria-label="visionbort">visi<svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.2" fill="#fff" stroke="#16131F" stroke-width="2.6"/><circle cx="1.6" cy="-0.8" r="4.4" fill="#2BB2F5"/><circle cx="1.6" cy="-0.8" r="2.2" fill="#16131F"/><circle cx="0.4" cy="-2.2" r="1" fill="#fff"/></svg>nb<svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.2" fill="#fff" stroke="#16131F" stroke-width="2.6"/><circle cx="1.6" cy="-0.8" r="4.4" fill="#2BB2F5"/><circle cx="1.6" cy="-0.8" r="2.2" fill="#16131F"/><circle cx="0.4" cy="-2.2" r="1" fill="#fff"/></svg>rt</div>
+    <div class="motto">Have fun doing it.</div>
     <h1>Create the year you want.</h1>
-    <p>Photos, cutouts, and words on a gallery wall. A label for why each piece matters, and a red dot when it comes true.</p>
-    <span class="url">middleton.io/visionbort</span>
+    <p>Pin up photos, stickers, and words. Tag why each piece matters, and give it a gold star when it comes true.</p>
+    <div class="url">middleton.io/visionbort</div>
   </div>
-  <div class="room"><img src="og-wall.jpg" alt=""></div>
+  <div class="wall"><span class="pin lemon a"></span><span class="pin pool b"></span><img src="og-wall.jpg" alt=""></div>
+  <img class="sticker s-eye" src="stickers/eye.svg" alt="">
+  <img class="sticker s-star" src="stickers/star.svg" alt="">
 </body>
 </html>
