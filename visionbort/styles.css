@@ -228,7 +228,7 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
    collided with Undo on tablets). On short screens, landscape phones, it
    stays in the bar so the wall keeps its height. Keep app.js viewsFloat()
    in step with this query. */
-@media (max-width: 1000px) and (min-height: 501px) {
+@media (min-width: 761px) and (max-width: 1000px) and (min-height: 501px) {
   #views {
     position: fixed; left: 50%; top: calc(var(--bar-h) + 10px); transform: translateX(-50%); z-index: 25;
     box-shadow: var(--shadow-chrome); background: var(--stock);
@@ -400,6 +400,37 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .piece[data-frame="oak"] .mat img { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
 .piece[data-frame="oval"] .mat img { border-radius: 50%; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25); }
 .piece[data-frame="white"] .mat { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18); }
+/* The cork wall's styles: a print pushed in with a pin, held with masking
+   tape, or slipped into photo corners. drawImagePiece() matches these. */
+.piece[data-frame="pin"] .art,
+.piece[data-frame="tape"] .art,
+.piece[data-frame="corners"] .art {
+  padding: var(--bw); background: #fff;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.3), 0 3px 5px -1px rgba(45, 22, 0, 0.34), 0 14px 22px -8px rgba(45, 22, 0, 0.38);
+}
+.piece[data-frame="corners"] .art { padding: 0; }
+.art .deco-pin {
+  position: absolute; left: 50%; top: calc(var(--bw) + var(--pr) * 0.32);
+  width: var(--pr); height: var(--pr); margin: calc(var(--pr) / -2) 0 0 calc(var(--pr) / -2);
+  box-shadow: calc(var(--pr) * 0.12) calc(var(--pr) * 0.22) calc(var(--pr) * 0.18) rgba(22, 19, 31, 0.35), 0 0 0 1.5px #16131f;
+  pointer-events: none;
+}
+.deco-tape {
+  position: absolute; left: 50%; top: calc(var(--th) * 0.12);
+  width: var(--tw); height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2);
+  transform: rotate(var(--tape-rot, -2deg));
+  background:
+    linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.35) 30% 36%, transparent 36%),
+    linear-gradient(180deg, rgba(255, 253, 246, 0.84), rgba(247, 242, 228, 0.7) 45%, rgba(236, 227, 205, 0.8));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 16%, 100% 33%, calc(100% - 3px) 50%, 100% 66%, calc(100% - 3px) 83%, 100% 100%, 0 100%, 3px 83%, 0 66%, 3px 50%, 0 33%, 3px 16%);
+  filter: drop-shadow(0 1px 1px rgba(22, 19, 31, 0.16));
+  pointer-events: none;
+}
+.deco-corner { position: absolute; width: calc(var(--cs) + 3px); height: calc(var(--cs) + 3px); background: #16131f; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(22, 19, 31, 0.3)); }
+.deco-corner.tl { left: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.deco-corner.tr { right: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.deco-corner.bl { left: -3px; bottom: -3px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.deco-corner.br { right: -3px; bottom: -3px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 /* Instant photo */
 .piece[data-frame="polaroid"] .art {
   padding: 6% 6% 22%;
@@ -472,6 +503,28 @@ svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
   background: var(--sel); box-shadow: 0 0 0 calc(0.5px / var(--s)) var(--sel-halo);
 }
 
+/* Press, lift, settle. Individual transform properties on the art, so the
+   piece's own rotation (on .piece) is left alone. */
+.piece .art { transition: scale 160ms var(--ease), rotate 160ms var(--ease), filter 160ms var(--ease); }
+.piece.lifted .art { scale: 1.035; rotate: 1deg; filter: drop-shadow(0 22px 18px rgba(45, 22, 0, 0.34)); }
+.piece.lifted { z-index: 100000 !important; }
+.piece.settle .art { animation: settle 440ms cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes settle { 0% { scale: 1.035; } 45% { scale: 0.985; } 100% { scale: 1; } }
+#labels .lbl { transition: opacity 160ms var(--ease); }
+#labels .lbl.moving, #labels.resting .lbl { opacity: 0; }
+/* Shuffle: each piece is tossed up and comes down in its new spot */
+.piece.tossing .art { animation: toss 640ms cubic-bezier(.3, .9, .4, 1) var(--toss-delay, 0ms) both; }
+@keyframes toss { 0% { translate: 0 0; scale: 1; } 38% { translate: 0 -34px; scale: 1.08; } 100% { translate: 0 0; scale: 1; } }
+/* Stickers peel up at a corner on hover */
+@media (hover: hover) {
+  .piece[data-type="sticker"]:not(.lifted):not(.selected):hover .art,
+  .piece.cutout:not(.lifted):not(.selected):hover .art {
+    transform-origin: 0 0;
+    transform: perspective(520px) rotate3d(1, -1, 0, 16deg);
+    filter: drop-shadow(6px 14px 10px rgba(45, 22, 0, 0.32));
+  }
+  .piece[data-type="sticker"] .art, .piece.cutout .art { transition: transform 220ms var(--ease), filter 220ms var(--ease), scale 160ms var(--ease), rotate 160ms var(--ease); }
+}
 .pop-in { animation: pop-in 280ms var(--ease) both; }
 @keyframes pop-in {
   from { opacity: 0.4; transform: rotate(var(--rot, 0deg)) scale(0.94) translateY(10px); }
@@ -531,6 +584,13 @@ body[data-view="labels"] .lbl { width: 230px; }
 /* Confetti of our stickers when something comes true */
 #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 #confetti img { position: absolute; left: 0; top: 0; width: 34px; height: 34px; object-fit: contain; will-change: transform, opacity; }
+
+/* ===== Shuffle and Tidy ===== */
+#tidy-bar {
+  position: fixed; left: 16px; bottom: calc(16px + var(--safe-b)); z-index: 20;
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+}
+#opt-shuffle, #opt-tidy { display: none; }
 
 /* ===== Zoom ===== */
 #zoom {
@@ -724,6 +784,14 @@ body[data-view="labels"] .lbl { width: 230px; }
 .frame-chip.oval { background: var(--frame-oak-1); }
 .frame-chip.oval::after { inset: 4px; border-radius: 50%; box-shadow: 0 0 0 3px var(--mat); }
 .frame-chip.polaroid { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.frame-chip.pin, .frame-chip.tape, .frame-chip.corners { background: #fff; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.frame-chip.pin::after, .frame-chip.tape::after { inset: 3px; }
+.frame-chip.corners::after { inset: 2px; }
+.frame-chip.pin::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 2px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--pin-gum); box-shadow: 0 0 0 1.2px #16131f; }
+.frame-chip.tape::before { content: ''; position: absolute; z-index: 1; left: 5px; right: 5px; top: -3px; height: 7px; background: rgba(240, 232, 212, 0.92); transform: rotate(-4deg); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15); }
+.frame-chip.corners::before { content: ''; position: absolute; z-index: 1; inset: 0; background:
+  linear-gradient(135deg, #16131f 6px, transparent 6px), linear-gradient(225deg, #16131f 6px, transparent 6px),
+  linear-gradient(45deg, #16131f 6px, transparent 6px), linear-gradient(315deg, #16131f 6px, transparent 6px); }
 .frame-chip.polaroid::after { inset: 3px 3px 8px; }
 .frame-chip.circle { background: transparent; }
 .frame-chip.circle::after { inset: 2px; border-radius: 50%; }
@@ -765,6 +833,43 @@ body[data-view="labels"] .lbl { width: 230px; }
   .dlg { padding: 18px; }
 }
 #welcome-example { display: block; margin: 12px auto 0; }
+
+/* Welcome: a sheet of cream paper pinned to the cork, the cut-letter
+   wordmark and the motto on top. Paper is paper in dark mode too. */
+.dlg.paper {
+  --stock: #fffcf5; --stock-2: #f6eedf; --stock-3: #eadfcb;
+  --ink: #16131f; --ink-2: #4a4556; --ink-3: #686277;
+  --rule: rgba(22, 19, 31, 0.12); --rule-2: rgba(22, 19, 31, 0.22);
+  --act: #16131f; --act-hover: #2c2836; --on-act: #fffcf5; --focus: #16131f;
+  color-scheme: light;
+  background: linear-gradient(180deg, #fffcf5, #fbf3e6); color: var(--ink);
+  border-radius: 8px; padding-top: 34px; overflow: visible;
+  rotate: -0.5deg;
+  box-shadow: 0 1px 1px rgba(45, 22, 0, 0.32), 0 8px 14px -4px rgba(45, 22, 0, 0.4), 0 40px 70px -20px rgba(45, 22, 0, 0.5);
+}
+.dlg.paper::before, .dlg.paper::after { content: ''; position: absolute; top: -9px; width: 22px; height: 22px; z-index: 2; }
+.dlg.paper::before { left: 22px; }
+.dlg.paper::after { right: 22px; }
+#scrim.cork-scrim { background: rgba(45, 22, 0, 0.3); }
+.wordmark { display: flex; justify-content: center; gap: 0; margin: 0 0 10px; }
+.wm-t {
+  position: relative; display: grid; place-items: center;
+  width: 38px; height: 44px; margin: 0 -1.5px;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1;
+  transform: rotate(var(--r));
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(22, 19, 31, 0.12), 0 1px 1px rgba(45, 22, 0, 0.3), 0 4px 6px -1px rgba(45, 22, 0, 0.3);
+}
+.wm-t.pinned::before {
+  content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0, var(--pin-pool-hi) 16%, var(--pin-pool) 52%, var(--pin-pool-lo) 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35), 0 0 0 1.2px #16131f;
+}
+.wm-eye svg { width: 30px; height: 30px; }
+.dlg .motto { margin: 0 0 18px; text-align: center; font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink-2); }
+.dlg.paper h1 { font-size: 38px; font-weight: 800; text-align: left; }
+@media (max-width: 760px) { .wm-t { width: 30px; height: 36px; font-size: 27px; } .wm-eye svg { width: 24px; height: 24px; } .dlg.paper h1 { font-size: 30px; } }
 .dlg .fine { margin: 16px 0 0; font-size: 12.5px; text-align: center; color: var(--ink-3); }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .dlg-head h2 { margin: 0; }
@@ -901,22 +1006,31 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 
 /* ===== Phones ===== */
 @media (max-width: 760px) {
-  :root { --bar-h: 52px; --dock-h: 64px; }
-  #bar { gap: 2px; padding: 0 6px 0 8px; }
-  .mark { width: 32px; }
-  #show-title { font-size: 17px; padding: 0 6px; flex: 1 1 auto; }
-  #views button { height: 36px; padding: 0 12px; font-size: 13px; }
+  /* Two rows: the title row, then Arrange / Wall text / Walk through folded
+     into the bar instead of floating loose over the wall. */
+  :root { --bar-h: 98px; --dock-h: 64px; }
+  #bar { gap: 2px; padding: 4px 6px 8px 8px; flex-wrap: wrap; align-content: space-between; }
+  #views {
+    position: static; transform: none; order: 10; flex: 1 0 100%;
+    display: flex; box-shadow: none; background: var(--stock-2);
+  }
+  #views button { flex: 1; height: 34px; padding: 0 8px; font-size: 13px; }
+  .mark { width: 34px; height: 44px; }
+  .mark svg { width: 28px; height: 28px; }
+  #show-title { font-size: 17px; padding: 0 6px; flex: 1 1 0; }
   .ib { width: 40px; height: 40px; }
   #btn-redo { display: none; }
   .bar-end .btn.primary { min-height: 40px; padding: 8px 12px; margin-left: 4px; }
   .lg-only { display: none; }
   .sm-only { display: inline; }
 
-  #dock { left: 8px; right: 8px; transform: none; justify-content: space-between; border-radius: 16px; padding: 4px; }
+  #dock { left: 8px; right: 8px; bottom: calc(8px + var(--safe-b)); transform: none; justify-content: space-between; border-radius: 16px; padding: 4px; }
+  #tidy-bar { display: none; }
+  #opt-shuffle, #opt-tidy { display: flex; }
   .tool { flex: 1; width: auto; height: 54px; font-size: 11px; }
   .tool svg { width: 22px; height: 22px; }
 
-  #zoom { right: 10px; bottom: calc(var(--dock-h) + 22px + var(--safe-b)); padding: 3px; }
+  #zoom { right: 10px; bottom: calc(var(--dock-h) + 16px + var(--safe-b)); padding: 3px; }
   #zoom .ib { display: none; }
   body:not(.zoomed) #zoom { display: none; }
 
@@ -935,7 +1049,7 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 
   #ctx {
     left: 8px !important; right: 8px; top: auto !important;
-    bottom: calc(var(--dock-h) + 22px + var(--safe-b));
+    bottom: calc(var(--dock-h) + 16px + var(--safe-b));
     overflow-x: auto; scrollbar-width: none;
     border-radius: 14px;
   }
@@ -957,7 +1071,8 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
   .walk-label .w-name { font-size: 22px; }
   .walk-label .w-why { font-size: 15px; }
   /* Bottom of the screen belongs to the dock, context bar and sheets */
-  #toasts { bottom: auto; top: calc(var(--bar-h) + 62px); }
+  #toasts { bottom: auto; top: calc(var(--bar-h) + 12px); }
+  .tag-hint { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
 @keyframes sheet-up-dlg { from { transform: translate(-50%, 24px); opacity: 0; } }
@@ -1019,4 +1134,8 @@ body.drawing #bar, body.drawing #zoom { opacity: 0.45; }
 #dot-key i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); flex: none; }
 @media (max-width: 760px) {
   #dot-key { left: 50%; transform: translateX(-50%); bottom: calc(var(--dock-h) + 22px + var(--safe-b)); white-space: nowrap; }
+}
+@media (max-height: 780px) {
+  .dlg.paper { overflow-y: auto; }
+  .dlg.paper::before, .dlg.paper::after { top: 8px; }
 }
