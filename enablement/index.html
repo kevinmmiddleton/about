@@ -280,6 +280,12 @@ section { padding-block: var(--section-gap-s); }
 .step .when b { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--color-ink); font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin-right: var(--space-sm); background: var(--color-paper); color: var(--color-ink); }
 .step:last-child .when b { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .step p { color: var(--color-ink-2); }
+.step { grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--space-sm); row-gap: 0; }
+.step .when { display: contents; }
+.step .when b { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; position: relative; z-index: 1; }
+.step .h3 { grid-column: 2; grid-row: 1; align-self: end; justify-self: start; margin: 0; line-height: 1.1; background: var(--color-paper); padding-right: var(--space-sm); position: relative; }
+.step .wk { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; margin-top: 2px; font-size: var(--text-sm); color: var(--color-muted); background: var(--color-paper); padding-right: var(--space-sm); position: relative; }
+.step p { grid-column: 1 / -1; grid-row: 3; margin-top: var(--space-md); }
 
 /* pricing ladder */
 .pricing { background: var(--color-paper-2); }
@@ -511,6 +517,9 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 }
 @media (max-width: 40rem) {
   .ladder, .rail, .parts { grid-template-columns: minmax(0, 1fr); }
+  .rail { row-gap: var(--space-xl); }
+  .step p { grid-column: 2; margin-top: var(--space-xs); }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 56px; bottom: calc(-1 * var(--space-xl) + 8px); width: 2px; background: var(--color-rule); }
   .stair-anchor { display: block; height: 110px; margin-bottom: var(--space-lg); }
   .sigbig .sig { height: 64px; }
   .rung:last-child { grid-column: auto; }
@@ -684,10 +693,10 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
       <p>It starts with a free call. Then four steps on your real work, one team at a time.</p>
     </div>
     <ol class="rail" role="list">
-      <li class="step"><span class="when"><b>1</b>Week 1</span><h3 class="h3">Walk through</h3><p>A 60-minute walkthrough with your team. Then I read how the work runs: a week of inbox samples, your docs and your CRM, with access scoped to the task.</p></li>
-      <li class="step"><span class="when"><b>2</b>Week 1 to 2</span><h3 class="h3">Build</h3><p>The first assistant, on your real data, with written rules for what needs a yes.</p></li>
-      <li class="step"><span class="when"><b>3</b>Week 2 to 3</span><h3 class="h3">Test</h3><p>I test it on past work against a bar your team sets. It goes live when it clears.</p></li>
-      <li class="step"><span class="when"><b>4</b>Week 3</span><h3 class="h3">Hand off</h3><p>Your AI playbook, training, and an owner on your side. Then I step back.</p></li>
+      <li class="step"><span class="when"><b>1</b><span class="wk">Week 1</span></span><h3 class="h3">Walk through</h3><p>A 60-minute walkthrough with your team. Then I read how the work runs: a week of inbox samples, your docs and your CRM, with access scoped to the task.</p></li>
+      <li class="step"><span class="when"><b>2</b><span class="wk">Week 1 to 2</span></span><h3 class="h3">Build</h3><p>The first assistant, on your real data, with written rules for what needs a yes.</p></li>
+      <li class="step"><span class="when"><b>3</b><span class="wk">Week 2 to 3</span></span><h3 class="h3">Test</h3><p>I test it on past work against a bar your team sets. It goes live when it clears.</p></li>
+      <li class="step"><span class="when"><b>4</b><span class="wk">Week 3</span></span><h3 class="h3">Hand off</h3><p>Your AI playbook, training, and an owner on your side. Then I step back.</p></li>
     </ol>
     <div class="handoff">
       <div class="handoff-copy">
