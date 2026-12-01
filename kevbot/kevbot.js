@@ -499,6 +499,20 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         .kevbot-prompt:hover { background: var(--kb-ink); color: var(--kb-bg); }
         .kevbot-prompt:focus-visible { outline: 3px solid var(--kb-marigold); outline-offset: 2px; }
 
+        /* booking button: the one solid accent action in the chat */
+        .kevbot-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+        .kevbot-cta {
+          display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+          padding: 0 16px; border-radius: 999px; text-decoration: none;
+          background: var(--kb-ink); color: var(--kb-bg);
+          font-family: var(--kb-sans); font-size: 14px; font-weight: 700;
+          transition: transform .16s, background .16s;
+        }
+        .kevbot-cta svg { width: 15px; height: 15px; fill: currentColor; }
+        .kevbot-cta:hover { transform: translateY(-1px); background: var(--kb-accent); color: var(--kb-on-hue); }
+        .kevbot-cta:focus-visible { outline: 3px solid var(--kb-marigold); outline-offset: 2px; }
+        .kevbot-cta-note { font-size: 12px; color: var(--kb-ink2); }
+
         /* input row */
         .kevbot-input-area {
           flex: none; padding: 12px; display: flex; gap: 8px; align-items: center;
@@ -589,6 +603,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           .kevbot-messages { padding: 14px; gap: 12px; overscroll-behavior: contain; }
           .kevbot-msg { max-width: 88%; font-size: 15px; line-height: 1.5; }
           .kevbot-prompt { font-size: 14px; padding: 9px 13px; }
+          .kevbot-cta { min-height: 46px; font-size: 15px; padding: 0 18px; }
           .kevbot-input-area { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
           .kevbot-send { width: 44px; height: 44px; }
           /* iOS zooms the page into any input under 16px on focus */
@@ -686,6 +701,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       // Initial greeting with suggested prompts
       this.addMessage('bot', this.cfg.greeting || "Hey! I'm KevBot 🤖 Ask me anything about Kevin: his experience, skills, projects, or how to get in touch!");
       this.addSuggestedPrompts();
+      this.addCta();
     },
 
     addSuggestedPrompts: function() {
@@ -766,6 +782,14 @@ return { create: function(host, opts){ return Orb(host, opts); } };
     bindEvents: function() {
       this.fab.addEventListener('click', () => this.toggle());
       this.panel.querySelector('.kevbot-close').addEventListener('click', () => this.toggle());
+      // links the model writes inside answers (booking, pricing, Stripe)
+      this.messagesEl.addEventListener('click', (e) => {
+        var a = e.target.closest && e.target.closest('.kevbot-msg a');
+        if (a && window.plausible) {
+          var u; try { u = new URL(a.href); } catch (_) { return; }
+          window.plausible('KevBot Link Click', { props: { scope: this.cfg.scope || 'default', url: u.host + u.pathname } });
+        }
+      });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isOpen) this.toggle(); });
       if (window.visualViewport) {
         var fit = () => this.fitViewport();
@@ -841,6 +865,9 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         .replace(/>/g, '&gt;')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        // bare URLs (the worker prompt writes some without markdown) become
+        // links too, so a booking link is always clickable
+        .replace(/(^|[\s(])(https?:\/\/[^\s<)]*[^\s<).,!?:;])/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>')
         .replace(/\n/g, '<br>');
       return html;
     },
@@ -856,6 +883,32 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       this.messagesEl.appendChild(msg);
       this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
       return msg;
+    },
+
+    // The booking button. Pages that pass cfg.cta get it under the greeting
+    // and after every answer (only the latest one stays), so a chat always
+    // ends one tap from booking. Deterministic on purpose: it does not depend
+    // on the model remembering to include a link.
+    addCta: function() {
+      var c = this.cfg.cta;
+      if (!c || !c.href) return;
+      var old = this.messagesEl.querySelector('.kevbot-cta-row');
+      if (old) old.remove();
+      var row = document.createElement('div');
+      row.className = 'kevbot-cta-row';
+      var a = document.createElement('a');
+      a.className = 'kevbot-cta';
+      a.href = c.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>';
+      a.querySelector('span').textContent = c.label || 'Book a call';
+      a.setAttribute('aria-label', (c.label || 'Book a call') + ' (opens in a new tab)');
+      var answers = this.history.length / 2;
+      a.addEventListener('click', () => {
+        if (window.plausible) window.plausible('KevBot CTA Click', { props: { scope: this.cfg.scope || 'default', answers: String(answers) } });
+      });
+      row.appendChild(a);
+      if (c.note) { var n = document.createElement('span'); n.className = 'kevbot-cta-note'; n.textContent = c.note; row.appendChild(n); }
+      this.messagesEl.appendChild(row);
     },
 
     showTyping: function() {
@@ -931,6 +984,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         if (data.error) {
           this.addMessage('bot', "Oops, something went wrong. Try again?");
           if (window.plausible) window.plausible('KevBot Error');
+          this.addCta();
         } else {
           this.addMessage('bot', data.reply);
           // Update history for context
@@ -940,6 +994,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           if (this.history.length > 20) {
             this.history = this.history.slice(-20);
           }
+          this.addCta();
           // Show follow-up prompts
           this.addFollowUpPrompts();
         }
@@ -947,6 +1002,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         typing.remove();
         this.setOrbRate(1);
         this.addMessage('bot', "Couldn't connect. Check your internet and try again!");
+        this.addCta();
         if (window.plausible) window.plausible('KevBot Error');
       }
 

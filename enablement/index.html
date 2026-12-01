@@ -1497,7 +1497,7 @@ function hud(dt) { if (!HUDC) return; const now = performance.now(); if (now - h
      scope. The worker answers from a prompt built only from this page's facts
      (kevbot/worker.js, ENABLEMENT_PROMPT). Light-only theme, mapped to this
      page's tokens. -->
-<script src="/kevbot/kevbot.js?v=cc5fe366" defer></script>
+<script src="/kevbot/kevbot.js?v=cdf6d256" defer></script>
 <script>
   document.addEventListener("DOMContentLoaded", function(){
     if (!window.KevBot) return;
@@ -1510,7 +1510,8 @@ function hud(dt) { if (!HUDC) return; const now = performance.now(); if (now - h
       placeholder: 'Ask a question...',
       greeting: "Hi! Ask me anything about working with Kevin: what he sets up, what it costs, and how it works. No question is too basic.",
       prompts: ["Where do I start, and what does it cost?", "I'm not technical. Can I still do this?", "Is my business data safe?"],
-      followUps: ["How much of my time does it take?", "Will this replace my staff?", "How do I book the free call?"],
+      followUps: ["How much of my time does it take?", "Will this replace my staff?", "What does the $500 setup include?"],
+      cta: { label: 'Book a free call', note: '30 minutes, free', href: 'https://calendly.com/kevin-middleton/let-s-talk' },
       theme: {
         '--kb-bg': 'var(--color-paper)', '--kb-surface': '#FFFFFF', '--kb-raised': 'var(--color-paper-3)',
         '--kb-ink': 'var(--color-ink)', '--kb-ink2': 'var(--color-muted)', '--kb-rule': 'var(--color-rule)',
