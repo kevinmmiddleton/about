@@ -38,6 +38,12 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { neighborhoodOf } from './collect/venue-book.mjs';
 
+// Plausible (middleton.io's main site). Kept in the generator so the bot's
+// nightly rebuild doesn't strip it from the committed pages.
+const PLAUSIBLE_HEAD =
+  '<script async src="https://plausible.io/js/pa-CycHtdoRKtjDMtDpjBTA4.js"></script>\n' +
+  '<script>\n  window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments) }, plausible.init = plausible.init || function (i) { plausible.o = i || {} };\n  plausible.init()\n</script>';
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ---------------------------------------------------------------------------
@@ -1723,6 +1729,7 @@ function buildHtml(records, credits = [], venues = {}, now = Date.now(), opts = 
   w('<script>(function(){var r=document.documentElement;r.classList.add("js");');
   w('try{var u=new URLSearchParams(location.search);if((u.get("q")||"").trim()||u.get("when")){');
   w('r.classList.add("pre-q");setTimeout(function(){r.classList.remove("pre-q")},2000)}}catch(e){}})();<\/script>');
+  w(PLAUSIBLE_HEAD);
   w('</head>');
   w('<body id="top">');
   w('<a class="skip" href="#listings">Skip to the listings</a>');
@@ -2888,6 +2895,7 @@ function buildSources(records, venues, sourceBook, credits, now) {
   w('<style>');
   w(stripCssComments(PAGE_CSS));
   w('</style>');
+  w(PLAUSIBLE_HEAD);
   w('</head>');
   w('<body id="top">');
   w('<header class="wrap idw">');
@@ -3000,6 +3008,7 @@ function buildIdentity() {
   w(stripCssComments(PAGE_CSS));
   w(stripCssComments(IDENTITY_CSS));
   w('</style>');
+  w(PLAUSIBLE_HEAD);
   w('</head>');
   w('<body id="top">');
   w('<header class="wrap idw">');
