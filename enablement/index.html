@@ -313,6 +313,9 @@ section { padding-block: var(--section-gap-s); }
 .rung .rung-more { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-rule); color: var(--color-ink); }
 .rung.r6 { min-height: 300px; }
 .rung .price { white-space: nowrap; }
+.rung-buy { display: grid; justify-items: start; gap: 8px; margin-top: var(--space-xs); }
+.rung-alt { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; }
+.rung-alt:hover { text-decoration-color: var(--color-accent); }
 @media (min-width: 90rem) {
   .price-groups { width: min(1360px, calc(100vw - 64px)); margin-inline: calc((100% - min(1360px, calc(100vw - 64px))) / 2); }
   .rung .price { font-size: 2.1rem; }
@@ -715,7 +718,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-ink-2); }
     <h3 class="pg-h" id="pg-you-h">For you</h3>
     <div class="ladder">
       <div class="rung r1"><span class="name">Office hours</span><span class="price">Free</span><span class="per">30 minutes</span><p>One question about AI or product, and a straight answer.</p></div>
-      <div class="rung r2"><span class="name">Your assistant, 1:1</span><span class="price">$500</span><span class="per">2 hours, credited toward a Plan session</span><p>Your own AI assistant, set up around your work, your tools and your limits.</p></div>
+      <div class="rung r2"><span class="name">Your assistant, 1:1</span><span class="price">$500</span><span class="per">2 hours, credited toward a Plan session</span><p>Your own AI assistant, set up around your work, your tools and your limits.</p><div class="rung-buy"><a class="btn sm" href="https://book.stripe.com/dRm8wP6FD6OT7KLb110VO00" target="_blank" rel="noopener noreferrer">Book and pay<span class="visually-hidden"> (opens in a new tab)</span></a><a class="rung-alt" href="https://calendly.com/kevin-middleton/let-s-talk" target="_blank" rel="noopener noreferrer">or start with a free call<span class="visually-hidden"> (opens in a new tab)</span></a></div></div>
       <div class="rung r3"><span class="name">Executive setup</span><span class="price">$2,000</span><span class="per">Two 2-hour sessions, plus 30 days of follow-up</span><p>Your assistant on your own email and calendar, private by default, with a month of questions answered as you use it.</p></div>
     </div>
     </div>
