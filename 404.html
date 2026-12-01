@@ -309,6 +309,13 @@
       }
     }
   </style>
+<!-- Privacy-friendly analytics by Plausible. Fires the "404" goal with the broken path. -->
+<script async src="https://plausible.io/js/pa-CycHtdoRKtjDMtDpjBTA4.js"></script>
+<script>
+  window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments) }, plausible.init = plausible.init || function (i) { plausible.o = i || {} };
+  plausible.init();
+  plausible('404', { props: { path: document.location.pathname } });
+</script>
 </head>
 <body>
   <!-- Floating background elements -->
