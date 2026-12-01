@@ -414,6 +414,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           display: none; flex-direction: column; overflow: hidden;
           z-index: 9998;
         }
+        .kevbot-panel:focus { outline: none; }
         .kevbot-panel.open { display: flex; animation: kevbot-slide-up .22s ease backwards; }
 
         /* header: the invert panel, same device the site uses for contrast blocks */
@@ -456,7 +457,8 @@ return { create: function(host, opts){ return Orb(host, opts); } };
 
         /* messages */
         .kevbot-messages {
-          flex: 1; overflow-y: auto; padding: 16px;
+          flex: 1; min-height: 0; overflow-y: auto; padding: 16px;
+          -webkit-overflow-scrolling: touch;
           display: flex; flex-direction: column; gap: 10px;
         }
         .kevbot-msg {
@@ -522,6 +524,17 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         .kevbot-send:focus-visible { outline: 3px solid var(--kb-ink); outline-offset: 2px; }
         .kevbot-send svg { width: 18px; height: 18px; fill: currentColor; }
 
+        .kevbot-close {
+          display: none; margin-left: auto; flex: none; width: 44px; height: 44px;
+          place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+          background: transparent; color: var(--kb-on-invert);
+        }
+        .kevbot-close svg { width: 22px; height: 22px; fill: currentColor; }
+        .kevbot-close:focus-visible { outline: 3px solid var(--kb-marigold); outline-offset: 2px; }
+        @keyframes kevbot-sheet-up {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: none; }
+        }
         @keyframes kevbot-slide-up {
           from { opacity: 0; transform: translateY(10px); }
           to   { opacity: 1; transform: none; }
@@ -553,13 +566,34 @@ return { create: function(host, opts){ return Orb(host, opts); } };
           }
           .kevbot-fab-label { right: 70px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 13px; padding: 8px 12px; }
           .kevbot-fab.kb-away:not(.open) + .kevbot-fab-label { opacity: 0; transform: translateY(10px); pointer-events: none; }
+          /* Phones get a full-screen sheet, not a floating box: on short
+             screens (the closed iPhone Duo) a 58dvh box left a few lines
+             once the keyboard came up. The sheet tracks visualViewport
+             (--kb-vv-h / --kb-vv-top, set in fitViewport) so the input
+             row always sits right above the keyboard. */
           .kevbot-panel {
-            left: 12px; right: 12px; width: auto; max-width: none;
-            bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-            height: min(460px, 58dvh);
+            left: 0; right: 0; width: auto; max-width: none;
+            top: var(--kb-vv-top, 0px); bottom: auto;
+            height: var(--kb-vv-h, 100dvh);
+            border: 0; border-radius: 0;
           }
+          .kevbot-panel.open { animation: kevbot-sheet-up .2s ease backwards; }
+          .kevbot-fab.open, .kevbot-fab.open + .kevbot-fab-label { display: none; }
+          .kevbot-header {
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 8px 10px 14px; gap: 10px;
+          }
+          .kevbot-avatar { width: 40px; height: 40px; }
+          .kevbot-title { font-size: 17px; }
+          .kevbot-subtitle { margin-top: 3px; }
+          .kevbot-close { display: grid; }
+          .kevbot-messages { padding: 14px; gap: 12px; overscroll-behavior: contain; }
+          .kevbot-msg { max-width: 88%; font-size: 15px; line-height: 1.5; }
+          .kevbot-prompt { font-size: 14px; padding: 9px 13px; }
+          .kevbot-input-area { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+          .kevbot-send { width: 44px; height: 44px; }
           /* iOS zooms the page into any input under 16px on focus */
-          .kevbot-input { font-size: 16px; }
+          .kevbot-input { font-size: 16px; padding: 11px 12px; }
+          html.kb-lock, html.kb-lock body { overflow: hidden; }
         }
       `;
       const styleEl = document.createElement('style');
@@ -596,6 +630,9 @@ return { create: function(host, opts){ return Orb(host, opts); } };
             <div class="kevbot-title"></div>
             <div class="kevbot-subtitle"></div>
           </div>
+          <button type="button" class="kevbot-close" aria-label="Close chat">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
         </div>
         <div class="kevbot-messages"></div>
         <div class="kevbot-input-area">
@@ -606,6 +643,9 @@ return { create: function(host, opts){ return Orb(host, opts); } };
         </div>
       `;
       this.panel = panel;
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-label', this.cfg.title || 'KevBot');
+      panel.tabIndex = -1;
       panel.querySelector('.kevbot-title').textContent = this.cfg.title || 'KevBot';
       panel.querySelector('.kevbot-subtitle').textContent = this.cfg.subtitle || 'Ask me about Kevin!';
       var inputEl = panel.querySelector('.kevbot-input');
@@ -725,6 +765,13 @@ return { create: function(host, opts){ return Orb(host, opts); } };
 
     bindEvents: function() {
       this.fab.addEventListener('click', () => this.toggle());
+      this.panel.querySelector('.kevbot-close').addEventListener('click', () => this.toggle());
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isOpen) this.toggle(); });
+      if (window.visualViewport) {
+        var fit = () => this.fitViewport();
+        visualViewport.addEventListener('resize', fit);
+        visualViewport.addEventListener('scroll', fit);
+      }
       this.sendBtn.addEventListener('click', () => this.send());
       this.inputEl.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') this.send();
@@ -746,6 +793,25 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       if (this.orbAvatar) this.orbAvatar.burst();
     },
 
+    isPhone: function() {
+      return !!(window.matchMedia && matchMedia('(max-width: 768px)').matches);
+    },
+
+    // Size the phone sheet to the visible area, so the keyboard never covers
+    // the input row (iOS keeps 100dvh as the full height under the keyboard).
+    fitViewport: function() {
+      var p = this.panel;
+      if (!p) return;
+      var vv = window.visualViewport;
+      if (!this.isOpen || !this.isPhone() || !vv) {
+        p.style.removeProperty('--kb-vv-h'); p.style.removeProperty('--kb-vv-top'); return;
+      }
+      p.style.setProperty('--kb-vv-h', Math.round(vv.height) + 'px');
+      p.style.setProperty('--kb-vv-top', Math.round(vv.offsetTop) + 'px');
+      // keyboard came up while typing: keep the latest messages in view
+      if (this.messagesEl && document.activeElement === this.inputEl) this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+    },
+
     toggle: function() {
       this.isOpen = !this.isOpen;
       this.fab.classList.toggle('open', this.isOpen);
@@ -754,8 +820,13 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       if (this.isOpen && this.orbAvatar) this.orbAvatar.resume();
       if (!this.isOpen && this.orb) this.orb.resume();
       this.panel.classList.toggle('open', this.isOpen);
+      document.documentElement.classList.toggle('kb-lock', this.isOpen && this.isPhone());
+      this.fitViewport();
       if (this.isOpen) {
-        this.inputEl.focus();
+        // On phones, don't pop the keyboard on open: it would cover the
+        // greeting and the suggested questions on a short screen.
+        if (this.isPhone()) { this.messagesEl.scrollTop = 0; this.panel.focus({ preventScroll: true }); }
+        else this.inputEl.focus();
         if (window.plausible) window.plausible('KevBot Open');
       } else {
         if (window.plausible) window.plausible('KevBot Close');
@@ -824,6 +895,8 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       if (!text) return;
 
       this.inputEl.value = '';
+      // Phones: drop the keyboard so the answer has the whole sheet.
+      if (this.isPhone()) this.inputEl.blur();
       this.inputEl.disabled = true;
       this.sendBtn.disabled = true;
 
@@ -879,7 +952,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
 
       this.inputEl.disabled = false;
       this.sendBtn.disabled = false;
-      this.inputEl.focus();
+      if (!this.isPhone()) this.inputEl.focus();
     }
   };
 
