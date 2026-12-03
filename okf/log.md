@@ -2,6 +2,14 @@
 
 Chronological record of changes to this bundle, newest first.
 
+## 2026-12-02: QuietFeed shipped
+
+- `projects.md`: QuietFeed block rewritten as a live product (web + native
+  SwiftUI iOS app on the App Store since December 2026), with stack and
+  pricing checked against the QuietFeed repo; `verified.at` set to 2026-12-02.
+- `index.md`: last reviewed 2026-12-02.
+- `/llms.txt`: QuietFeed moved to a new "Shipped products" section.
+
 ## 2026-11-28: positioning refresh
 
 - Positioning refresh: title, years, Middleton & Co.
