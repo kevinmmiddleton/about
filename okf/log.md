@@ -2,6 +2,17 @@
 
 Chronological record of changes to this bundle, newest first.
 
+## 2026-12-07: Visionbort LLC and QuietFeed identity
+
+- `company.md`: new. Visionbort LLC, Kevin's company, with QuietFeed as its app
+  and Middleton & Co. as its trade name.
+- `projects.md`: QuietFeed links to its own llms.txt and OKF bundle and names
+  Visionbort LLC; `verified.at` set to 2026-12-07.
+- `index.md`: lists `company.md`; last reviewed 2026-12-07.
+- `/llms.txt`: new "Company" section; QuietFeed entry links its llms.txt.
+- Home page JSON-LD: Visionbort LLC declared once as
+  `https://middleton.io/#visionbort-llc`, founded by `https://middleton.io/#kevin`.
+
 ## 2026-12-02: QuietFeed shipped
 
 - `projects.md`: QuietFeed block rewritten as a live product (web + native

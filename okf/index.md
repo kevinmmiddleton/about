@@ -27,8 +27,9 @@ Source of truth for this content is the website at https://middleton.io. Files i
 - [`skills.md`](skills.md): areas of expertise
 - [`case-studies.md`](case-studies.md): selected work and outcomes
 - [`projects.md`](projects.md): personal and side projects
+- [`company.md`](company.md): Visionbort LLC, his company, and the apps it makes
 - [`writing.md`](writing.md): essays and where to find them
 - [`contact.md`](contact.md): how to reach Kevin
 - [`log.md`](log.md): change history for this bundle
 
-Last reviewed: 2026-12-02. OKF spec version targeted: v0.2.
+Last reviewed: 2026-12-07. OKF spec version targeted: v0.2.
