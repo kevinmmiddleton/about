@@ -28,7 +28,7 @@ That sounds reckless out of context, so here's the context. The point of an assi
 
 It's also why my first version never worked. My assistant started as scheduled tasks that only ran if my laptop was awake and a Claude session was open. My laptop sleeps, so a 7am task once ran at noon, whenever I opened the lid. If I have to keep the lights on for it, I'm the assistant. Then we moved it to an always-on Mac mini at home, and I'm so far beyond that now.
 
-What grew out of that is a whole system. Here's the map.
+What grew out of that is a system that built out over months of trial and error.
 
 ![A diagram of my AI assistant as a system. I send asks and corrections down to the assistant (by text, voice note, photo, video or screenshot), which runs on a Mac mini at home. It sends updates back between 7:30am and 10pm, and asks Allow or Deny only for risky stuff. Below it, four groups: Knows me (voice, taste, brain, playbook), Works while I sleep (brief, tasks, jobs for email, code, bills, re-orders and backups, open loops), Stays safe (guardrails, vault, budget, trust levels), and Keeps getting better (lessons, fact fixes, best writer, new tricks). An arrow up the side of all four groups reads: more autonomy over time.](/blog/images/assistant-trust-system-diagram.png "The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.")
 
