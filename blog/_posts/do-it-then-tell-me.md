@@ -15,8 +15,8 @@ tags:
 featured: false
 sort_order: null
 excerpt: The point of an assistant is so you don't have to babysit it. Here's the system behind mine, from a morning brief to a debit card with a $100 monthly limit.
-cover_image: ''
-cover_alt: ''
+cover_image: /blog/images/do-it-then-tell-me-cover.jpg
+cover_alt: 'A two-panel comic. Left, a hand hovers over a green APPROVE button and a red DENY button. Right, the panel is buried under dozens of identical little approval pop-ups, each with its own green and red button, spilling over the edge.'
 linkedin_url: ''
 ---
 
