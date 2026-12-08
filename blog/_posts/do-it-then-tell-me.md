@@ -30,7 +30,7 @@ It's also why my first version never worked. My assistant started as scheduled t
 
 What grew out of that is a whole system. Here's the map.
 
-![A diagram of Kevin's AI assistant as a system. Kevin sends asks and corrections down to the assistant, which runs always on, on a Mac mini. The assistant sends updates back between 7:30am and 10pm, and asks Allow or Deny only for risky stuff. Below it, four groups: Knows me (voice, taste, brain, lessons), Works without me (brief, board, 60+ jobs with watchdogs, open loops), Stays safe (guardrails, vault, budget, trust levels), and Keeps getting better (fact fixes, edits, taste bench, new tricks).](/blog/images/assistant-trust-system-diagram.png "The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.")
+![A diagram of my AI assistant as a system. I send asks and corrections down to the assistant (by text, voice note, photo, video or screenshot), which runs always on, on a Mac mini. The assistant sends updates back between 7:30am and 10pm, and asks Allow or Deny only for risky stuff. Below it, four groups: Knows me (voice, taste, brain, lessons), Works without me (brief, board, 60+ jobs with watchdogs, open loops), Stays safe (guardrails, vault, budget, trust levels), and Keeps getting better (fact fixes, edits, taste bench, new tricks).](/blog/images/assistant-trust-system-diagram.png "The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.")
 
 ## It knows me
 
