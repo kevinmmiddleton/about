@@ -80,7 +80,7 @@ The rule here is simple: I should only have to correct something once. When I fi
 
 A taste bench scores how well different models draft as me. On the last run, the model I already use, with my voice guide, tied or beat a pricier one and made up the fewest facts.
 
-It also keeps picking up new tricks. When I send a link, it reads it as "how could this apply to us?" Open loops came from Charlie Hills' open-loops mod for Claude Code. Sending review findings back to the helper that built the thing, instead of a fresh one, came from a talk called "What Comes After Loops." Design skills get added as I find good ones. The system grows without me rebuilding it.
+It also keeps picking up new tricks. When I send a link, it reads it as "how could this apply to us?" Open loops came from [Charlie Hills' open-loops mod](https://charliehills.substack.com/p/claude-code-mods) for Claude Code. Sending review findings back to the helper that built the thing, instead of a fresh one, came from a talk called ["What Comes After Loops."](https://youtu.be/yrRpnx_iugY) Design skills get added as I find good ones. The system grows without me rebuilding it.
 
 ## If you want to try this
 
