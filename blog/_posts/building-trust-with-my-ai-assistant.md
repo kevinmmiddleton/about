@@ -26,9 +26,7 @@ linkedin_url: ''
 
 This week, on vacation in Cancun, I changed one rule for my AI assistant. Small stuff, like replying to the tour desk about a time I already picked, is now "do it, then tell me." It handles it and I find out after.
 
-A few hours later I gave it a debit card.
-
-That sounds reckless out of context, so here's the context. The point of an assistant is so you don't have to babysit it. Everything I've built is in service of that one idea.
+The point of an assistant is so you don't have to babysit it. Everything I've built is in service of that one idea.
 
 It's also why my first version never really worked. My assistant started as scheduled tasks that only ran if my laptop was awake and a Claude session was open. My laptop sleeps, so a 7am task would run whenever I opened the lid hours later. If I have to keep the lights on for my assistant, then I'm the assistant. As time has progressed, I moved to an always-on Mac mini.
 
@@ -38,61 +36,38 @@ What grew out of that is a system that built out over months of trial and error.
 
 ## It knows me
 
-If I have to rewrite every draft, I'm babysitting. So my assistant writes from a voice guide built from my real posts and my edits, and every draft I send gets compared to what it wrote. My edits turn into proposed changes to my voice guide so it improves over time.
+The last thing I want to do is babysit my AI assistant. I need it to get things done for me, proactively. I would like to get to a point where I’m staring at screens less, so I’ve been building out my voice skill, which takes my writing and my edits and improves over time. Less time making edits to drafts = more time doing real work.
 
-It has taste rules, too: a folder of design references I’ve collected, design skills that push back on generic AI-looking pages, and custom rules I’ve set, including creating multiple design mocks when we build together. Anything that ships runs through a pre-check, which catches things like em dashes, overlong posts, and shaky claims.
+I’ve been building out design and building taste rules, too. The great thing about these is that they’re widely available ([Taste](https://github.com/Leonxlnx/taste-skill), [Impeccable](https://github.com/pbakaus/impeccable), and AI smells) and I can also layer on my own specific rules, too, so it truly becomes my taste. I use these skills to build out mocks and prototypes that I build collaboratively with my agent. Anything that we build and ship runs through a pre-check for my taste and style rules so we don’t have any em-dash-ridden AI slop floating around.
 
 Its memory is a folder of markdown files that syncs to my iCloud Drive so I can regularly review and fix what's wrong. My laptop shares the same cloud folder, so I can use the same shared brain across devices.
 
 ## It works without me
 
-Every morning at 7:30 I get a short brief with what's on my plate and a link to review other open items that may need follow-ups. My agent and I share one to-do board, so we’re working from the same source of truth.
+My day starts with a 7:30am brief with everything coming up and even a few things I’ve forgotten. These items are tracked on a shared kanban board that we both use. It’s a great way for me to get a birds eye view and for the agent and I to stay on the same page.
 
-Behind that, the Mac mini runs more than 60 scheduled jobs. One drafts replies to my overnight email, others pull in my health data, back up my app's database, and check every 5 minutes that my app is still up. Every job checks in when it runs, and a watchdog flags scheduled tasks that fail or go quiet for too long. A proactive assistant has to monitor and help resolve failures.
+The brain of my agent runs on a Mac mini, which allows me to run a truly proactive assistant. I have over 60 scheduled jobs including tasks like writing email drafts overnight, tracking and logging my health data, and running a status check on QuietFeed every 5 minutes.
 
-Every ask I make becomes a “loop”, a recurring task my agent works on until it’s finished. A loop only closes with proof: a commit, a file, a link, or a sent message. My assistant sees the open loops and the loops waiting on me are flagged. This part is a lifesaver because I have dozens of loops running at any given time.
+I run my tasks as “loops” which are cycles where my agent gathers context, takes action, checks its work, and repeats until a stop condition is met (like all criteria I set pass). This is what allows me to shift from manually prompting every step to letting my agent iterate on its own.
 
-What I’m working on now are proactive updates throughout the day, like a heads-up before an important call or a reminder that I owe someone a reply. The part that decides when a heads-up is worth sending is something we’re refining together.
+I’m always looking for ways to improve how proactive my agent is, while not having it annoy me to death. If I start ignoring too many reminders, was it even worth it? I suspect this isn’t just a problem for me since everyone’s free moments and times they wanna be bothered throughout the day is a matter of personal taste.
 
 ## It stays safe
 
-Spending money, sharing access, calendar invites to other people, and deleting things all pause for an Allow or Deny button sent to my phone. From 11pm to 7am those wait for the morning brief.
+My agent only flags me down for approvals for specific tasks like spending money, creating or accepting calendar invites, or deleting files.
 
-I pointed out to my assistant that I almost never deny a request and the numbers agreed: about 195 approvals in 45 days, and I'd denied zero. I told it, "I pretty much never say no, which doesn't mean we don't need safeguards... but I wonder if you ask permission a little too much." Tapping that much is its own kind of babysitting, and it trains you to tap without reading. Now buttons only show up for things I might actually say no to, like money, sending things as me, or deleting what can't be undone. Everything else, it does, logs, and mentions in a brief or update.
+I realized that after 100s of approval requests, I’d hardly denied any of them. It was time to raise trust with my agent.
 
-Logins live in a vault: a private keychain on the Mini, separate from mine. It can use logins freely, but a card only with my yes or within budget, and the guardrails keep things on track. When I need to hand over a password, I paste it into a shared note (not over chat), and the assistant saves it into the vault.
+Level 1: you got this, agent, just tell me after you’ve done it. This includes things like adding holds to my calendar, and posting and replying to messages I’ve already approved. I get a note after each task or in my briefing as a FYI.
 
-My agent and I created a trust ladder that we’re building together.
+Level 2: giving more control over to my agent (this is work in progress). Replying instead of drafting, even putting meetings on my calendar.
 
-- **Level 1, live now: do it, then tell me.** Logistics replies in threads I started, scheduling inside rules I already set, holds on my own calendar, and posting things I already approved. I get one line after each, plus an evening summary.
-- **Level 2, proposed: "sending in 15 minutes unless you say stop."** New emails to people I know, and posts in my voice I haven't seen. This one will need some heavy thought, we’ll probably run this in shadow mode and run evals against what I actually send myself.
-- **Level 3, always ask.** Money, anyone new, anything to my husband or family, deleting things, and account or security settings. If it isn't sure, it treats it as Level 3.
-
-Level 1 is a two-week trial that we review later this month.
-
-And I gave my agent a Venmo debit card for small errands like a payment that’s due, so that doesn’t wait on me. The rules are boring on purpose: $50 max per charge, $100 max per month, one-time charges only, and a text to me every single time. A second AI found 7 holes in the setup before it went live, and we fixed them all first. (Humbling, for both of us.) The last limit is the bank: the card can only spend what's in the balance, and nothing reloads it. Several layers of protection keep me from making any truly costly mistakes.
-
-Anything that touches money, accounts, or the guardrails gets that second-model review. It once caught a way my assistant could have approved its own requests, so we fixed that.
+Level 3: always ask. Big decisions, large payments or deletions still go through me. When in doubt, leave it up to me.
 
 ## It keeps getting better
 
-The rule here is simple: I should only have to correct something once. When I fix a fact like a date, a name, or a dollar amount, it goes into a corrections log, and a nightly job finds the old wording anywhere else and fixes it.
+I try to turn every failure into a lesson. So as I work with my agent and corrections are made, our shared LESSONS.md file gets updated so my agent learns over time.
 
-A taste bench scores how well different models draft as me. On the last run, the model I already use, with my voice guide, tied or beat a pricier one and made up the fewest facts.
+## Give it context
 
-It also keeps picking up new tricks. When I send a link, it reads it as "how could this apply to us?" Open loops came from [Charlie Hills' open-loops mod](https://charliehills.substack.com/p/claude-code-mods) for Claude Code. Sending review findings back to the helper that built the thing, instead of a fresh one, came from a talk called ["What Comes After Loops."](https://youtu.be/yrRpnx_iugY) Design skills get added as I find good ones. The system grows without me rebuilding it.
-
-## If you want to try this
-
-- **Start read-only.** A brief or a summary lets it show you it understands your stuff before it touches anything.
-- **Stack your limits.** A per-charge cap, a monthly cap, an off-limits list, and a balance the bank enforces all have to fail at once.
-- **Let it tell you after.** For small, reversible things, a note after beats an approval before.
-- **Have a second model check the risky stuff.** It has caught real problems for me more than once.
-
-## Own your context
-
-The more an assistant knows about you, the more it matters [who holds that knowledge](/blog/owning-your-context/). Mine keeps its memory in a folder I can read, on hardware I own, and eventually I'd like the model to be local, too.
-
-Trust works the same way with people. You don't hand a new hire the company card on day one. You give them something small, watch how it goes, and widen the lane when they earn it.
-
-How much would you let an AI do without asking?
+You want a better assistant? Then you gotta give it context. That means your email, writing samples, and examples of what good looks like. Start small by creating a small project folder with relevant files and have your agent help you create a presentation or to-do list based on what you’ve provided.
