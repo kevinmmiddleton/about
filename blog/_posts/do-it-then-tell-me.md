@@ -91,7 +91,7 @@ It also keeps picking up new tricks. When I send a link, it reads it as "how cou
 
 ## Own your context
 
-The more an assistant knows about you, the more it matters who holds that knowledge. Mine keeps its memory in a folder I can read, on hardware I own, and eventually I'd like the model to be local, too.
+The more an assistant knows about you, the more it matters [who holds that knowledge](/blog/owning-your-context/). Mine keeps its memory in a folder I can read, on hardware I own, and eventually I'd like the model to be local, too.
 
 Trust works the same way with people. You don't hand a new hire the company card on day one. You give them something small, watch how it goes, and widen the lane when they earn it.
 
