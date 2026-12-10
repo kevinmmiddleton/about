@@ -6,7 +6,96 @@
     <atom:link href="https://middleton.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Essays on building with AI, product, and the systems in between.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Do it, then tell me: how I'm building trust with my AI assistant</title>
+      <link>https://middleton.io/blog/do-it-then-tell-me/</link>
+      <guid isPermaLink="true">https://middleton.io/blog/do-it-then-tell-me/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The point of an assistant is so you don't have to babysit it.</description>
+      <enclosure url="https://middleton.io/blog/images/do-it-then-tell-me-cover.jpg" type="image/jpeg" length="193062"/>
+      <media:content url="https://middleton.io/blog/images/do-it-then-tell-me-cover.jpg" medium="image" type="image/jpeg"/>
+      <media:thumbnail url="https://middleton.io/blog/images/do-it-then-tell-me-cover.jpg"/>
+      <content:encoded><![CDATA[<p>This week, on vacation in Cancun, I changed one rule for my AI assistant. Small stuff, like replying to the tour desk about a time I already picked, is now "do it, then tell me." It handles it and I find out after.</p>
+
+<p>A few hours later I gave it a debit card.</p>
+
+<p>That sounds reckless out of context, so here's the context. The point of an assistant is so you don't have to babysit it. Everything I've built is in service of that one idea.</p>
+
+<p>It's also why my first version never really worked. My assistant started as scheduled tasks that only ran if my laptop was awake and a Claude session was open. My laptop sleeps, so a 7am task would run whenever I opened the lid hours later. If I have to keep the lights on for my assistant, then I'm the assistant. As time has progressed, I moved to an always-on Mac mini.</p>
+
+<p>What grew out of that is a system that built out over months of trial and error.</p>
+
+<figure>
+  <img src="https://middleton.io/blog/images/assistant-trust-system-diagram.png" width="1440" height="1800" alt="A diagram of my AI assistant as a system. I send asks and corrections down to the assistant (by text, voice note, photo, video or screenshot), which runs on a Mac mini at home. It sends updates back between 7:30am and 10pm, and asks Allow or Deny only for risky stuff. Below it, four groups: Knows me (voice, taste, brain, playbook), Works while I sleep (brief, tasks, jobs for email, code, bills, re-orders and backups, open loops), Stays safe (guardrails, vault, budget, trust levels), and Keeps getting better (lessons, fact fixes, best writer, new tricks). An arrow up the side of all four groups reads: more autonomy over time." loading="lazy">
+  <figcaption>The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.</figcaption>
+</figure>
+
+<h2>It knows me</h2>
+
+<p>If I have to rewrite every draft, I'm babysitting. So my assistant writes from a voice guide built from my real posts and my edits, and every draft I send gets compared to what it wrote. My edits turn into proposed changes to my voice guide so it improves over time.</p>
+
+<p>It has taste rules, too: a folder of design references I’ve collected, design skills that push back on generic AI-looking pages, and custom rules I’ve set, including creating multiple design mocks when we build together. Anything that ships runs through a pre-check, which catches things like em dashes, overlong posts, and shaky claims.</p>
+
+<p>Its memory is a folder of markdown files that syncs to my iCloud Drive so I can regularly review and fix what's wrong. My laptop shares the same cloud folder, so I can use the same shared brain across devices.</p>
+
+<h2>It works without me</h2>
+
+<p>Every morning at 7:30 I get a short brief with what's on my plate and a link to review other open items that may need follow-ups. My agent and I share one to-do board, so we’re working from the same source of truth.</p>
+
+<p>Behind that, the Mac mini runs more than 60 scheduled jobs. One drafts replies to my overnight email, others pull in my health data, back up my app's database, and check every 5 minutes that my app is still up. Every job checks in when it runs, and a watchdog flags scheduled tasks that fail or go quiet for too long. A proactive assistant has to monitor and help resolve failures.</p>
+
+<p>Every ask I make becomes a “loop”, a recurring task my agent works on until it’s finished. A loop only closes with proof: a commit, a file, a link, or a sent message. My assistant sees the open loops and the loops waiting on me are flagged. This part is a lifesaver because I have dozens of loops running at any given time.</p>
+
+<p>What I’m working on now are proactive updates throughout the day, like a heads-up before an important call or a reminder that I owe someone a reply. The part that decides when a heads-up is worth sending is something we’re refining together.</p>
+
+<h2>It stays safe</h2>
+
+<p>Spending money, sharing access, calendar invites to other people, and deleting things all pause for an Allow or Deny button sent to my phone. From 11pm to 7am those wait for the morning brief.</p>
+
+<p>I pointed out to my assistant that I almost never deny a request and the numbers agreed: about 195 approvals in 45 days, and I'd denied zero. I told it, "I pretty much never say no, which doesn't mean we don't need safeguards... but I wonder if you ask permission a little too much." Tapping that much is its own kind of babysitting, and it trains you to tap without reading. Now buttons only show up for things I might actually say no to, like money, sending things as me, or deleting what can't be undone. Everything else, it does, logs, and mentions in a brief or update.</p>
+
+<p>Logins live in a vault: a private keychain on the Mini, separate from mine. It can use logins freely, but a card only with my yes or within budget, and the guardrails keep things on track. When I need to hand over a password, I paste it into a shared note (not over chat), and the assistant saves it into the vault.</p>
+
+<p>My agent and I created a trust ladder that we’re building together.</p>
+
+<ul>
+<li><strong>Level 1, live now: do it, then tell me.</strong> Logistics replies in threads I started, scheduling inside rules I already set, holds on my own calendar, and posting things I already approved. I get one line after each, plus an evening summary.</li>
+<li><strong>Level 2, proposed: "sending in 15 minutes unless you say stop."</strong> New emails to people I know, and posts in my voice I haven't seen. This one will need some heavy thought, we’ll probably run this in shadow mode and run evals against what I actually send myself.</li>
+<li><strong>Level 3, always ask.</strong> Money, anyone new, anything to my husband or family, deleting things, and account or security settings. If it isn't sure, it treats it as Level 3.</li>
+</ul>
+
+<p>Level 1 is a two-week trial that we review later this month.</p>
+
+<p>And I gave my agent a Venmo debit card for small errands like a payment that’s due, so that doesn’t wait on me. The rules are boring on purpose: $50 max per charge, $100 max per month, one-time charges only, and a text to me every single time. A second AI found 7 holes in the setup before it went live, and we fixed them all first. (Humbling, for both of us.) The last limit is the bank: the card can only spend what's in the balance, and nothing reloads it. Several layers of protection keep me from making any truly costly mistakes.</p>
+
+<p>Anything that touches money, accounts, or the guardrails gets that second-model review. It once caught a way my assistant could have approved its own requests, so we fixed that.</p>
+
+<h2>It keeps getting better</h2>
+
+<p>The rule here is simple: I should only have to correct something once. When I fix a fact like a date, a name, or a dollar amount, it goes into a corrections log, and a nightly job finds the old wording anywhere else and fixes it.</p>
+
+<p>A taste bench scores how well different models draft as me. On the last run, the model I already use, with my voice guide, tied or beat a pricier one and made up the fewest facts.</p>
+
+<p>It also keeps picking up new tricks. When I send a link, it reads it as "how could this apply to us?" Open loops came from <a href="https://charliehills.substack.com/p/claude-code-mods">Charlie Hills' open-loops mod</a> for Claude Code. Sending review findings back to the helper that built the thing, instead of a fresh one, came from a talk called <a href="https://youtu.be/yrRpnx_iugY">"What Comes After Loops."</a> Design skills get added as I find good ones. The system grows without me rebuilding it.</p>
+
+<h2>If you want to try this</h2>
+
+<ul>
+<li><strong>Start read-only.</strong> A brief or a summary lets it show you it understands your stuff before it touches anything.</li>
+<li><strong>Stack your limits.</strong> A per-charge cap, a monthly cap, an off-limits list, and a balance the bank enforces all have to fail at once.</li>
+<li><strong>Let it tell you after.</strong> For small, reversible things, a note after beats an approval before.</li>
+<li><strong>Have a second model check the risky stuff.</strong> It has caught real problems for me more than once.</li>
+</ul>
+
+<h2>Own your context</h2>
+
+<p>The more an assistant knows about you, the more it matters <a href="https://middleton.io/blog/owning-your-context/">who holds that knowledge</a>. Mine keeps its memory in a folder I can read, on hardware I own, and eventually I'd like the model to be local, too.</p>
+
+<p>Trust works the same way with people. You don't hand a new hire the company card on day one. You give them something small, watch how it goes, and widen the lane when they earn it.</p>
+
+<p>How much would you let an AI do without asking?</p>]]></content:encoded>
+    </item>
     <item>
       <title>Solo builders ship faster. Co-builders ship better.</title>
       <link>https://middleton.io/blog/co-builders-ship-better/</link>
@@ -1436,83 +1525,6 @@ through it one step at a time. Use this open-source project as a starting point:
 <p>Run this check every couple of months. The web moves, AI models retrain, old bios get pulled in, new content overshadows old, the doppelgänger gains followers. There's never a bad time to ask what an AI says about you.</p>
 
 <p>Then ask yourself what you want it to say six months from now. The work to get from there to here is the only marketing that compounds.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>How to Digitally Detox Right Now (Even If You're Job Searching)</title>
-      <link>https://middleton.io/blog/twice-a-day/</link>
-      <guid isPermaLink="true">https://middleton.io/blog/twice-a-day/</guid>
-      <pubDate>Mon, 08 Jun 2026 00:00:00 GMT</pubDate>
-      <description>I check my inbox twice a day. Here's what a morning briefing from my AI assistant gave me back in a brutal job market.</description>
-      <enclosure url="https://middleton.io/blog/images/robot-assistant.png" type="image/png" length="167813"/>
-      <media:content url="https://middleton.io/blog/images/robot-assistant.png" medium="image" type="image/png"/>
-      <media:thumbnail url="https://middleton.io/blog/images/robot-assistant.png"/>
-      <content:encoded><![CDATA[<p>I check my inbox twice a day. That's enough.</p>
-
-<p>Once at 8am, once at 6pm. It's the closest thing to a real digital detox I've done, and I'm doing it in the middle of the most competitive job market I've ever seen.</p>
-
-<blockquote>
-  <p><strong>A lighter, open-source version of this assistant is available as a</strong> <a href="https://middleton.io/blog/job-search-agent/"><strong>Claude Code plugin you can install yourself</strong></a><strong>.</strong></p>
-</blockquote>
-
-<p>I see this every week in office hours: people come in already at a higher state of stress than most. The competitive market is one thing. The 24/7 notification and inbox roulette on top of it is what wears people down. Anything I can do intentionally to dial that down is worth doing.</p>
-
-<p>For previous job searches, email, calendar, and LinkedIn ran my entire day. A reply would land and I'd context-switch. A rejection would land and I'd go to update my tracker and thank the recruiter. What I felt all day was whatever the inbox decided to send me, in the order it arrived.</p>
-
-<p>This time around, I built an AI assistant that handles the heavier parts of the process. It runs on a Mac Mini in my office, has its own email address and iMessage account, and texts me twice a day. It sends me a morning briefing, new job leads, a rejection summary, and my HomePod also reads it aloud while I start my day.</p>
-
-<p>The assistant is one-way: it texts me, I don't text it. A chat interface is on the table eventually, but the whole point right now is to interact with technology less, not more.</p>
-
-<h2>What 8am looks like</h2>
-
-<figure>
-  <img src="https://middleton.io/blog/images/twice-a-day-morning-briefing.jpg" width="1100" height="1151" alt="Screenshot of a Messages conversation with &quot;Assistant,&quot; showing the 8am morning briefing" loading="lazy">
-  <figcaption>The 8am text. Today's schedule, what's in my inbox, what to prep for, and an overnight rejection roundup at the bottom.</figcaption>
-</figure>
-
-<p>The 8am text breaks the day down. Today: A haircut, lunch with a friend, interview at 2pm. Inbox: nothing that needs a reply right now, but a round two is confirmed for Monday and one company sent a rejection. Prep: a link to my interview-guide doc to review at 1pm before the interview. And at the bottom, the heads-up: a couple of packages to grab, and three rejections that came in overnight.</p>
-
-<p>Before this, I would have absorbed those across the day as three separate cortisol hits the moment each email landed. With this, I read them once in context. Same information, a single cortisol hit.</p>
-
-<h2>What my job scan report looks like</h2>
-
-<figure>
-  <img src="https://middleton.io/blog/images/twice-a-day-job-scan.jpg" width="1100" height="1151" alt="Screenshot of a Messages conversation with &quot;Assistant,&quot; showing an 8am job scan" loading="lazy">
-  <figcaption>The 8am job scan (also repeats at 6pm). New roles that match what I'm actually looking for, with links for each job post.</figcaption>
-</figure>
-
-<p>The next text is the morning job scan (which also repeats at 6pm). A handful of new roles, surfaced from the boards, filtered for what I'm actually targeting, with a one-line note on why each one fits. Instead of opening LinkedIn and scrolling past hundreds of listings, I open the few that already match and apply to those midmorning.</p>
-
-<h2>What I get out of it</h2>
-
-<p>Two things:</p>
-
-<p>Doing projects like this keeps me sharp. Building a real product, even one with an audience of one, is the closest thing to PM work when I'm between roles. I'm shipping, debugging, deciding what's in scope, making it useful enough that I actually use it. This is what is keeping me ready for the next interview when I get asked, “What have you built with AI?"</p>
-
-<p>Then there's the calm. I get to choose when to engage instead of being summoned. I get to be present with friends and family, in interviews, in office hours, in my actual life outside of my inbox. The job search is still hard, it just isn't consuming <em>all</em> of my attention.</p>
-
-<h2><strong>24/7 isn't a job search strategy</strong></h2>
-
-<p>There's a version of job searching, and of modern work in general, that runs on the assumption that you have to be available all the time to be trying hard. Refresh the inbox, check your notifications, watch those connection requests, and ride every dopamine spike and cortisol drop in real time, so you can prove you're in the fight.</p>
-
-<p>I think the constant refreshing and checking is the thing that wears most people down, leaving them less energized for interviews, meetings, and follow-ups.</p>
-
-<p>That's how I landed on twice a day (8am, 6pm). Everything else, the assistant handles. I get to spend the rest of my time on what I actually want to be doing.</p>
-
-<h2>The goal is to touch technology less</h2>
-
-<p>Here's the part that feels backwards for someone who loves this stuff: I'm building all of this so I can interact with technology less, not more. The dream is a quick conversation with my assistant, the thing gets done, and I go live my life.</p>
-
-<p>I'm not all the way there. Some days, building the system is its own time sink. But the search already feels less like roulette and more like something I have a handle on, and that alone has been worth it.</p>
-
-<p>The point isn't the system. I show up better when I'm not bracing for the next notification. For my family, my friends, the interviews I'm in, and the work I actually want to be doing.</p>
-
-<p>If you're in the thick of a search and it's wearing you down, you don't have to build all of this.</p>
-
-<p>But you might be surprised how much lighter it feels to hand even one tedious piece to a system and never touch it again</p>
-
-<blockquote>
-  <p><strong>If you want a smaller starting point, the open-source version of this assistant is</strong> <a href="https://middleton.io/blog/job-search-agent/"><strong>a Claude Code plugin</strong></a> <strong>you can install yourself.</strong></p>
-</blockquote>]]></content:encoded>
     </item>
   </channel>
 </rss>
