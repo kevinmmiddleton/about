@@ -46,11 +46,11 @@ Its memory is a folder of markdown files that syncs to my iCloud Drive so I can 
 
 ## It works without me
 
-Every morning at 7:30 I get a short brief with what's on my plate and a link to review other open items that may need follow-ups. My agent and  I share one to-do board, so we’re working from the same source of truth.
+Every morning at 7:30 I get a short brief with what's on my plate and a link to review other open items that may need follow-ups. My agent and I share one to-do board, so we’re working from the same source of truth.
 
 Behind that, the Mac mini runs more than 60 scheduled jobs. One drafts replies to my overnight email, others pull in my health data, back up my app's database, and check every 5 minutes that my app is still up. Every job checks in when it runs, and a watchdog flags scheduled tasks that fail or go quiet for too long. A proactive assistant has to monitor and help resolve failures.
 
-Every ask I make becomes a “loop”, a recurring  tasks my agent works on until it’s finished. A loop only closes with proof: a commit, a file, a link, or a sent message. My assistant sees the open loops and the loops waiting on me are flagged. This part is a lifesaver because I have dozens of loops running at any given time.
+Every ask I make becomes a “loop”, a recurring task my agent works on until it’s finished. A loop only closes with proof: a commit, a file, a link, or a sent message. My assistant sees the open loops and the loops waiting on me are flagged. This part is a lifesaver because I have dozens of loops running at any given time.
 
 What I’m working on now are proactive updates throughout the day, like a heads-up before an important call or a reminder that I owe someone a reply. The part that decides when a heads-up is worth sending is something we’re refining together.
 
@@ -62,7 +62,7 @@ I pointed out to my assistant that I almost never deny a request and the numbers
 
 Logins live in a vault: a private keychain on the Mini, separate from mine. It can use logins freely, but a card only with my yes or within budget, and the guardrails keep things on track. When I need to hand over a password, I paste it into a shared note (not over chat), and the assistant saves it into the vault.
 
-My agent and I created a trust ladder, that we’re building together.
+My agent and I created a trust ladder that we’re building together.
 
 - **Level 1, live now: do it, then tell me.** Logistics replies in threads I started, scheduling inside rules I already set, holds on my own calendar, and posting things I already approved. I get one line after each, plus an evening summary.
 - **Level 2, proposed: "sending in 15 minutes unless you say stop."** New emails to people I know, and posts in my voice I haven't seen. This one will need some heavy thought, we’ll probably run this in shadow mode and run evals against what I actually send myself.
@@ -76,7 +76,7 @@ Anything that touches money, accounts, or the guardrails gets that second-model 
 
 ## It keeps getting better
 
-The rule here is simple: I should only have to correct something once. When I fix a fact like a date, a name, or a fact, it goes into a corrections log, and a nightly job finds the old wording anywhere else and fixes it.
+The rule here is simple: I should only have to correct something once. When I fix a fact like a date, a name, or a dollar amount, it goes into a corrections log, and a nightly job finds the old wording anywhere else and fixes it.
 
 A taste bench scores how well different models draft as me. On the last run, the model I already use, with my voice guide, tied or beat a pricier one and made up the fewest facts.
 
@@ -88,7 +88,6 @@ It also keeps picking up new tricks. When I send a link, it reads it as "how cou
 - **Stack your limits.** A per-charge cap, a monthly cap, an off-limits list, and a balance the bank enforces all have to fail at once.
 - **Let it tell you after.** For small, reversible things, a note after beats an approval before.
 - **Have a second model check the risky stuff.** It has caught real problems for me more than once.
-- **Watch for silence.** Make every job check in, so a broken one can't pass for a slow day.
 
 ## Own your context
 
