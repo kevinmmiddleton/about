@@ -70,7 +70,7 @@ My agent and I created a trust ladder that we’re building together.
 
 Level 1 is a two-week trial that we review later this month.
 
-And I gave my agent a Venmo debit card for small errands like a payment that’s due, so that doesn’t wait on me. The rules are boring on purpose: $50 max per charge, $100 max per month, one-time charges only, and a text to me every single time. A second AI found 7 holes in the setup before it went live, and we fixed them all first. (Humbling, for both of us.) The last limit is the bank: the card can only spend what's in the balance, and nothing reloads it, so several layers of protection keep me from making any truly costly mistakes.
+And I gave my agent a Venmo debit card for small errands like a payment that’s due, so that doesn’t wait on me. The rules are boring on purpose: $50 max per charge, $100 max per month, one-time charges only, and a text to me every single time. A second AI found 7 holes in the setup before it went live, and we fixed them all first. (Humbling, for both of us.) The last limit is the bank: the card can only spend what's in the balance, and nothing reloads it. Several layers of protection keep me from making any truly costly mistakes.
 
 Anything that touches money, accounts, or the guardrails gets that second-model review. It once caught a way my assistant could have approved its own requests, so we fixed that.
 
