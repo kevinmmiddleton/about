@@ -1,8 +1,8 @@
 ---
 title: "Do it, then tell me: how I'm building trust with my AI assistant"
 slug: do-it-then-tell-me
-status: draft
-published_at: 2026-12-07
+status: published
+published_at: 2026-12-09
 updated_at: ''
 topic: Building with AI
 topic_new: ''
