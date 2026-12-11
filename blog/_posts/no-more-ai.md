@@ -43,27 +43,19 @@ Like the ones that said **["Stop hiring humans."](https://www.instagram.com/p/DJ
 
 ![An Artisan bus shelter ad: a woman's face over "STOP HIRING HUMANS*", with the fine print "*For Jobs They Don't Want to Do" and "The Era of AI Employees Is Here."](/blog/images/no-more-ai-artisan-billboard.jpg "The billboard.") ![A sheet cake with San Francisco and the Golden Gate Bridge behind it, iced with "Sorry for saying stop hiring humans" and the Artisan logo.](/blog/images/no-more-ai-artisan-cake.jpg "The apology.")
 
-If you follow comics, this all sounds familiar. Marvel did this exact story in 2014. In _Superior Iron Man_ #1, a morally inverted Tony Stark (thanks to a spell from, of all people, the Scarlet Witch) picks San Francisco to beta-test his newest invention, the [Extremis 3.0 app](https://marvel.fandom.com/wiki/Extremis_3.0_App). The pitch is right on the poster: **"BE beautiful, intelligent, healthy, immortal."** And it's free to everyone in the city. **"It is our gift to you, San Francisco."**
+For any comic nerds, you might be familiar with this Iron Man plot from 2014. In Superior Iron Man #1, a morally inverted Tony Stark picks San Francisco to beta test his newest invention, the Extremis app, which promised users, “be beautiful, intelligent, healthy, immortal.” And it’s free for everyone. “It is our gift to you, San Francisco.”
 
 ![The Extremis 3.0 poster: a pill-shaped app icon, "BE SUPERIOR," and a letter signed by Tony Stark.](/blog/images/no-more-ai-extremis-poster.jpg "The pitch.")
 
-Everyone downloads it, and everyone loves it. **Then the free trial ends.**
+Extremis is a huge hit. Then the free trial ends.
 
 ![A phone reading "Free trial period over, daily renewal $99.99," next to Tony telling a crowd the cost of making it available is astronomical.](/blog/images/no-more-ai-extremis-renewal.jpg "The bill.")
 
-**Daily renewal**: $99.99. Tony's explanation sounds like a real pricing announcement: **"It is an amazing product. I wish everyone could access it for free but the cost of making it available is astronomical."**
+Once everyone gets hooked, the daily renewal is $99.99/day. Tony’s explanation is “it’s an amazing product. I wish everyone could access it for free but the cost of making it available is ‘astronomical’.”
 
-Free until you can't live without it, then a shrug about what it costs to run. That comic is 12 years old, but reads like an AI product roadmap from 2026.
-
-### A _Stark_ comparison
-
-Tony gets compared to real tech billionaires all the time, Elon Musk most of all. Robert Downey Jr. even suggested meeting Musk while they were building the movie version of Tony, and Musk has a cameo in _Iron Man 2_.
-
-The comic version is the one worth reading, though. Superior Iron Man is Tony with his conscience switched off, a genius who has decided he knows what's best for everyone.
+An app that’s free until you can’t live without it. Sound familiar? ;)
 
 ![Tony Stark lowering red glasses: "I'm the most intelligent, capable person on the planet. I'm not playing God." Below, his eyes glow red: "All this time... I've been playing human."](/blog/images/no-more-ai-playing-god.jpg "Superior Iron Man, not playing God.")
-
-Swap Tony's armor for a leather jacket and a keynote stage, and you've pretty much got half the AI announcements I've seen this year.
 
 ### I'm looking forward to the pendulum swing
 
