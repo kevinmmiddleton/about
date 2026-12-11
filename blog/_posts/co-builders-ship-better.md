@@ -25,7 +25,7 @@ title_break: true
 linkedin_url: ''
 ---
 
-There have been several claims on LinkedIn recently declaring the product trio (product/design/tech lead) “dead”. The argument goes like this: AI lets PMs prototype, designers write SQL, and engineers make product calls, so why gate who can build when everyone can build now?
+Some pundits are saying the product trio (product/design/tech lead) is dead since AI lets anyone prototype and build. Why would we gate who can build since everyone can now?
 
 Just because everyone _can_ build doesn't mean everyone _should_ build.
 
@@ -70,9 +70,13 @@ I was talking about this with a colleague: imagine if we took those same ideas f
 **Co-building solves this**. The team sets up **regular co-building sessions**: the co-builders set aside an afternoon, get on a virtual call or in a room together, and someone drives. Every step happens in that session, with no stopping and starting or waiting for another day. The team commits to getting it done right there:
 
 1. **Someone brings a draft PRD**. Product might own it, but now that everyone's a builder, anybody could bring that piece.
+
 2. **The co-building team stress tests and pokes holes**. We find the edge cases and resolve them, so we refine our starting inputs together.
+
 3. **The co-building team gives these inputs to AI and builds the prototype live, together**.
+
 4. **The co-building team refines the prototype, and maybe starts connecting the backend systems**.
+
 5. **Engineering hardens what was built and prepares the feature to demo and ship**. The tech lead or an engineer is in the co-building session. On a smaller team, every engineer may be part of the session. Engineering still gets time after the session to go through what was built and harden it before launch.
 
 It could take an hour, or it could take a couple of hours. But that's time well spent, because it's much faster than traditional product development.
