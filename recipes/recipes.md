@@ -579,3 +579,45 @@ Shaved steak seared hot and fast, cauliflower rice dried out in the beef fat, sp
 7. Spinach in, 90 seconds, just until it collapses.
 8. Heat off. Beef and any plate juices back into the skillet, lime over the top.
 9. Potatoes and tomatoes in. Fold gently, two or three passes, enough to coat the potatoes in the spiced fat without breaking the tomatoes. Serve straight away.
+
+# Hot Italian Sausage Gemelli
+
+---
+cuisine: Italian-American
+calories: 977
+tags: pork, pasta, main, weeknight
+servings: 2
+protein: 47
+carbs: 67
+fat: 58
+photo: https://middleton.io/recipes/images/sausage-gemelli-wide.jpg
+photo_square: https://middleton.io/recipes/images/sausage-gemelli.jpg
+notes: Start the sausage in a cold pan so the fat renders instead of getting trapped inside. The pasta water builds the sauce, which is why the pasta comes out two minutes early. About 1,570mg sodium per serving, almost all from the sausage, so nothing else gets salt. Lighter version: skip the cream and use 120g pasta for 813 per serving.
+---
+
+A pound of hot Italian sausage brings its own seasoning, so there's no salt anywhere in this. Break the sausage down fine, let the pasta water do most of the saucing, and dinner for two comes out of one wide pan.
+
+## Ingredients
+
+- 454g hot Italian sausage, casings removed (one 1 lb pack, 6 links)
+- 160g gemelli, dry
+- 150g spinach
+- 60g heavy cream
+- 15g pecorino romano, grated
+- 15g parmesan, grated
+- 3g granulated garlic
+- 2g black pepper
+- 2g red pepper flake
+- No salt, in the pan or the pasta water
+
+## Instructions
+
+1. Pasta water on, unsalted.
+2. Casings off. Sausage into a cold wide pan over medium heat.
+3. As it loosens, work it with the back of a spoon or a masher until the crumb is fine. 10 minutes, letting it brown.
+4. Spoon off the visible rendered fat. Garlic, black pepper and chili flake in, 30 seconds.
+5. Gemelli into the water, two minutes short of the box time. Reserve 300g of the water before draining.
+6. 60g cream into the sausage, then 150g of the pasta water. Let it bubble and come together.
+7. Spinach in, 90 seconds.
+8. Pasta in, toss 2 minutes, loosening with more of the water as needed.
+9. Heat off. Both cheeses in, toss until glossy.
