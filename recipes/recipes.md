@@ -592,10 +592,10 @@ carbs: 67
 fat: 58
 photo: https://middleton.io/recipes/images/sausage-gemelli-wide.jpg
 photo_square: https://middleton.io/recipes/images/sausage-gemelli.jpg
-notes: Start the sausage in a cold pan so the fat renders instead of getting trapped inside. The pasta water builds the sauce, which is why the pasta comes out two minutes early. About 1,570mg sodium per serving, almost all from the sausage, so nothing else gets salt. Lighter version: skip the cream and use 120g pasta for 813 per serving.
+notes: Start the sausage in a cold pan so the fat renders instead of getting trapped inside. The pasta water builds the sauce, which is why the pasta comes out two minutes early. About 1,570mg sodium per serving, almost all from the sausage, so there's no added salt. Lighter version: skip the cream and use 120g pasta for 813 per serving.
 ---
 
-A pound of hot Italian sausage brings its own seasoning, so there's no salt anywhere in this. Break the sausage down fine, let the pasta water do most of the saucing, and dinner for two comes out of one wide pan.
+A pound of hot Italian sausage brings its own seasoning, so there's no added salt in this. Break the sausage down fine, let the pasta water do most of the saucing, and dinner for two comes out of one wide pan.
 
 ## Ingredients
 
@@ -608,7 +608,7 @@ A pound of hot Italian sausage brings its own seasoning, so there's no salt anyw
 - 3g granulated garlic
 - 2g black pepper
 - 2g red pepper flake
-- No salt, in the pan or the pasta water
+- No added salt, in the pan or the pasta water
 
 ## Instructions
 
