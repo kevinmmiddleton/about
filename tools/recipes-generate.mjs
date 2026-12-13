@@ -141,6 +141,10 @@ function recipeSchema(r) {
 }
 
 const BACK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
+// Pinterest's plain share URL: no pinit.js, no third-party script on the page.
+// It saves the page with the square photo (taller pins show bigger), and
+// Pinterest reads the Recipe JSON-LD for the ingredient card.
+const PIN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg>`;
 const POT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></svg>`;
 
 // ---------- images ----------
@@ -196,6 +200,9 @@ function page(r, css, kitchenStamp) {
   const url = `${SITE}/recipes/${r.slug}/`;
   const desc = r.intro || `${r.title}. Measured in grams, no life story.`;
   const image = r.photo || `${SITE}/recipes/images/recipes.png`;
+  const pinUrl = 'https://www.pinterest.com/pin/create/button/?' + new URLSearchParams({
+    url, media: r.photoSquare || image, description: `${r.title}. ${desc}`,
+  }).toString();
   const qw = Math.max(2, ...r.groups.flatMap((g) => g.items.map((i) => splitQuantity(i).qty.length)));
   const ingredients = r.groups.map((g) =>
     `${g.name ? `<h3>${esc(g.name)}</h3>\n        ` : ''}<ul class="ing" style="--qw:${qw + 0.5}ch">\n${g.items.map((i) => `          ${ingredientItem(i)}`).join('\n')}\n        </ul>`
@@ -276,7 +283,10 @@ ${recipeSchema(r)}
         <h1>${esc(r.title)}</h1>
         ${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ''}
         ${spec ? `<dl class="spec">${spec}</dl>` : ''}
+        <div class="rp-actions">
         <button type="button" class="km-start plausible-event-name=Kitchen+Mode" hidden>${POT_ICON}Start cooking</button>
+        <a class="pin-save plausible-event-name=Pinterest+Save" href="${escAttr(pinUrl)}" target="_blank" rel="noopener">${PIN_ICON}Save to Pinterest</a>
+        </div>
         <h2>Ingredients</h2>
         ${ingredients}
         <h2>Instructions</h2>
