@@ -579,3 +579,45 @@ Shaved steak seared hot and fast, cauliflower rice dried out in the beef fat, sp
 7. Spinach in, 90 seconds, just until it collapses.
 8. Heat off. Beef and any plate juices back into the skillet, lime over the top.
 9. Potatoes and tomatoes in. Fold gently, two or three passes, enough to coat the potatoes in the spiced fat without breaking the tomatoes. Serve straight away.
+
+# Hot Italian Sausage Gemelli
+
+---
+cuisine: Italian-American
+calories: 977
+tags: pork, pasta, main, weeknight
+servings: 2
+protein: 47
+carbs: 67
+fat: 58
+photo: https://middleton.io/recipes/images/sausage-gemelli-wide.jpg
+photo_square: https://middleton.io/recipes/images/sausage-gemelli.jpg
+notes: Start the sausage in a cold pan so the fat renders before the outside sets. A hot pan seizes the exterior and traps the fat inside, which is how you end up with greasy chunks instead of browned grains. Break it down while it's still loose and the crumb gets into every piece of pasta. Wait until it sets and you'll be chopping it instead. 60g of cream can't coat 160g of pasta by itself, and it doesn't have to. The starch in the pasta water builds the body, which is why the pasta comes out two minutes early and finishes in the pan. About 1,570mg sodium per serving. That's high, and nearly all of it is the sausage, which is why nothing else gets salt. Whole recipe is 1,954 kcal, 94g protein, 134g carbs, 116g fat. Numbers come from the labels (Premio hot Italian sausage, Garofalo gemelli, Trader Joe's cream, pecorino and parmesan). The sausage panel is per cooked link, so it already counts the fat that renders out. Spooning off the pan takes a little more than that, so the real number is a bit lower than printed. For a lighter bowl, skip the cream and drop the pasta to 120g, which comes to 813 per serving. The pasta water and cheese still come together, you just have to toss harder.
+---
+
+A pound of hot Italian sausage brings its own seasoning, so there's no salt anywhere in this. Break the sausage down fine, let the pasta water do most of the saucing, and dinner for two comes out of one wide pan.
+
+## Ingredients
+
+- 454g hot Italian sausage, casings removed (one 1 lb pack, 6 links)
+- 160g gemelli, dry
+- 150g spinach
+- 60g heavy cream
+- 15g pecorino romano, grated
+- 15g parmesan, grated
+- 3g granulated garlic
+- 2g black pepper
+- 2g red pepper flake
+- No salt, in the pan or the pasta water
+
+## Instructions
+
+1. Pasta water on, unsalted.
+2. Casings off. Sausage into a cold wide pan over medium heat.
+3. As it loosens, work it with the back of a spoon or a masher until the crumb is fine. 10 minutes, letting it brown.
+4. Spoon off the visible rendered fat. Garlic, black pepper and chili flake in, 30 seconds.
+5. Gemelli into the water, two minutes short of the box time. Reserve 300g of the water before draining.
+6. 60g cream into the sausage, then 150g of the pasta water. Let it bubble and come together.
+7. Spinach in, 90 seconds.
+8. Pasta in, toss 2 minutes, loosening with more of the water as needed.
+9. Heat off. Both cheeses in, toss until glossy.
