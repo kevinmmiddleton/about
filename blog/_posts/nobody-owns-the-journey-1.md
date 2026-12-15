@@ -4,7 +4,7 @@ slug: nobody-owns-the-journey
 status: published
 published_at: 2026-08-24
 updated_at: ''
-topic: Product
+topic: Product & Leadership
 topic_new: ''
 series: ''
 series_order: null

@@ -6,8 +6,9 @@ published_at: 2026-10-11
 updated_at: ''
 topic: Building with AI
 topic_new: ''
-series: ''
-series_order: null
+series: Building my AI assistant
+series_order: 9
+series_chapter: Everything else
 tags:
   - AI
   - Productivity

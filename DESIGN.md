@@ -194,12 +194,12 @@ chip contexts.
 |---|---|---|---|---|
 | `fv.css` | 220,818 | 144 / 622 | 6 | 17 |
 | `kevinos/kevinos.css` | 328,999 | 61 / 293 | 0 | 7 |
-| `blog/blog.css` | 52,220 | 26 / 58 | 0 | 7 |
+| `blog/blog.css` | 52,782 | 26 / 58 | 0 | 7 |
 
 **Stylesheets each surface loads:**
 
 - `homepage` (/index.htm): `inline`, `inline`, `/fv.css?v=adecfec2`
-- `blog` (/blog/index.html): `/fv.css?v=adecfec2`, `/blog/blog.css?v=73a17721`, `inline`
+- `blog` (/blog/index.html): `/fv.css?v=adecfec2`, `/blog/blog.css?v=3e79d151`, `inline`
 - `kevinos` (/kevinos/index.html): `https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap`, `/kevinos/kevinos.css?v=814af6a3`, `inline`
 
 <details><summary><strong>blog</strong>: 107 tokens, 47 flip between modes</summary>

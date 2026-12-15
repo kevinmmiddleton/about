@@ -185,13 +185,19 @@
     if (!match) { slug = ''; match = chips[0]; }
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c === match ? 'true' : 'false'); });
     var shown = 0;
+    // data-also cards are posts already shown in Latest or the series. Under
+    // "All" they stay hidden (no repeats); under a topic they join the grid,
+    // so the chip count and the filtered grid agree.
     cards.forEach(function (card) {
-      var on = !slug || card.getAttribute('data-topic') === slug;
+      var also = card.hasAttribute('data-also');
+      var on = slug ? card.getAttribute('data-topic') === slug : !also;
       card.hidden = !on;
       if (on) shown++;
     });
     if (fromUser) {
-      if (status) status.textContent = shown + (shown === 1 ? ' post' : ' posts') + (slug ? ' in ' + match.firstChild.textContent.trim() : '');
+      var n = match.querySelector('.chip-n');
+      var total = n ? parseInt(n.textContent, 10) || shown : shown;
+      if (status) status.textContent = total + (total === 1 ? ' post' : ' posts') + (slug ? ' in ' + match.firstChild.textContent.trim() : '');
       var hash = slug ? '#topic-' + slug : '';
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + hash);
       if (typeof window.plausible === 'function') window.plausible('Blog Topic Filter', { props: { topic: slug || 'all' } });

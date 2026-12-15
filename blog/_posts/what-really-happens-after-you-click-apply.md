@@ -4,7 +4,7 @@ slug: what-really-happens-after-you-click-apply
 status: published
 published_at: 2026-10-25
 updated_at: ''
-topic: Job Search
+topic: Career
 topic_new: ''
 series: ''
 series_order: null

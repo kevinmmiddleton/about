@@ -4,7 +4,7 @@ slug: co-builders-ship-better
 status: published
 published_at: 2026-11-23
 updated_at: ''
-topic: Product
+topic: Product & Leadership
 topic_new: ''
 series: ''
 series_order: null

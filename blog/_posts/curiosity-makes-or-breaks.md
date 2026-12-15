@@ -4,7 +4,7 @@ slug: curiosity-makes-or-breaks
 status: published
 published_at: 2026-06-29
 updated_at: ''
-topic: Leadership
+topic: Product & Leadership
 series: ''
 series_order: null
 tags:

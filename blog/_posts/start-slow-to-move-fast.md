@@ -4,7 +4,7 @@ slug: start-slow-to-move-fast
 status: published
 published_at: 2026-08-22
 updated_at: ''
-topic: Product
+topic: Product & Leadership
 topic_new: ''
 series: ''
 series_order: null

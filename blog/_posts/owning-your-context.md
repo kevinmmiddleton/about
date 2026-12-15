@@ -5,8 +5,9 @@ status: "published"
 published_at: "2026-03-02"
 updated_at: "2026-06-06"
 topic: "Building with AI"
-series: ''
-series_order: null
+series: Building my AI assistant
+series_order: 6
+series_chapter: Everything else
 tags: ["AI", "Privacy", "Data Brokers", "Local Models", "On-Device AI", "Personal Context"]
 featured: false
 sort_order: 2

@@ -4,7 +4,7 @@ slug: everyone-can-build-now
 status: published
 published_at: 2026-06-23
 updated_at: ''
-topic: Leadership
+topic: Product & Leadership
 series: ''
 series_order: null
 tags:

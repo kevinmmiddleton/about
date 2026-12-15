@@ -6,8 +6,9 @@ published_at: 2026-09-25
 updated_at: ''
 topic: Tech & Society
 topic_new: ''
-series: ''
-series_order: null
+series: Building my AI assistant
+series_order: 8
+series_chapter: Everything else
 tags:
   - AI
   - Privacy

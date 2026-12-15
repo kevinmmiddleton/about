@@ -5,8 +5,9 @@ status: published
 published_at: 2026-07-29
 updated_at: ''
 topic: Building with AI
-series: Building a Job Search Agent
+series: Building my AI assistant
 series_order: 5
+series_chapter: Job search
 tags:
   - AI
   - job search

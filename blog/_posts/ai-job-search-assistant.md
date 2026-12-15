@@ -5,8 +5,9 @@ status: published
 published_at: 2026-02-23
 updated_at: 2026-06-06
 topic: Building with AI
-series: Building a Job Search Agent
+series: Building my AI assistant
 series_order: 1
+series_chapter: Job search
 tags:
   - AI Workflows
   - Job Search

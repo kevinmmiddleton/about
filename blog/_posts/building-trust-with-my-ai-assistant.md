@@ -6,8 +6,9 @@ published_at: 2026-12-09
 updated_at: ''
 topic: Building with AI
 topic_new: ''
-series: ''
-series_order: null
+series: Building my AI assistant
+series_order: 10
+series_chapter: Everything else
 tags:
   - AI
   - Agents

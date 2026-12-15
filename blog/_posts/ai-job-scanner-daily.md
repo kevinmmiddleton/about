@@ -5,8 +5,9 @@ status: "published"
 published_at: "2026-03-06"
 updated_at: "2026-06-06"
 topic: "Building with AI"
-series: Building a Job Search Agent
+series: Building my AI assistant
 series_order: 2
+series_chapter: Job search
 tags: ["AI Workflows", "Job Search", "Automation", "Web Scraping", "Reliability", "Product Management"]
 featured: false
 sort_order: 3

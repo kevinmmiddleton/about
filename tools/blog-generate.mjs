@@ -296,9 +296,11 @@ const stop = (t) => (endsSentence(t) ? '' : '.');
 // Every one was measured against BOTH the card ground and the page ground, in
 // BOTH modes: minimum 4.98:1. c2 is the fallback so an unrecognised topic still
 // resolves rather than rendering an empty custom property.
+// Four topics since 2026-12-14 (Kevin, tg:22312): Product and Leadership merged
+// into one, and Job Search and Work & Life folded into Career.
 const TOPIC_HUE = {
-  'Building with AI': 4, 'Product': 5, 'Career': 1,
-  'Leadership': 3, 'Tech & Society': 6,
+  'Building with AI': 4, 'Product & Leadership': 5, 'Career': 1,
+  'Tech & Society': 6,
 };
 const hueClass = (topic) => `hue-${TOPIC_HUE[topic] || 2}`;
 
@@ -684,10 +686,13 @@ function hubPage(posts) {
   // in which case it never appears as a card, or it is not in a multi-post
   // series at all, in which case "Part 1 of 1" is noise. The span and its CSS
   // are gone; the band carries the numbering.
-  const card = (p, n) => {
-    const eager = n < 3;
+  // `also` marks a card for a post that is already shown above the grid (in
+  // Latest or the series). It ships hidden and only appears under a topic
+  // filter, so a filtered view lists every post in that topic.
+  const card = (p, n, also = false) => {
+    const eager = n < 3 && !also;
     const date = cardDate(p.published_at);
-    return `            <a class="post-card ${hueClass(topicOf(p))} plausible-event-name=Blog+Card+Click plausible-event-post=${p.slug}" href="/blog/${p.slug}/" data-topic="${topicSlug(topicOf(p))}">
+    return `            <a class="post-card ${hueClass(topicOf(p))} plausible-event-name=Blog+Card+Click plausible-event-post=${p.slug}" href="/blog/${p.slug}/" data-topic="${topicSlug(topicOf(p))}"${also ? ' data-also hidden' : ''}>
                 <img class="post-card__thumb" src="${escAttr(p.cover_image||'')}"${dimAttrs(p.cover_image)} alt=""${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>
                 <div class="post-card__body">
                     <p class="post-eyebrow"><span>${esc(topicOf(p))}</span>${date ? `<time class="post-date" datetime="${isoDate(p.published_at)}">${date}</time>` : ''}</p>
@@ -728,17 +733,38 @@ function hubPage(posts) {
   const leadPosts = soloPosts.slice(0, 3);
   const restPosts = soloPosts.slice(3);
 
-  const seriesBand = [...bySeries.entries()].map(([name, list]) => `
-        <div class="band">
-${bandHead(name, 'Build with me')}
-            <div class="ser-list">
-${list.map((p, i) => `                <a class="ser-row ${hueClass(topicOf(p))} plausible-event-name=Blog+Series+Click plausible-event-part=${i + 1}" href="/blog/${p.slug}/">
+  // Chapters (series_chapter, 2026-12-14): a subhead lands above the first post
+  // of each chapter. Numbering runs straight through the whole series, so the
+  // chapters group the list without restarting it. A series with no chapters
+  // renders exactly as before.
+  const seriesBand = [...bySeries.entries()].map(([name, list]) => {
+    const chapters = [];
+    for (const p of list) {
+      const ch = String(p.series_chapter || '').trim();
+      if (ch && !chapters.includes(ch)) chapters.push(ch);
+    }
+    let lastCh = null;
+    const rows = list.map((p, i) => {
+      const ch = String(p.series_chapter || '').trim();
+      let head = '';
+      if (chapters.length && ch && ch !== lastCh) {
+        head = `                <h3 class="ser-ch"><span>Chapter ${chapters.indexOf(ch) + 1}</span> ${esc(ch)}</h3>\n`;
+        lastCh = ch;
+      }
+      return `${head}                <a class="ser-row ${hueClass(topicOf(p))} plausible-event-name=Blog+Series+Click plausible-event-part=${i + 1}" href="/blog/${p.slug}/">
                     <span class="ser-n">${i + 1}</span>
                     <span class="ser-t">${esc(p.title)}</span>
                     <span class="ser-d">${shortDate(p.published_at)}${i === list.length - 1 ? ' <b>Newest</b>' : ''}</span>
-                </a>`).join('\n')}
+                </a>`;
+    }).join('\n');
+    return `
+        <div class="band">
+${bandHead(name, 'Build with me')}
+            <div class="ser-list">
+${rows}
             </div>
-        </div>`).join('\n');
+        </div>`;
+  }).join('\n');
 
   // Not a promo: the nav already links every section of the site. This is the
   // one thing the nav cannot say, which is that these exist, they are free, and
@@ -763,16 +789,20 @@ ${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card pla
   // posts, so every chip has at least one card behind it. The row ships with
   // `hidden` and blog-nav.js reveals it, so with JS off there is no dead
   // control and every card simply shows.
-  const restTopics = new Map();
-  for (const p of restPosts) {
+  // Counts are over EVERY published post (2026-12-14, Kevin: "All 19"
+  // undercounted his writing). Picking a topic shows every post in it, including
+  // the ones in Latest and the series, via the hidden `data-also` cards; "All"
+  // keeps the grid to the posts not already shown above.
+  const allTopics = new Map();
+  for (const p of posts) {
     const t = topicOf(p);
-    if (t) restTopics.set(t, (restTopics.get(t) || 0) + 1);
+    if (t) allTopics.set(t, (allTopics.get(t) || 0) + 1);
   }
-  const chipTopics = [...restTopics.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+  const chipTopics = [...allTopics.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
   const chips = chipTopics.length > 1 ? `            <div class="topic-chips" role="group" aria-label="Filter by topic" hidden>
                 <div class="topic-chips-in">
-                    <button type="button" class="chip" data-topic="" aria-pressed="true">All <span class="chip-n">${restPosts.length}</span></button>
-${chipTopics.map((t) => `                    <button type="button" class="chip ${hueClass(t)}" data-topic="${topicSlug(t)}" aria-pressed="false">${esc(t)} <span class="chip-n">${restTopics.get(t)}</span></button>`).join('\n')}
+                    <button type="button" class="chip" data-topic="" aria-pressed="true">All <span class="chip-n">${posts.length}</span></button>
+${chipTopics.map((t) => `                    <button type="button" class="chip ${hueClass(t)}" data-topic="${topicSlug(t)}" aria-pressed="false">${esc(t)} <span class="chip-n">${allTopics.get(t)}</span></button>`).join('\n')}
                 </div>
             </div>
             <p class="vh" id="topic-status" role="status" aria-live="polite"></p>
@@ -790,7 +820,7 @@ ${leadPosts.map((p, i) => card(p, i)).join('\n\n')}
     restPosts.length ? `        <div class="band band-more">
 ${bandHead('More writing')}
 ${chips}            <div class="post-list">
-${restPosts.map((p, i) => card(p, i + leadPosts.length)).join('\n\n')}
+${(() => { const rest = new Set(restPosts); let n = leadPosts.length; return posts.map((p) => card(p, rest.has(p) ? n++ : n, !rest.has(p))).join('\n\n'); })()}
             </div>
         </div>` : '',
   ].filter(Boolean).join('\n\n');

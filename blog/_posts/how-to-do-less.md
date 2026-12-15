@@ -4,8 +4,8 @@ slug: how-to-do-less
 status: published
 published_at: 2026-08-02
 updated_at: ''
-topic: ''
-topic_new: Work & Life
+topic: Career
+topic_new: ''
 series: ''
 series_order: null
 tags:

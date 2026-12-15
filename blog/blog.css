@@ -973,9 +973,20 @@ figcaption {
   font-weight: 700; color: var(--text-muted); white-space: nowrap;
 }
 .ser-d b { color: var(--topic, var(--c4-text)); }
+/* Chapter subheads inside the series list (2026-12-14). Same mono label voice
+   as the dates, on a faint tint so a chapter reads as a divider, not a row. */
+.ser-ch {
+  margin: 0; padding: .7rem 1.4rem; border-top: 1px solid var(--border);
+  background: var(--tint-soft);
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+  font-weight: 700; color: var(--text-secondary);
+}
+.ser-ch:first-child { border-top: 0; }
+.ser-ch span { color: var(--text-muted); margin-right: .5em; }
 @media (max-width: 640px) {
   .ser-row { grid-template-columns: 2rem 1fr; row-gap: .35rem; }
   .ser-d { grid-column: 2; }
+  .ser-ch { padding: .65rem 1.4rem; }
 }
 
 /* ---- the takeaways, as small cards --------------------------------------

@@ -4,7 +4,7 @@ slug: product-management-is-dead
 status: published
 published_at: 2026-07-23
 updated_at: ''
-topic: Product
+topic: Product & Leadership
 series: ''
 series_order: null
 tags:
