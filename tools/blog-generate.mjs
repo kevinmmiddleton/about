@@ -682,9 +682,9 @@ function hubPage(posts) {
   // One card renderer, used by every band. `n` is the card's position across
   // the whole page, not within its band: it drives eager loading, and the LCP
   // candidate is always in the first band regardless of which band it is in.
-  // No part marker here. A post is either a member of a rendered series band,
-  // in which case it never appears as a card, or it is not in a multi-post
-  // series at all, in which case "Part 1 of 1" is noise. The span and its CSS
+  // No part marker here. A series post shows as a card only in Latest (or a
+  // filtered grid), where its topic is the useful label; outside a multi-post
+  // series "Part 1 of 1" is noise. The span and its CSS
   // are gone; the band carries the numbering.
   // `also` marks a card for a post that is already shown above the grid (in
   // Latest or the series). It ships hidden and only appears under a topic
@@ -729,9 +729,12 @@ function hubPage(posts) {
   }
   const banded = new Set([...bySeries.values()].flat());
 
-  const soloPosts = posts.filter((p) => !banded.has(p));
-  const leadPosts = soloPosts.slice(0, 3);
-  const restPosts = soloPosts.slice(3);
+  // Latest is always the three newest published posts, series or not
+  // (Kevin, tg:22323): a series post can sit in Latest and in its series list.
+  // The More writing grid (under "All") skips anything already shown above.
+  const leadPosts = posts.slice(0, 3);
+  const leadSet = new Set(leadPosts);
+  const restPosts = posts.filter((p) => !banded.has(p) && !leadSet.has(p));
 
   // Chapters (series_chapter, 2026-12-14): a subhead lands above the first post
   // of each chapter. Numbering runs straight through the whole series, so the
