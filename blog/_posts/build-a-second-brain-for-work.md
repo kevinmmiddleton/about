@@ -7,8 +7,7 @@ updated_at: ''
 topic: Building with AI
 topic_new: ''
 series: Building my AI assistant
-series_order: 9
-series_chapter: Everything else
+series_order: 4
 tags:
   - AI
   - Productivity

@@ -7,8 +7,7 @@ updated_at: ''
 topic: Building with AI
 topic_new: ''
 series: Building my AI assistant
-series_order: 10
-series_chapter: Everything else
+series_order: 5
 tags:
   - AI
   - Agents

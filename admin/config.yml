@@ -68,7 +68,6 @@ collections:
       - { name: topic_new, label: New topic, widget: string, required: false, hint: "Only for a topic that is not in the list above. Whatever you type here wins over the dropdown. Tell Claude and it gets added to the list so it is one click next time." }
       - { name: series, label: Series, widget: string, required: false }
       - { name: series_order, label: Series order, widget: number, value_type: int, required: false }
-      - { name: series_chapter, label: Series chapter, widget: string, required: false, hint: "Optional. Groups posts under a subhead in the series list on /blog/, e.g. Job search or Everything else. Posts in the same chapter sit together, ordered by Series order." }
       - { name: tags, label: Tags, widget: list, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: sort_order, label: Sort order, widget: number, value_type: int, required: false }

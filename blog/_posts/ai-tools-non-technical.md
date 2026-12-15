@@ -5,9 +5,8 @@ status: published
 published_at: 2026-03-20
 updated_at: 2026-06-06
 topic: Building with AI
-series: Building my AI assistant
+series: Building a job search agent
 series_order: 3
-series_chapter: Job search
 tags:
   - AI Tools
   - Product Management

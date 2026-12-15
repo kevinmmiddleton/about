@@ -7,8 +7,7 @@ updated_at: ''
 topic: Tech & Society
 topic_new: ''
 series: Building my AI assistant
-series_order: 8
-series_chapter: Everything else
+series_order: 3
 tags:
   - AI
   - Privacy

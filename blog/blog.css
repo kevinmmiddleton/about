@@ -973,20 +973,9 @@ figcaption {
   font-weight: 700; color: var(--text-muted); white-space: nowrap;
 }
 .ser-d b { color: var(--topic, var(--c4-text)); }
-/* Chapter subheads inside the series list (2026-12-14). Same mono label voice
-   as the dates, on a faint tint so a chapter reads as a divider, not a row. */
-.ser-ch {
-  margin: 0; padding: .7rem 1.4rem; border-top: 1px solid var(--border);
-  background: var(--tint-soft);
-  font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
-  font-weight: 700; color: var(--text-secondary);
-}
-.ser-ch:first-child { border-top: 0; }
-.ser-ch span { color: var(--text-muted); margin-right: .5em; }
 @media (max-width: 640px) {
   .ser-row { grid-template-columns: 2rem 1fr; row-gap: .35rem; }
   .ser-d { grid-column: 2; }
-  .ser-ch { padding: .65rem 1.4rem; }
 }
 
 /* ---- the takeaways, as small cards --------------------------------------
@@ -1025,10 +1014,17 @@ figcaption {
   display: block; font-family: var(--mono); font-size: .56rem; letter-spacing: .1em;
   text-transform: uppercase; font-weight: 700; color: var(--c3-text); margin-top: auto; padding-top: .6rem;
 }
-/* On a phone the three stack, so the art strip gets shorter and crops from the
-   bottom (the cover's pill row goes, the wordmark stays). */
-@media (max-width: 640px) { .take-art { aspect-ratio: 3.2 / 1; } }
 @media (prefers-reduced-motion: reduce) { .take-card { transition: none; } .take-card:hover { transform: none; } }
+/* Compact strip (2026-12-14, Kevin: "those look slick"). Same cards, laid out
+   as a row: square art on the left, name, the description's first sentence and
+   the GitHub tag on the right. Stacks under 760px. */
+.take { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.take-card { flex-direction: row; align-items: stretch; }
+.take-art { aspect-ratio: 1 / 1; width: 76px; flex: none; border-bottom: 0; border-right: 1px solid var(--border); }
+.take-body { padding: .8rem 1rem; justify-content: center; }
+.take-t { margin-bottom: .15rem; }
+.take-x { font-size: .84rem; line-height: 1.4; }
+@media (max-width: 760px) { .take { grid-template-columns: 1fr; gap: 10px; } }
 
 /* ---- card dates ----------------------------------------------------------
    Same mono line as the topic, pushed right and muted so the topic still

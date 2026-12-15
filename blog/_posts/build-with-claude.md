@@ -6,8 +6,7 @@ published_at: 2026-04-14
 updated_at: ''
 topic: Building with AI
 series: Building my AI assistant
-series_order: 7
-series_chapter: Everything else
+series_order: 2
 tags:
   - AI
   - Open Source

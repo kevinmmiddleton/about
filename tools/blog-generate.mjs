@@ -319,6 +319,10 @@ const TAKEAWAYS = [
    { src: '/blog/images/personal-site-mark.svg', cls: 'take-art--site' }],
 ];
 
+// The compact tool cards show only the first sentence of each description
+// (Kevin, tg:22329). The full text stays above as the source of truth.
+const firstSentence = (t) => (String(t).match(/^.*?[.!?](?=\s|$)/) || [String(t)])[0];
+
 const SHORT_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function shortDate(iso) {
   if (!iso) return '';
@@ -736,38 +740,31 @@ function hubPage(posts) {
   const leadSet = new Set(leadPosts);
   const restPosts = posts.filter((p) => !banded.has(p) && !leadSet.has(p));
 
-  // Chapters (series_chapter, 2026-12-14): a subhead lands above the first post
-  // of each chapter. Numbering runs straight through the whole series, so the
-  // chapters group the list without restarting it. A series with no chapters
-  // renders exactly as before.
-  const seriesBand = [...bySeries.entries()].map(([name, list]) => {
-    const chapters = [];
-    for (const p of list) {
-      const ch = String(p.series_chapter || '').trim();
-      if (ch && !chapters.includes(ch)) chapters.push(ch);
-    }
-    let lastCh = null;
-    const rows = list.map((p, i) => {
-      const ch = String(p.series_chapter || '').trim();
-      let head = '';
-      if (chapters.length && ch && ch !== lastCh) {
-        head = `                <h3 class="ser-ch"><span>Chapter ${chapters.indexOf(ch) + 1}</span> ${esc(ch)}</h3>\n`;
-        lastCh = ch;
-      }
-      return `${head}                <a class="ser-row ${hueClass(topicOf(p))} plausible-event-name=Blog+Series+Click plausible-event-part=${i + 1}" href="/blog/${p.slug}/">
+  // Two series since 2026-12-14 (Kevin, tg:22323/22329). Each renders as its
+  // own numbered band. Bands are ordered by their newest post, so the live
+  // series sits first and the finished one below the tools. The header is the
+  // series name; SERIES_ASIDE sets the right-hand note (Kevin, tg:22341).
+  const SERIES_ASIDE = {
+    'Building a job search agent': 'Where it started',
+  };
+  const newestOf = (list) => list.map((p) => isoDate(p.published_at)).sort().pop() || '';
+  const seriesBands = [...bySeries.entries()]
+    .sort((a, b) => newestOf(b[1]).localeCompare(newestOf(a[1])))
+    .map(([name, list], k) => {
+      const aside = SERIES_ASIDE[name] || 'Build with me';
+      const live = k === 0;
+      return `
+        <div class="band">
+${bandHead(name, aside)}
+            <div class="ser-list">
+${list.map((p, i) => `                <a class="ser-row ${hueClass(topicOf(p))} plausible-event-name=Blog+Series+Click plausible-event-part=${i + 1}" href="/blog/${p.slug}/">
                     <span class="ser-n">${i + 1}</span>
                     <span class="ser-t">${esc(p.title)}</span>
-                    <span class="ser-d">${shortDate(p.published_at)}${i === list.length - 1 ? ' <b>Newest</b>' : ''}</span>
-                </a>`;
-    }).join('\n');
-    return `
-        <div class="band">
-${bandHead(name, 'Build with me')}
-            <div class="ser-list">
-${rows}
+                    <span class="ser-d">${shortDate(p.published_at)}${live && i === list.length - 1 ? ' <b>Newest</b>' : ''}</span>
+                </a>`).join('\n')}
             </div>
         </div>`;
-  }).join('\n');
+    });
 
   // Not a promo: the nav already links every section of the site. This is the
   // one thing the nav cannot say, which is that these exist, they are free, and
@@ -781,7 +778,7 @@ ${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card pla
                     <span class="take-art${art.cls ? ' ' + art.cls : ''}"><img src="${art.src}"${dimAttrs(art.src)} alt="" loading="lazy" decoding="async"></span>
                     <span class="take-body">
                         <span class="take-t">${esc(t)}</span>
-                        <span class="take-x">${esc(x)}</span>
+                        <span class="take-x">${esc(firstSentence(x))}</span>
                         <span class="take-k">GitHub<span class="vh"> (opens in a new tab)</span></span>
                     </span>
                 </a>`).join('\n')}
@@ -818,8 +815,9 @@ ${bandHead('Latest')}
 ${leadPosts.map((p, i) => card(p, i)).join('\n\n')}
             </div>
         </div>`,
-    seriesBand,
+    seriesBands[0] || '',
     takeBand,
+    ...seriesBands.slice(1),
     restPosts.length ? `        <div class="band band-more">
 ${bandHead('More writing')}
 ${chips}            <div class="post-list">
