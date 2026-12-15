@@ -735,7 +735,7 @@ function hubPage(posts) {
 
   // Latest is always the three newest published posts, series or not
   // (Kevin, tg:22323): a series post can sit in Latest and in its series list.
-  // The More writing grid (under "All") skips anything already shown above.
+  // The More writing grid (under the default "More" chip) skips anything already shown above.
   const leadPosts = posts.slice(0, 3);
   const leadSet = new Set(leadPosts);
   const restPosts = posts.filter((p) => !banded.has(p) && !leadSet.has(p));
@@ -789,10 +789,11 @@ ${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card pla
   // posts, so every chip has at least one card behind it. The row ships with
   // `hidden` and blog-nav.js reveals it, so with JS off there is no dead
   // control and every card simply shows.
-  // Counts are over EVERY published post (2026-12-14, Kevin: "All 19"
-  // undercounted his writing). Picking a topic shows every post in it, including
-  // the ones in Latest and the series, via the hidden `data-also` cards; "All"
-  // keeps the grid to the posts not already shown above.
+  // Topic counts are over EVERY published post: picking a topic shows every
+  // post in it, including the ones in Latest and the series, via the hidden
+  // `data-also` cards. The default chip is "More" and counts exactly the cards
+  // the default grid shows, i.e. the posts not already shown above (Kevin,
+  // tg:22350: "All 19" undercounted, "All 27" overpromised).
   const allTopics = new Map();
   for (const p of posts) {
     const t = topicOf(p);
@@ -801,7 +802,7 @@ ${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card pla
   const chipTopics = [...allTopics.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
   const chips = chipTopics.length > 1 ? `            <div class="topic-chips" role="group" aria-label="Filter by topic" hidden>
                 <div class="topic-chips-in">
-                    <button type="button" class="chip" data-topic="" aria-pressed="true">All <span class="chip-n">${posts.length}</span></button>
+                    <button type="button" class="chip" data-topic="" aria-pressed="true">More <span class="chip-n">${restPosts.length}</span></button>
 ${chipTopics.map((t) => `                    <button type="button" class="chip ${hueClass(t)}" data-topic="${topicSlug(t)}" aria-pressed="false">${esc(t)} <span class="chip-n">${allTopics.get(t)}</span></button>`).join('\n')}
                 </div>
             </div>

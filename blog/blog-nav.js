@@ -170,7 +170,7 @@
 
 // Topic chips on the index (2026-10-29). The chip row ships `hidden`, so with
 // JS off it never shows and every card stays visible. Selection is mirrored
-// into a bare #topic-<slug> hash so a filtered view can be linked; "All"
+// into a bare #topic-<slug> hash so a filtered view can be linked; "More"
 // clears it. replaceState, so chip clicks do not pile up in history.
 (function () {
   var row = document.querySelector('.topic-chips');
@@ -186,7 +186,7 @@
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c === match ? 'true' : 'false'); });
     var shown = 0;
     // data-also cards are posts already shown in Latest or the series. Under
-    // "All" they stay hidden (no repeats); under a topic they join the grid,
+    // the default "More" chip they stay hidden (no repeats); under a topic they join the grid,
     // so the chip count and the filtered grid agree.
     cards.forEach(function (card) {
       var also = card.hasAttribute('data-also');
