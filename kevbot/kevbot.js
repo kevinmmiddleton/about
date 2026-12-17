@@ -924,7 +924,7 @@ return { create: function(host, opts){ return Orb(host, opts); } };
       const lower = text.toLowerCase();
       const categories = [
         { topic: 'contact',    keywords: ['hire', 'hiring', 'contact', 'email', 'calendly', 'reach out', 'get in touch', 'talk to', 'opportunity', 'opportunities'] },
-        { topic: 'projects',   keywords: ['quietfeed', 'visionbort', 'kevinos', 'kevbot', 'side project', 'build with claude'] },
+        { topic: 'projects',   keywords: ['quietfeed', 'kevinos', 'kevbot', 'side project', 'build with claude'] },
         { topic: 'experience', keywords: ['experience', 'background', 'career', 'company', 'companies', 'role', 'roles', 'job', 'worked', 'gridstrong', 'grid strong', 'hvac', 'lever', 'sendoso', 'rocket lawyer', 'oracle', 'hurd'] },
         { topic: 'skills',     keywords: ['skill', 'tools', 'technical', 'sql', 'figma', 'jira', 'mixpanel', 'amplitude', 'fullstory', 'api', 'system design', 'integration', 'a/b'] },
         { topic: 'personal',   keywords: ['cat', 'cats', 'cook', 'cooking', 'recipe', 'recipes', 'virginia tech', 'hobby', 'hobbies', 'nyc', 'new york'] },
