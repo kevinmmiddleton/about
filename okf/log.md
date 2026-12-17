@@ -2,6 +2,11 @@
 
 Chronological record of changes to this bundle, newest first.
 
+## 2026-12-16: Visionbort app delisted
+
+- `projects.md`: Visionbort (the vision board app) section removed. The app
+  stays reachable at /visionbort/; Visionbort LLC in `company.md` is unchanged.
+
 ## 2026-12-07: Visionbort LLC and QuietFeed identity
 
 - `company.md`: new. Visionbort LLC, Kevin's company, with QuietFeed as its app

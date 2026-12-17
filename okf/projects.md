@@ -49,10 +49,6 @@ https://github.com/kevinmmiddleton/personal-site
 A step-by-step guide for non-technical people to build apps from their phone with Claude Code and Telegram.
 https://github.com/kevinmmiddleton/build-with-claude
 
-## Visionbort
-A vision board app for setting and tracking goals.
-https://middleton.io/visionbort/
-
 ## KevBot
 An AI assistant widget on middleton.io that answers questions about Kevin's background and work.
 https://middleton.io

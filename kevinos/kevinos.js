@@ -6187,7 +6187,7 @@ window.addEventListener('pagehide', () => { try { audio.pause(); } catch (e) {} 
 
     const FS = {
         '~': { dirs: ['work', 'writing', 'about'], files: ['resume.pdf', 'values.txt', 'contact.md'] },
-        '~/work': { dirs: [], files: ['quietfeed', 'visionbort', 'officehours', 'kevinos', 'job-search-agent', 'build-with-claude'] },
+        '~/work': { dirs: [], files: ['quietfeed', 'officehours', 'kevinos', 'job-search-agent', 'build-with-claude'] },
         '~/writing': { dirs: [], files: ['its-almost-always-the-resume', 'curiosity-makes-or-breaks', 'applying-for-jobs-is-like-stand-up-comedy', 'everyone-can-build-now'] },
         '~/about': { dirs: [], files: ['experience', 'strengths', 'skills', 'outcomes', 'recommendations'] }
     };
@@ -6266,7 +6266,6 @@ window.addEventListener('pagehide', () => { try { audio.pause(); } catch (e) {} 
                 values: 'start with understanding · give grace, get grace\ncollaboration wins · keep it human\nstructure without rigidity · make it simple',
                 contact: '<a href="mailto:kevin@middleton.io">kevin@middleton.io</a>\n<a href="https://linkedin.com/in/kevinmiddleton" target="_blank" rel="noopener">linkedin.com/in/kevinmiddleton</a>\n<a href="https://github.com/kevinmmiddleton" target="_blank" rel="noopener">github.com/kevinmmiddleton</a>',
                 quietfeed: '<span class="a">QuietFeed</span> — RSS reader that respects your attention.\n<a href="https://quietfeed.com" target="_blank" rel="noopener">quietfeed.com →</a>',
-                visionbort: '<span class="a">Visionbort</span> — vision boards with intentions.\n<a href="/visionbort/">open →</a>',
                 officehours: '<span class="a">Office Hours</span> — free product coaching, all week.\n<a href="/officehours/">book →</a>',
                 kevinos: '<span class="a">KevinOS</span> — this portfolio, as a retro operating system.\n<span class="d">You are, in a sense, already inside it.</span>',
                 experience: experience(),
