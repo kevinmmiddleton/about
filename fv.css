@@ -3458,7 +3458,7 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 .fv .vm-track{display:flex;width:max-content;white-space:nowrap;will-change:transform;backface-visibility:hidden;
   animation:vmslide 46s linear infinite;font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.03em}
 .fv .vm-track>*{margin-right:1.6rem}
-.fv .vm-track.vm-off{animation-play-state:paused}
+.fv .vm-track.vm-off,.fv .vm-track.vm-scroll{animation-play-state:paused}
 .fv .vm-track em{font-style:normal}
 .fv .vm-track i{font-style:normal;align-self:center;font-size:.6em}
 @keyframes vmslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
