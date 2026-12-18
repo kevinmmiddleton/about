@@ -1171,7 +1171,12 @@ function disableDesk(){
     c.classList.remove("held","gliding");});
 }
 window.addEventListener("resize",function(){if(deskOn&&!anyMoved)deskLayout();});
-if(tidyBtn)tidyBtn.addEventListener("click",deskLayout);
+// Tidy also turns every card back to its front (Kevin, 2026-12-17); resize
+// re-lays out without touching which side is showing.
+if(tidyBtn)tidyBtn.addEventListener("click",function(){
+  all.forEach(function(c){c.classList.remove("flipped");c.setAttribute("aria-expanded","false");});
+  deskLayout();
+});
 document.querySelectorAll(".bf[data-f]").forEach(function(p){
   p.addEventListener("click",function(){setTimeout(deskLayout,0);});
 });
