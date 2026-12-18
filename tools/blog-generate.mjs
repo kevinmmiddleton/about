@@ -997,6 +997,9 @@ ${items}
 function updateWriting(posts) {
   const f = resolve(ROOT, 'index.htm');
   let html = readFileSync(f, 'utf8');
+  // The Writing card left the homepage deck on 2026-12-17 (the deck now mirrors
+  // visionbort.com). No markers means nothing to refresh, not an error.
+  if (!html.includes('<!-- WRITING:START -->')) return false;
   const featured = posts.filter(p => p.featured);
   const rest = posts.filter(p => !p.featured);
   const picks = featured.concat(rest).slice(0, 8);
