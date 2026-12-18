@@ -153,7 +153,7 @@
 </head>
 <body>
 
-<link rel="stylesheet" href="/fv.css?v=cabf360d">
+<link rel="stylesheet" href="/fv.css?v=425f0cd1">
 
 <div class="fv">
 
@@ -1173,6 +1173,12 @@ function disableDesk(){
 window.addEventListener("resize",function(){if(deskOn&&!anyMoved)deskLayout();});
 // Tidy also turns every card back to its front (Kevin, 2026-12-17); resize
 // re-lays out without touching which side is showing.
+/* Values marquee: pause while off screen so it costs nothing elsewhere. */
+(function(){var t=document.querySelector(".vm-track");
+  if(!t||!("IntersectionObserver" in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    t.classList.toggle("vm-off",!e.isIntersecting);});},{rootMargin:"100px 0px"}).observe(t.parentNode);
+})();
 if(tidyBtn)tidyBtn.addEventListener("click",function(){
   all.forEach(function(c){c.classList.remove("flipped");c.setAttribute("aria-expanded","false");});
   deskLayout();
