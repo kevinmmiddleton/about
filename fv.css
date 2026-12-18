@@ -3448,12 +3448,20 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 
 /* ---- Values band (full-bleed ink break) ---- */
 .fv #values .vband{background:var(--invert);color:var(--on-invert)}
-.fv .vband-marquee{overflow:hidden;border-bottom:1px solid var(--vb-line);padding:1.1rem 0}
-.fv .vm-track{display:flex;gap:1.6rem;width:max-content;white-space:nowrap;
+/* Marquee runs on its own compositor layer (will-change + 3D keyframes) and
+   its box is paint-contained, so scrolling the page (and the blurred sticky
+   nav passing over it) never forces a repaint of the 3,000px text strip.
+   Spacing is a per-item margin instead of flex gap: with gap, -50% fell
+   0.8rem short of one copy and the loop jumped each cycle. The strip pauses
+   while off screen (script: .vm-off). */
+.fv .vband-marquee{overflow:hidden;border-bottom:1px solid var(--vb-line);padding:1.1rem 0;contain:paint}
+.fv .vm-track{display:flex;width:max-content;white-space:nowrap;will-change:transform;backface-visibility:hidden;
   animation:vmslide 46s linear infinite;font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.03em}
+.fv .vm-track>*{margin-right:1.6rem}
+.fv .vm-track.vm-off{animation-play-state:paused}
 .fv .vm-track em{font-style:normal}
 .fv .vm-track i{font-style:normal;align-self:center;font-size:.6em}
-@keyframes vmslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes vmslide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .fv .vband-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .fv .vb{padding:1.5rem clamp(1rem,3vw,2.2rem) 1.7rem;border-left:1px solid var(--vb-line)}
 .fv .vb:first-child{border-left:0}
