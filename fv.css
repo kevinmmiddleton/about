@@ -3649,3 +3649,16 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 @media (max-width:768px){
   .nav,.fv .nav,body.p-case .cs-bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* ---- Building: Visionbort sticker (all projects live at visionbort.com) ---- */
+.fv .vb-sticker{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;width:max-content;max-width:100%;
+  margin:0 0 0 auto;text-decoration:none;color:var(--ink);transform:rotate(-3deg);transform-origin:80% 50%;
+  transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.fv .vb-sticker img{display:block;width:min(340px,78vw);height:auto;filter:drop-shadow(0 6px 10px rgba(22,19,31,.18))}
+.fv .vb-tag{font-size:.9rem;font-weight:600;background:#FFF8EF;color:#16131F;padding:.3rem .7rem;
+  box-shadow:0 2px 6px rgba(22,19,31,.15);transform:rotate(2deg);margin-right:1.2rem}
+.fv .vb-sticker:hover,.fv .vb-sticker:focus-visible{transform:rotate(1deg) scale(1.04)}
+.fv .vb-sticker:hover .vb-tag{text-decoration:underline}
+.fv .vb-wrap{padding-top:0;padding-bottom:0;margin-top:-1rem}
+@media(max-width:560px){.fv .vb-sticker{margin:0 auto;align-items:center}.fv .vb-tag{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.fv .vb-sticker{transition:none}}
