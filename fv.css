@@ -3547,6 +3547,32 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 .fv .pcard .pc-go:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .fv .pcard .pc-go:active{transform:translateY(0);box-shadow:none}
 .fv .pcard .pc-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Mobile backs fill the card (Kevin 2026-12-20, tg:23635): bigger type, and
+   the extra links become full-width 44px rows instead of small text. */
+@media(max-width:860px){
+  .fv .pcard .pc-back{padding:1rem 1rem .95rem;gap:.6rem}
+  .fv .pcard .pc-bt{font-size:1.3rem;line-height:1.15}
+  .fv .pcard .pc-desc{font-size:.9rem;line-height:1.45;color:var(--ink)}
+  .fv .pcard .pc-posts{gap:0;flex:0 1 auto;margin-top:.15rem}
+  .fv .pcard .pc-posts a,.fv .pcard .pc-posts a:first-child{min-height:44px;align-items:center;padding:0;font-size:.9rem;
+    border-top:1px solid var(--rule)}
+  .fv .pcard .pc-posts a:last-child{border-bottom:1px solid var(--rule)}
+  .fv .pcard .pc-posts i{margin-top:0}
+  .fv .pcard .pc-spec{font-size:.72rem;gap:1.6rem}
+  .fv .pcard .pc-spec b{font-size:.6rem}
+  .fv .pcard .pc-go{min-height:46px;font-size:.7rem}
+}
+/* smaller phones get a smaller card, so the type steps down with it */
+@media(max-width:380px){
+  .fv .pcard .pc-back{padding:.85rem .85rem .8rem;gap:.45rem}
+  .fv .pcard .pc-bt{font-size:1.1rem}
+  .fv .pcard .pc-desc{font-size:.78rem;line-height:1.4}
+  .fv .pcard .pc-posts a,.fv .pcard .pc-posts a:first-child{font-size:.8rem}
+  .fv .pcard .pc-spec{font-size:.62rem}
+  .fv .pcard .pc-go{min-height:44px;font-size:.64rem}
+}
+/* the very narrowest phones drop the Shipped/Stack line so every link fits */
+@media(max-width:350px){.fv .pcard .pc-spec{display:none}.fv .pcard .pc-go{margin-top:auto}}
 /* idle float: alive means touchable. `translate` only, staggered, paused
    while held, absent under reduced motion. */
 @keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
