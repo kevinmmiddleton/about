@@ -3433,8 +3433,9 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 .fv .pc-spec{display:flex;gap:1.2rem;padding:0 .9rem .65rem;font-family:var(--mono);font-size:.6rem}
 .fv .pc-spec b{display:block;font-size:.53rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .fv .pc-spec span span{color:var(--ink2)}
+.fv .pc-go:not([class*=" b-"]){background:var(--invert);color:var(--on-invert)}
 .fv .pc-go{display:flex;justify-content:space-between;align-items:center;padding:.5rem .9rem;
-  background:var(--invert);color:var(--on-invert);font-family:var(--mono);font-size:.61rem;
+  font-family:var(--mono);font-size:.61rem;
   font-weight:700;letter-spacing:.1em;text-transform:uppercase;min-height:24px}
 .fv .pc-go::after{content:"\2192"}
 /* list-flavored cards (Writing, Claude plugins) keep their .posts lists */
@@ -3538,6 +3539,40 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 .fv .pcard .pc-posts i{flex:0 0 .38rem;height:.38rem;margin-top:.28rem;border-radius:50%;background:var(--rule-strong)}
 .fv .pcard .pc-spec{padding:0;margin-top:auto}
 .fv .pcard .pc-go{margin:0 -.9rem -.85rem;padding:.5rem .9rem;text-decoration:none}
+/* CTA button (Kevin 2026-12-20, tg:23631/23634): the back's link is a real
+   button in the card's own color (its b-* surface class sets both background
+   and text). Tapping anywhere else still flips. */
+.fv .pcard .pc-go{margin:.15rem 0 0;min-height:44px;box-sizing:border-box;padding:.55rem 1rem;
+  border-radius:var(--radius-full);font-size:.66rem;transition:transform .12s ease,box-shadow .12s ease}
+.fv .pcard .pc-go:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.fv .pcard .pc-go:active{transform:translateY(0);box-shadow:none}
+.fv .pcard .pc-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Mobile backs fill the card (Kevin 2026-12-20, tg:23635): bigger type, and
+   the extra links become full-width 44px rows instead of small text. */
+@media(max-width:860px){
+  .fv .pcard .pc-back{padding:1rem 1rem .95rem;gap:.6rem}
+  .fv .pcard .pc-bt{font-size:1.3rem;line-height:1.15}
+  .fv .pcard .pc-desc{font-size:.9rem;line-height:1.45;color:var(--ink)}
+  .fv .pcard .pc-posts{gap:0;flex:0 1 auto;margin-top:.15rem}
+  .fv .pcard .pc-posts a,.fv .pcard .pc-posts a:first-child{min-height:44px;align-items:center;padding:0;font-size:.9rem;
+    border-top:1px solid var(--rule)}
+  .fv .pcard .pc-posts a:last-child{border-bottom:1px solid var(--rule)}
+  .fv .pcard .pc-posts i{margin-top:0}
+  .fv .pcard .pc-spec{font-size:.72rem;gap:1.6rem}
+  .fv .pcard .pc-spec b{font-size:.6rem}
+  .fv .pcard .pc-go{min-height:46px;font-size:.7rem}
+}
+/* smaller phones get a smaller card, so the type steps down with it */
+@media(max-width:380px){
+  .fv .pcard .pc-back{padding:.85rem .85rem .8rem;gap:.45rem}
+  .fv .pcard .pc-bt{font-size:1.1rem}
+  .fv .pcard .pc-desc{font-size:.78rem;line-height:1.4}
+  .fv .pcard .pc-posts a,.fv .pcard .pc-posts a:first-child{font-size:.8rem}
+  .fv .pcard .pc-spec{font-size:.62rem}
+  .fv .pcard .pc-go{min-height:44px;font-size:.64rem}
+}
+/* the very narrowest phones drop the Shipped/Stack line so every link fits */
+@media(max-width:350px){.fv .pcard .pc-spec{display:none}.fv .pcard .pc-go{margin-top:auto}}
 /* idle float: alive means touchable. `translate` only, staggered, paused
    while held, absent under reduced motion. */
 @keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
