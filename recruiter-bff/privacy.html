@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Recruiter BFF | Kevin Middleton</title>
-<meta name="description" content="What Recruiter BFF reads, where your job search files live, and what goes online. Short version: no server, no tracking, plain files you own.">
+<meta name="description" content="What Recruiter BFF reads, where your job search files live, and what goes online. Short version: plain files you own, no tracking, and one small lookup service that sees only the job links you ask about.">
 <meta name="author" content="Kevin Middleton">
 <link rel="canonical" href="https://middleton.io/recruiter-bff/privacy.html">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -43,9 +43,9 @@
   <div class="wrap">
     <div class="sec-h"><h1 id="privacy-h">Privacy</h1><span class="k">Recruiter BFF</span></div>
     <div class="prose">
-      <p class="eff">Effective November 29, 2026. Updated December 21, 2026: named the publisher, Visionbort LLC, and added how long anything is kept.</p>
+      <p class="eff">Effective November 29, 2026. Updated December 21, 2026: named the publisher, Visionbort LLC, added the job lookup service, what it receives, and how long anything is kept, and linked the terms.</p>
 
-      <p><strong>The short version.</strong> Recruiter BFF has no server and collects nothing. Your job search lives in plain files in a folder you pick. I never see them, and the plugin sends nothing to me or anyone else.</p>
+      <p><strong>The short version.</strong> Recruiter BFF keeps your job search in plain files in a folder you pick. I never see them. It has one small lookup service that reads public job postings. That service receives only the link or company name you ask about, never your resume or notes, and keeps no record of them.</p>
 
       <h3>What it reads</h3>
       <ul>
@@ -62,11 +62,21 @@
       <h3>What goes online, and only when you ask</h3>
       <ul>
         <li><strong>Job searches on LinkedIn</strong> run in a browser you are already signed in to (the Claude app's built-in browser, or your own Chrome through Claude in Chrome). It never gets around a login. Without a browser, you paste the results instead.</li>
-        <li><strong>Companies you watch:</strong> it reads the public job lists that Greenhouse, Lever, and Ashby publish for each company. No sign-in. The request names only the company.</li>
-        <li><strong>A posting link</strong> you share is opened to check that the job is still open.</li>
+        <li><strong>Companies you watch:</strong> it reads the public job lists that Greenhouse, Lever, and Ashby publish for each company, either directly or through the job lookup service below. No sign-in. The request names only the company.</li>
+        <li><strong>A posting link</strong> you share is read to get the posting's details and check that the job is still open, either through the job lookup service below or by your assistant opening the page.</li>
         <li><strong>Interview guides</strong> use your assistant's web search to read up on the company.</li>
       </ul>
-      <p>Each of those sites sees a normal visit from your assistant or your browser, under its own privacy policy. Recruiter BFF connects to no other services and adds no connectors. The edition in Claude's plugin directory works the same way: it's the same eight skills, with nothing to run.</p>
+      <p>Each of those sites sees a normal visit from your assistant, your browser, or the job lookup service, under its own privacy policy. Apart from the job lookup service, Recruiter BFF connects to no other services. The edition in Claude's plugin directory is the same eight skills, without the lookup service.</p>
+
+      <h3>The job lookup service</h3>
+      <p>The edition in the ChatGPT and Codex directory includes a small job lookup service that I run on Cloudflare. Your assistant calls it when you share a posting link or ask what a company is hiring for.</p>
+      <ul>
+        <li><strong>What it receives:</strong> the posting link or company name, any keywords you asked it to filter by, and, as with any website, your assistant's or your network's IP address. It never receives your resume, your notes, your tracker, or your name.</li>
+        <li><strong>What it does with them:</strong> it fetches the public posting or job board, and sends back what that page says. Greenhouse, Lever, Ashby, or the employer's site see a request from the service, not from you.</li>
+        <li><strong>What it keeps:</strong> no request logs. It doesn't store the links or company names it's asked about, or IP addresses. To go easy on the job sites, it keeps a copy of each public result for up to an hour, filed under the posting link or company name and keywords, with nothing about who asked. To stop abuse, it counts requests per IP address for one minute, in memory, and then forgets them.</li>
+        <li><strong>Who else is involved:</strong> Cloudflare hosts the service and processes requests under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">its own privacy policy</a>, including its own security logs. No one else receives anything from it.</li>
+        <li><strong>Your choice:</strong> you don't have to use it. Paste the posting text instead, and nothing goes to the service.</li>
+      </ul>
 
       <h3>It never acts for you</h3>
       <p>It never applies to a job, sends a message, or contacts anyone. Your contacts never leave your folder. Reminders and scheduled scans, if you set them up, run in your own Claude or Codex app and read only your files.</p>
@@ -81,10 +91,13 @@
       <p>Recruiter BFF is published by Visionbort LLC, Kevin Middleton's company in New York. "I" and "me" on this page mean Kevin, for Visionbort LLC.</p>
 
       <h3>How long anything is kept</h3>
-      <p>Visionbort LLC keeps nothing, because nothing reaches us. Your job search files stay in your folder for as long as you keep them, and deleting the folder deletes them. If you email us, we keep that email only as long as we need it to answer you.</p>
+      <p>Visionbort LLC keeps no record of you. The job lookup service keeps no request logs, and its copies of public job results expire within an hour. Your job search files stay in your folder for as long as you keep them, and deleting the folder deletes them. If you email us, we keep that email only as long as we need it to answer you.</p>
 
       <h3>Changes</h3>
       <p>If any of this changes, I'll update this page and the date at the top. Every past version is in the <a href="https://github.com/kevinmmiddleton/about/commits/main/recruiter-bff/privacy.html" target="_blank" rel="noopener noreferrer">GitHub history</a>.</p>
+
+      <h3>Terms</h3>
+      <p>The terms for using Recruiter BFF and the job lookup service are on the <a href="terms.html">terms page</a>.</p>
 
       <h3>Questions</h3>
       <p>Email <a class="plausible-event-name=RecruiterBFF+Privacy+Email" href="mailto:kevin@middleton.io">kevin@middleton.io</a>, or <a href="https://github.com/kevinmmiddleton/recruiter-bff/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
@@ -103,6 +116,7 @@
         <a class="k" href="https://github.com/kevinmmiddleton/recruiter-bff" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a>
         <a class="k" href="https://middleton.io/officehours/">Office Hours</a>
         <a class="k" href="https://middleton.io/">middleton.io</a>
+        <a class="k" href="terms.html">Terms</a>
       </nav>
     </div>
     <small>Made by Kevin Middleton. Published by Visionbort LLC. Free and open source under the MIT license.</small>
