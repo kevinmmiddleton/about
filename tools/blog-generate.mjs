@@ -315,7 +315,7 @@ const TAKEAWAYS = [
    'https://github.com/kevinmmiddleton/unpaid-intern', 'Building+UnpaidIntern',
    { src: '/unpaid-intern/images/mark.svg', cls: 'take-art--intern' }],
   ['Personal Site', 'Answer some questions, get a website. Claude interviews you, then builds a site you own.',
-   'https://github.com/kevinmmiddleton/personal-site', 'Building+PersonalSite',
+   '/personal-site/', 'Building+PersonalSite',
    { src: '/blog/images/personal-site-mark.svg', cls: 'take-art--site' }],
 ];
 
@@ -774,12 +774,12 @@ ${list.map((p, i) => `                <a class="ser-row ${hueClass(topicOf(p))} 
         <div class="band">
 ${bandHead('Things you can take', 'Free, on GitHub')}
             <div class="take">
-${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card plausible-event-name=${ev} plausible-event-source=blog" href="${u}" target="_blank" rel="noopener noreferrer">
+${TAKEAWAYS.map(([t, x, u, ev, art]) => `                <a class="take-card plausible-event-name=${ev} plausible-event-source=blog" href="${u}"${u.startsWith('/') ? '' : ' target="_blank" rel="noopener noreferrer"'}>
                     <span class="take-art${art.cls ? ' ' + art.cls : ''}"><img src="${art.src}"${dimAttrs(art.src)} alt="" loading="lazy" decoding="async"></span>
                     <span class="take-body">
                         <span class="take-t">${esc(t)}</span>
                         <span class="take-x">${esc(firstSentence(x))}</span>
-                        <span class="take-k">GitHub<span class="vh"> (opens in a new tab)</span></span>
+                        <span class="take-k">${u.startsWith('/') ? 'middleton.io' + u : 'GitHub<span class="vh"> (opens in a new tab)</span>'}</span>
                     </span>
                 </a>`).join('\n')}
             </div>

@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#FFF8EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16131F" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="personal-site.css?v=c4d4f269">
+<link rel="stylesheet" href="personal-site.css?v=8c0cc83d">
 <!-- The look picker shows real fonts from the plugin's menu: only the letters it needs, so it stays light. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,9 +211,9 @@
   </div>
 </section>
 
-<section class="blk alt" id="shapes" aria-labelledby="shapes-h">
+<section class="blk alt" id="kinds" aria-labelledby="kinds-h">
   <div class="wrap">
-    <div class="sec-h"><h2 id="shapes-h">Shaped around what it&rsquo;s for</h2><span class="k">Claude checks with you first</span></div>
+    <div class="sec-h"><h2 id="kinds-h">Customized to exactly what it&rsquo;s for</h2><span class="k">Claude checks with you first</span></div>
     <ol class="kinds">
       <li><b>Job search</b><span>Your experience, projects, skills, and recommendations, plus an office-hours block if you want one.</span></li>
       <li><b>Freelance or consulting</b><span>&ldquo;How I Can Help,&rdquo; organized by who you work with, with a Book a Call button that shows up more than once.</span></li>
@@ -231,8 +231,8 @@
       <figure class="mock tree">
         <div class="root"><svg class="fold" viewBox="0 0 48 38" aria-hidden="true"><path d="M4.5 8.5a3.5 3.5 0 0 1 3.5-3.5h10l4.5 4.5h17.5a3.5 3.5 0 0 1 3.5 3.5v18.5a3.5 3.5 0 0 1-3.5 3.5h-32a3.5 3.5 0 0 1-3.5-3.5z"/></svg>my-site</div>
         <ul>
-          <li><svg class="fi mint" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>index.html</b><span>Your site. One file.</span></div></li>
-          <li><svg class="fi sky" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>START-HERE.md</b><span>Your guide, written for your situation.</span></div></li>
+          <li><svg class="fi brand" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>index.html</b><span>Your site. One file.</span></div></li>
+          <li><svg class="fi yel" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>START-HERE.md</b><span>Your guide, written for your situation.</span></div></li>
           <li><svg class="fi" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>PRODUCT.md</b><span>What the site is for, who it&rsquo;s for, and how you talk.</span></div></li>
           <li><svg class="fi" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>DESIGN.md</b><span>Your colors, fonts, and rules, so future edits stay on brand.</span></div></li>
           <li><svg class="fi pink" viewBox="0 0 30 38" aria-hidden="true"><path d="M3.5 6a2.5 2.5 0 0 1 2.5-2.5h12.5l8 8v20.5a2.5 2.5 0 0 1-2.5 2.5h-18a2.5 2.5 0 0 1-2.5-2.5z"/></svg><div><b>critique-log.md</b><span>Every design check, and everything you pushed back on.</span></div></li>
@@ -247,8 +247,6 @@
           <li><strong>Checked on your real phone.</strong> Claude tells you exactly what to look for, so you come back with specific fixes.</li>
           <li><strong>Finishing touches, if you want them.</strong> Free analytics, a link preview for when you share your URL, and a browser tab icon.</li>
         </ul>
-        <p class="coffee after">My favorite detail:</p>
-        <p class="lead-in">The link on your resume gets a little <code>?ref=resume</code> tag, so your free analytics show you when a recruiter clicked through from your resume.</p>
       </div>
     </div>
   </div>
@@ -463,7 +461,7 @@ openFromHash(location.hash);
   var says = document.querySelector('.site-says');
   var bar = site.querySelector('.s-bar');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var colors = ['#7FE0B8', '#FFE14D', '#FF8FC1', '#F2B632', '#C9B8F0', '#8CCBFF'];
+  var colors = ['#FFE14D', '#FF8FC1', '#F2B632', '#C9B8F0', '#8CCBFF'];
   var lines = [
     'New colors? Coming right up.',
     'Hey! I was loading.',
