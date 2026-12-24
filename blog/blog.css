@@ -1159,3 +1159,11 @@ figcaption {
 
 .article-body h2.sec { scroll-margin-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .toc, .toc a { transition: none; } }
+
+/* Squircle corners (progressive enhancement, 2026-12-24): same radius, squircle
+   arc instead of a round one. Unsupported browsers skip this and are unchanged.
+   Pills (.chip) and the tiny code/focus radii are left out on purpose. */
+@supports (corner-shape: squircle) {
+  .article-hero, figure img, .prompt-block, .copy-btn, .article-body blockquote,
+  .post-card, .rn, .article-lede, .ser-list, .take-card { corner-shape: squircle; }
+}
