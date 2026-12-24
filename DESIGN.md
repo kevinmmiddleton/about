@@ -192,14 +192,14 @@ chip contexts.
 
 | File | Bytes | Custom props (distinct/declared) | Blocks declaring `--ink` | `prefers-reduced-motion` blocks |
 |---|---|---|---|---|
-| `fv.css` | 224,616 | 144 / 622 | 6 | 18 |
+| `fv.css` | 226,234 | 144 / 622 | 6 | 18 |
 | `kevinos/kevinos.css` | 328,999 | 61 / 293 | 0 | 7 |
-| `blog/blog.css` | 52,684 | 26 / 58 | 0 | 7 |
+| `blog/blog.css` | 53,126 | 26 / 58 | 0 | 7 |
 
 **Stylesheets each surface loads:**
 
-- `homepage` (/index.htm): `inline`, `inline`, `/fv.css?v=9caf6e28`
-- `blog` (/blog/index.html): `/fv.css?v=9caf6e28`, `/blog/blog.css?v=170f3812`, `inline`
+- `homepage` (/index.htm): `inline`, `inline`, `/fv.css?v=64459162`
+- `blog` (/blog/index.html): `/fv.css?v=64459162`, `/blog/blog.css?v=453ceaae`, `inline`
 - `kevinos` (/kevinos/index.html): `https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap`, `/kevinos/kevinos.css?v=814af6a3`, `inline`
 
 <details><summary><strong>blog</strong>: 107 tokens, 47 flip between modes</summary>
@@ -478,6 +478,9 @@ in the generated block.
 `[blog]` `[cases]` Other scopes redefine these. The blog sets `--radius-lg: 1.5rem`
 and `--radius-md: 1rem` on `:root`. `body.p-recipes` uses the house `--r` (pills at 99px) since the 2026-11-01 redesign.
 There is no single site-wide radius ramp.
+`[all]` Where supported, rounded cards, buttons and images also get `corner-shape: squircle`
+(an `@supports` block at the end of `fv.css` and `blog/blog.css`); the radius stays the same.
+Pills, circles and 2-5px radii stay round. Add new rounded surfaces to that list.
 
 ---
 

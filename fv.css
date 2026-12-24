@@ -3705,3 +3705,25 @@ body.p-case .cs-end .back-link{display:inline-flex;align-items:center;min-height
 .fv .vb-wrap{padding-top:0;padding-bottom:0;margin-top:-1rem}
 @media(max-width:560px){.fv .vb-sticker{margin:0 auto;align-items:center}.fv .vb-tag{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.fv .vb-sticker{transition:none}}
+
+/* ---- Squircle corners (progressive enhancement, 2026-12-24) ----
+   corner-shape keeps each element's own border-radius and only swaps the
+   round arc for a squircle. Browsers without support skip the block and look
+   exactly as before. Pills (99px / --radius-full), circles (50%) and tiny
+   2-5px radii (focus rings, inline code) are left out on purpose. */
+@supports (corner-shape: squircle){
+  .card,.card-logo.tile,
+  .fv .cta,.fv .hero-split,.fv .bc,.fv .val,.fv .skip,.fv .exp-shot,.lbx-img,
+  .fv .case,.fv .rec,.fv .cb,.fv .spec,.fv .spec-stage,.fv .sacc .spec::before,.fv .sacc .spec-panel,
+  .fv .feat,.fv .feat-shot,.fv .pc,.fv .pc-face,
+  body.p-cases .cs-card,body.p-cases .cs-card-logo,
+  body.p-case .hero-metrics,body.p-case .toc-item,body.p-case .toc-floating,body.p-case .toc-floating .toc-item,
+  body.p-case .card,body.p-case .walkthrough-item,body.p-case .walkthrough-image,body.p-case .lesson-card,
+  body.p-case .testimonial-media,body.p-case .testimonial-quote,body.p-case .lightbox img,body.p-case .lightbox-caption,
+  body.p-slides section h2 .num,body.p-slides .entry-card,body.p-slides .callout,body.p-slides .email,
+  body.p-slides .verdict,body.p-slides .dl,body.p-slides .dl .ext,body.p-slides .embed,
+  body.p-slides .slide-strip img,body.p-slides .intro-panel,
+  body.p-recipes #search,body.p-recipes .rc-ph,body.p-recipes .back-btn-bottom,body.p-recipes .hero,
+  body.p-recipes .hero img,body.p-recipes .pin-save,body.p-recipes .km-start,body.p-recipes .steps li:target,
+  body.p-recipes .notecard,body.p-recipes .km-step,body.p-recipes .km-nav button{corner-shape:squircle}
+}
