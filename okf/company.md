@@ -1,7 +1,7 @@
 ---
 type: Organization
 title: Visionbort LLC
-description: Kevin Middleton's company in New York, behind his apps (QuietFeed first) and the trade name Middleton & Co.
+description: "Visionbort is Kevin Middleton's playground for apps, tools and experiments. Some free, all made with care. QuietFeed (an RSS reader where you decide what shows up), Recruiter BFF and Unpaid Intern (free AI plugins for job seekers and busy workers)."
 resource: https://middleton.io
 tags: [company, visionbort, apps, quietfeed]
 generated:
@@ -18,7 +18,7 @@ stale_after: 2027-06-30
 
 Kevin Middleton's company, a New York LLC. He founded it and owns it.
 
-Apps, tools and experiments. Some free, all made with care.
+Visionbort is Kevin Middleton's playground for apps, tools and experiments. Some free, all made with care. QuietFeed (an RSS reader where you decide what shows up), Recruiter BFF and Unpaid Intern (free AI plugins for job seekers and busy workers).
 
 Motto: "Have fun doing it."
 

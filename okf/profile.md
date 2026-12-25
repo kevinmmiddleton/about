@@ -1,7 +1,7 @@
 ---
 type: Profile
 title: Kevin Middleton
-description: Senior Product Manager with 13 years building platforms, internal tools, integrations, and AI-driven workflows for enterprise and consumer SaaS products. Ships working software with AI without being an engineer.
+description: "I'm Kevin Middleton, a product manager and AI builder in New York City. I build products people trust and I build my own AI assistants. I also write about product, AI, and technology. I turn messy problems into products people use."
 resource: https://middleton.io
 tags: [profile, product-manager, building-with-ai, new-york]
 generated:
@@ -26,7 +26,7 @@ Kevin Middleton is a hands-on product leader with 13 years building platforms, i
 
 ## Now
 
-Since December 2025, through [Middleton & Co.](https://middleton.io/enablement/), he has helped people and small teams get started with AI on their real work, with a person approving anything that matters. Client work includes a Claude content engine that Triplified's team now runs on its own. He's open to senior product roles in platforms, internal tools, integrations, and AI. Reach him at kevin@middleton.io.
+[Middleton & Co.](https://middleton.io/enablement/) helps teams get started with AI on their real work, in the tools they already use, with a human in the loop for the things that matter. Client work includes a Claude content engine that Triplified's team now runs on its own. He's open to senior product roles in platforms, internal tools, integrations, and AI. Reach him at kevin@middleton.io.
 
 ## Builds with AI
 
