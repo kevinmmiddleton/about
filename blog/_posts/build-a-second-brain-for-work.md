@@ -65,7 +65,7 @@ Each one of these commands I was doing manually. I modeled them after my own day
 
 ## I built a second brain you can start using today
 
-To start with [Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work), just say "set me up" and it'll walk you through the rest of the setup process. Unpaid Intern runs in Claude and Codex, and there's even a no-install kit for Copilot, ChatGPT, and Gemini. And I tested the heck out of this thing! In 301 tests run across 44 everyday situations, it never sent or deleted anything on its own without my express permission, so you can trust it with your work tasks.
+[Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work) is free, and it's the only intern who should be unpaid. 😉 To start, just say "set me up" and it'll walk you through the rest of the setup process. Unpaid Intern runs in Claude and Codex, and there's even a no-install kit for Copilot, ChatGPT, and Gemini. And I tested the heck out of this thing! In 301 tests run across 44 everyday situations, it never sent or deleted anything on its own without my express permission, so you can trust it with your work tasks.
 
 Curious? You should [see how it works and install it](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work). You can take a look at [the code on GitHub](https://github.com/kevinmmiddleton/unpaid-intern) if you're curious, no black box here!
 
