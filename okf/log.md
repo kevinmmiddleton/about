@@ -2,6 +2,11 @@
 
 Chronological record of changes to this bundle, newest first.
 
+## 2026-12-24: App Store seller
+
+- `company.md`, `projects.md` and `/llms.txt`: the App Store seller is now
+  Visionbort LLC (Apple switched it from Kevin Middleton on 2026-12-20).
+
 ## 2026-12-16: Visionbort app delisted
 
 - `projects.md`: Visionbort (the vision board app) section removed. The app

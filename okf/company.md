@@ -27,7 +27,7 @@ Motto: "Have fun doing it."
 - [QuietFeed](https://quietfeed.com): an RSS reader where you decide what shows
   up. Mute topics and spoilers, boost what you came for, no algorithm and no AI
   in the app. On the web and on the App Store for iPhone and iPad (id
-  6821422938). The App Store currently lists Kevin Middleton as the seller.
+  6821422938). The App Store lists Visionbort LLC as the seller.
   QuietFeed's own knowledge bundle: https://quietfeed.com/okf/index.md
 
 ## Trade name
