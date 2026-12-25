@@ -24,7 +24,7 @@ title_break: false
 linkedin_url: ''
 ---
 
-This week, on vacation in Cancun, I changed one rule for my AI assistant. Small stuff, like replying to the tour desk about a time I already picked, is now "do it, then tell me." It handles it and I find out after.
+This week I'm on vacation in Cancun, and I wanted my agent to handle a few things for me, like replying to the tour desk about the plans we made for the week. I realized that my agent was asking me to approve steps within steps within steps... kinda maddening and not what I expect from an assistant.
 
 The point of an assistant is so you don't have to babysit it. Everything I've built is in service of that one idea.
 
