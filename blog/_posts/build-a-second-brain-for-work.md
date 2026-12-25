@@ -23,13 +23,13 @@ lede_align: left
 linkedin_url: ''
 ---
 
-You have ten minutes before a meeting about a project you just inherited. You open a fresh chat, paste in the epic, the kickoff plan, and a few notes you scribbled down, and wait for AI to pull out some insights. Meanwhile your other projects are stuck on to-dos other people still owe you, and the updates you need are sitting in emails you haven't read yet. AI can't really help with any of this, because it only knows what you just pasted and has no deeper context.
+Picture it: you have 10 minutes before a meeting about a project you just inherited. You open up a fresh chat with your AI agent du jour, paste in a few notes you scribbled down and wait for AI to pull out some insights. And your other projects are buried in to-dos that other colleagues owe you or stuck in last week's emails that you haven't read yet. AI can't help you with this because you haven't connected it with your work apps and files yet.
 
-I don't know many people who use AI the way I do, and that holds across roles: product managers, colleagues, executives. They're every bit as capable. They just use it one task at a time, because that's how chat taught all of us to use it. Summarize this email, rewrite this paragraph, draft these slides (you can start there, but please make edits), then close the tab and start over next time.
+If you're a product manager, executive, or any kind of knowledge worker, it's time to take a few beats and dig into how you level up with agents. You can start with summarizing emails, rewriting paragraphs, or even creating slides, but after you've mastered those, there are a few ways you can take it further.
 
-But knowledge work depends on deep context. Projects move at their own pace, some every day and some every couple of weeks: a pricing refresh, a launch, a vendor review. Any one of them can pick up a new requirement in a morning meeting, a decision in a hallway, or a promise in a **Slack** thread. If AI only ever sees one task at a time, it can't help you keep any of that straight, so every prompt you give it starts from scratch.
+But good outputs from AI agents require good context. At any given time, we're juggling a handful of projects: a pricing refresh, launch, or even a vendor review. And they get updates from meetings, emails, and new docs in Slack. If you're feeding each one of these piecemeal to your agent, it's more like a chore than a help, and if you're starting from scratch every time you're doing yourself no favors.
 
-With a little setup, those same one-offs can start from a knowledge base that already knows your projects, so they get faster and more accurate. That's what a lot of folks call a second brain, and it's the single biggest change in how I work now.
+With just a tiny little bit of setup, you can move away from one-off chats and move towards building out a personal knowledge base that remembers your projects and work context. This is what many folks (including me) call a second brain, and it's the single biggest change in how I work now.
 
 ## So what is a second brain?
 
@@ -38,11 +38,13 @@ A second brain is a system that keeps track of every project you're on, stays up
 ![Animated, on a yellow wall of brains: eight scraps of work (a meeting transcript, an email asking about the launch date for the second time, a calendar invite, a Jira ticket, a Confluence page, a Google Doc, a to-do, and the question “Wait, who is Marco?”) sit above the caption “You drop in these…” and fly into a pink brain in glasses. It hands back a sorted desk, captioned “…it hands back this.”: morning briefing, meeting prep, follow-ups, requirements, a status update, and email replies. It ends on the Unpaid Intern logo.](/blog/images/unpaid-intern-s1-pile-yellow-wd.gif "Give your second brain the busy work. Then go get a Starbies.")
 
 - **Start with one folder.** It's your second brain's home: notes on each project and on the people you work with, a glossary, and a running memory of follow-ups and decisions.
-- **Feed it.** Drop in what comes at you: transcripts, PDFs, screenshots of chat threads, PowerPoint decks. If your company policy allows, connect email, calendar, chat, **Jira**, and **Confluence** so it can read those too.
+- Tiago Forte popularized the term second brain. Andrej Karpathy recently pushed it further: an AI-maintained knowledge system where a local LLM agent compiles raw files into a structured, interlinked Markdown wiki, which replaces manual note-taking with plain-text files you and your AI agent continuously read and update.
+
+  A second brain can take whatever you feed it and turn it into next steps. Give it your transcripts, PDFs, screenshots of chat threads, or pptx decks. If your company allows, connect email, calendar, chat, Jira, Linear, Confluence, Slack, Teams, and Notion so it can read those, too. (These connections are the real game changers.)
 - **Let it create your knowledge base.** Your second brain reads everything you give it and saves away every fact where it belongs in your personal knowledge base. A decision goes into that project's notes, follow-ups are captured with owners and dates, and a new name gets added to the list of people you work with.
 - **Ask your second brain things all day.** Briefings, meeting prep, debriefs, status updates. Each one pulls from what it already knows about the project, so nothing starts from scratch. And the more you give it, the better context it will have.
-- **You make the calls.** Your second brain can draft emails and messages ready for you to send, but nothing goes out or gets deleted without your approval.
-- **It keeps itself current.** When you wrap up for the day, it logs what moved and what's still open, so tomorrow starts where today ended.
+- And you can set up guardrails for your second brain, too. You can set it to draft emails so that they're ready to send, but you make the final call on what gets sent out. Same for edits and deletions. You can set up your second brain to make recommendations or you could give it a wide berth to make decisions (maybe start slow with this option, though!).
+- Your second brain keeps itself current by regularly building and updating your knowledge base (the context we were talking about earlier). When you wrap for the day, it can log what's changed and what's still open, so when you come back to your projects tomorrow, you can start with what's next with the most up-to-date info pulled from an email sent overnight.
 
 ![Animated: someone types “Process my notes from the pricing sync.” The intern replies that it filed the notes: two decisions added to the pricing project, three follow-ups each with an owner and a date, a new person added to the people page, and the original archived untouched, plus a heads-up that a one-pager is due Friday.](/blog/images/unpaid-intern-s5-notes-wd.gif "Every follow-up gets an owner and a date.")
 
@@ -50,10 +52,10 @@ A second brain is a system that keeps track of every project you're on, stays up
 
 A second brain only helps if you use it consistently. I built a set of commands around the way a day really goes, for people who spend hours in meetings and need to maximize free moments during the day:
 
-- **Start of day: `/briefing`.** What needs attention, what's stuck on someone else, and what can wait.
-- **Plans change: `/pulse`.** Only what changed since the briefing: new asks, collisions, and what resolved.
-- **Before a meeting: `/prep`.** The last decision, the open question, and outcomes to drive during the meeting.
-- **After the meeting: `/debrief`.** Paste in notes or a transcript to capture decisions and follow-ups with owners and dates, so next steps are clear.
+- I use /briefing to kick off my day. This lets me know what needs attention, what's stuck on someone else, and what can wait for later in the week.
+- /pulse is for my most chaotic days. It lets me know what's changed since my last check-in. It highlights new asks, collisions, meeting conflicts, and things that resolved themselves while I was away.
+- I use /prep before important meetings so that I'm reminded of recent decisions, open questions, and outcomes that I should drive during the meeting.
+- And after these key meetings, I use /debrief. This one is huge. Debriefing after meetings by providing transcripts and any notes updates my knowledge base and follow-ups so next steps are clear and I can build that presentation and update requirements directly from a transcript (my favorite thing!).
 - **A new requirement: `/write-epic`.** Meeting notes, previously captured requirements, and transcripts can easily be turned into draft tickets for **Jira** or Linear.
 - **Something new: `/sync-kb`, or just "file my inbox."** All of your new learnings land in your knowledge base where they belong. If **Confluence** is connected, it can update corresponding pages too.
 - **Catching up on a topic: `/learn`.** Need to onboard to a new area quickly? Just hand your second brain any docs you have and it can build a short lesson with a quiz to test your knowledge.
@@ -65,8 +67,8 @@ Each one of those started as a standalone prompt that I found myself using so of
 
 ## I built a second brain you can start using today
 
-I built [Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work) to be your second brain, so you don't have to build one from scratch. It's free, and it's the only intern who should be unpaid. Say "set me up" and it walks you through the rest. You get a real result before it asks you to connect anything, and it's especially handy if you just started somewhere new: it learns who's who from an org chart screenshot and keeps a glossary of every acronym you nod along to. It runs in **Claude** and **Codex**, and there's a no-install kit for **Copilot**, **ChatGPT**, and **Gemini**. In 301 test runs across 44 everyday situations, with connectors simulated, it never sent or deleted anything on its own.
+I created [Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work) as a second brain so none of my conversations (or yours!) have to start from scratch. It's free, and it's the only intern who should be unpaid. 😉 To start simply say "set me up" and it'll walk you through the rest of the setup process. Unpaid Intern learns your org chart, builds an acronym glossary, and keeps track of all your projects. It runs in Claude and Codex, and there's even a no-install kit for Copilot, ChatGPT, and Gemini. And I tested the heck out of this thing! In 301 tests run across 44 everyday situations, it never sent or deleted anything on its own without express permission, so you can trust it with your work tasks.
 
-[See how it works and install it](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work), or [read the code on GitHub](https://github.com/kevinmmiddleton/unpaid-intern).
+Curious? You should [see how it works and install it](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work). You can take a look at [the code on GitHub](https://github.com/kevinmmiddleton/unpaid-intern) if you're curious, no black box here!
 
-Your projects don't start over every morning, so your AI shouldn't either.
+You and your projects don't start over every morning, so your AI agent shouldn't either.
