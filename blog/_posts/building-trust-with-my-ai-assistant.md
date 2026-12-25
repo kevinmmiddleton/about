@@ -26,13 +26,13 @@ linkedin_url: ''
 
 This week I'm on vacation in Cancun, and I wanted my agent to handle a few things for me, like replying to the tour desk about the plans we made for the week. I realized that my agent was asking me to approve steps within steps within steps... kinda maddening and not what I expect from an assistant.
 
-The point of an assistant is so you don't have to babysit it. Everything I've built is in service of that one idea.
+The entire point of having an AI assistant is that I don't have to babysit it.
 
-It's also why my first version never really worked. My assistant started as scheduled tasks that only ran if my laptop was awake and a Claude session was open. My laptop sleeps, so a 7am task would run whenever I opened the lid hours later. If I have to keep the lights on for my assistant, then I'm the assistant. As time has progressed, I moved to an always-on Mac mini.
+My first version really didn't work that well. My early assistant was just a set of scheduled tasks that [only ran if my laptop was open and awake](https://www.threads.com/@imswabhab/post/DZI1cj6k1sG/which-one-are-you/). I eventually moved my tasks (and eventually my agent) to an always-on Mac mini.
 
 What grew out of that is a system that built out over months of trial and error.
 
-![A diagram of my AI assistant as a system. I send asks and corrections down to the assistant (by text, voice note, photo, video or screenshot), which runs on a Mac mini. It sends updates back and goes quiet after 10pm, and asks Allow or Deny only for risky stuff. Below it, four groups: Knows me (voice, taste, brain, playbook), Works while I sleep (brief, tasks, jobs for email, code, bills, re-orders and backups, open loops), Stays safe (guardrails, vault, budget, trust levels), and Keeps getting better (lessons, fact fixes, best models, new tricks). An arrow up the side of all four groups reads: more autonomy over time.](/blog/images/assistant-trust-system-diagram.png "The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.")
+![A diagram of my AI assistant.](/blog/images/assistant-trust-system-diagram.png "The system behind my assistant. Asks and corrections go down, updates come up, and I only see an Allow or Deny button for the risky stuff.")
 
 ## It knows me
 
