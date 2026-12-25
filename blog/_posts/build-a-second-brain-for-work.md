@@ -33,16 +33,14 @@ With just a tiny little bit of setup, you can move away from one-off chats and m
 
 ## So what is a second brain?
 
-A second brain is a system that keeps track of every project you're on, stays up to date as things change, and can help with any of them because it already has your context. And it's easy to set one up!
-
 ![Animated, on a yellow wall of brains: eight scraps of work (a meeting transcript, an email asking about the launch date for the second time, a calendar invite, a Jira ticket, a Confluence page, a Google Doc, a to-do, and the question “Wait, who is Marco?”) sit above the caption “You drop in these…” and fly into a pink brain in glasses. It hands back a sorted desk, captioned “…it hands back this.”: morning briefing, meeting prep, follow-ups, requirements, a status update, and email replies. It ends on the Unpaid Intern logo.](/blog/images/unpaid-intern-s1-pile-yellow-wd.gif "Give your second brain the busy work. Then go get a Starbies.")
 
-- **Start with one folder.** It's your second brain's home: notes on each project and on the people you work with, a glossary, and a running memory of follow-ups and decisions.
+- You can start with a single folder. Treat it as your second brain's home. Share the folder with your agent and share your notes on each project, tell it the people you work with, create a glossary, and maintain a running memory of follow-ups and decisions.
 - Tiago Forte popularized the term second brain. Andrej Karpathy recently pushed it further: an AI-maintained knowledge system where a local LLM agent compiles raw files into a structured, interlinked Markdown wiki, which replaces manual note-taking with plain-text files you and your AI agent continuously read and update.
 
   A second brain can take whatever you feed it and turn it into next steps. Give it your transcripts, PDFs, screenshots of chat threads, or pptx decks. If your company allows, connect email, calendar, chat, Jira, Linear, Confluence, Slack, Teams, and Notion so it can read those, too. (These connections are the real game changers.)
-- **Let it create your knowledge base.** Your second brain reads everything you give it and saves away every fact where it belongs in your personal knowledge base. A decision goes into that project's notes, follow-ups are captured with owners and dates, and a new name gets added to the list of people you work with.
-- **Ask your second brain things all day.** Briefings, meeting prep, debriefs, status updates. Each one pulls from what it already knows about the project, so nothing starts from scratch. And the more you give it, the better context it will have.
+- Let your agent create your second brain knowledge base so it can read everything you give it and save project updates. Each decision goes into each project's notes and follow-ups are captured with owners and dates.
+- You can ask your second brain things all day (I do). Briefings, meeting prep, debriefs, and status updates. Each one pulls from your ever-updating knowledge base so you're not starting from scratch. And the more context you give it, the better outputs it'll give you. It'll come in clutch next time someone asks you to make a "quick presentation," trust me!
 - And you can set up guardrails for your second brain, too. You can set it to draft emails so that they're ready to send, but you make the final call on what gets sent out. Same for edits and deletions. You can set up your second brain to make recommendations or you could give it a wide berth to make decisions (maybe start slow with this option, though!).
 - Your second brain keeps itself current by regularly building and updating your knowledge base (the context we were talking about earlier). When you wrap for the day, it can log what's changed and what's still open, so when you come back to your projects tomorrow, you can start with what's next with the most up-to-date info pulled from an email sent overnight.
 
@@ -57,11 +55,11 @@ A second brain only helps if you use it consistently. I built a set of commands 
 - I use /prep before important meetings so that I'm reminded of recent decisions, open questions, and outcomes that I should drive during the meeting.
 - And after these key meetings, I use /debrief. This one is huge. Debriefing after meetings by providing transcripts and any notes updates my knowledge base and follow-ups so next steps are clear and I can build that presentation and update requirements directly from a transcript (my favorite thing!).
 - **A new requirement: `/write-epic`.** Meeting notes, previously captured requirements, and transcripts can easily be turned into draft tickets for **Jira** or Linear.
-- **Something new: `/sync-kb`, or just "file my inbox."** All of your new learnings land in your knowledge base where they belong. If **Confluence** is connected, it can update corresponding pages too.
-- **Catching up on a topic: `/learn`.** Need to onboard to a new area quickly? Just hand your second brain any docs you have and it can build a short lesson with a quiz to test your knowledge.
-- **End of day: `/close`.** Catch anything left dangling from the day and map out the first move for tomorrow.
+- I'm always dropping new files in my agent's inbox (it's just a folder) and say "file my inbox". My agent takes the inputs and updates my knowledge base and projects. Since mine is also connected to Confluence, it also can update relevant project pages, too. A real time saver.
+- To teach myself a new concept quickly, I use /learn. I give it all the context I have (usually meeting notes or a kickoff presentation) and my second brain builds a short lesson with a quiz so I can quickly level up and test my knowledge. Great before a meeting where I need to come off as "the expert".
+- And at the end of the day, I use /close. Close catches anything I didn't accomplish and maps out my next moves for tomorrow.
 
-Each one of those started as a standalone prompt that I found myself using so often I made it into a proper command.
+Each one of these commands I was doing manually. I modeled them after my own day so they feel natural to me.
 
 ![Animated: someone asks the intern to pull the key requirements from the pricing sync notes. It drafts an epic that keeps three stated requirements apart from one unconfirmed assumption and one open question, with a note that it goes into Jira only after you say yes.](/blog/images/unpaid-intern-s7-reqs-wd.gif "Turn meeting notes into requirements.")
 
