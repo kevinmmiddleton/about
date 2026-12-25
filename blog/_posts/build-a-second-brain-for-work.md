@@ -33,7 +33,7 @@ With just a tiny little bit of setup, you can move away from one-off chats and m
 
 ## So what is a second brain?
 
-![Animated, on a yellow wall of brains: eight scraps of work (a meeting transcript, an email asking about the launch date for the second time, a calendar invite, a Jira ticket, a Confluence page, a Google Doc, a to-do, and the question “Wait, who is Marco?”) sit above the caption “You drop in these…” and fly into a pink brain in glasses. It hands back a sorted desk, captioned “…it hands back this.”: morning briefing, meeting prep, follow-ups, requirements, a status update, and email replies. It ends on the Unpaid Intern logo.](/blog/images/unpaid-intern-s1-pile-yellow-wd.gif "Give your second brain the busy work. Then go get a Starbies.")
+![An animation on a yellow wall of brains. Eight inputs (a meeting transcript, an email asking about the launch date for the second time, a calendar invite, a Jira ticket, a Confluence page, a Google Doc, a to-do, and the question “Wait, who is Marco?”) are above a caption “You drop in these…” and then a pink brain with glasses flies in and hands back a sorted list of items captioned “…it hands back this.” which includes a morning briefing, meeting prep, follow-ups, requirements, a status update, and email replies. The animation ends on the Unpaid Intern logo.](/blog/images/unpaid-intern-s1-pile-yellow-wd.gif "Give your second brain the busy work. Then go get a Starbies.")
 
 - You can start with a single folder. Treat it as your second brain's home. Share the folder with your agent and share your notes on each project, tell it the people you work with, create a glossary, and maintain a running memory of follow-ups and decisions.
 - Tiago Forte popularized the term second brain. Andrej Karpathy recently pushed it further: an AI-maintained knowledge system where a local LLM agent compiles raw files into a structured, interlinked Markdown wiki, which replaces manual note-taking with plain-text files you and your AI agent continuously read and update.
@@ -44,11 +44,11 @@ With just a tiny little bit of setup, you can move away from one-off chats and m
 - And you can set up guardrails for your second brain, too. You can set it to draft emails so that they're ready to send, but you make the final call on what gets sent out. Same for edits and deletions. You can set up your second brain to make recommendations or you could give it a wide berth to make decisions (maybe start slow with this option, though!).
 - Your second brain keeps itself current by regularly building and updating your knowledge base (the context we were talking about earlier). When you wrap for the day, it can log what's changed and what's still open, so when you come back to your projects tomorrow, you can start with what's next with the most up-to-date info pulled from an email sent overnight.
 
-![Animated: someone types “Process my notes from the pricing sync.” The intern replies that it filed the notes: two decisions added to the pricing project, three follow-ups each with an owner and a date, a new person added to the people page, and the original archived untouched, plus a heads-up that a one-pager is due Friday.](/blog/images/unpaid-intern-s5-notes-wd.gif "Every follow-up gets an owner and a date.")
+![An animation of someone typing “Process my notes from the pricing sync.” Then, the Unpaid Intern replies that it filed notes, including two decisions that were added to the pricing project, three follow-ups each with an owner and a date, a new person added to the people page, and a heads-up that a one-pager is due Friday.](/blog/images/unpaid-intern-s5-notes-wd.gif "Every follow-up gets an owner and a date.")
 
 ## What my day looks like with a second brain
 
-A second brain only helps if you use it consistently. I built a set of commands around the way a day really goes, for people who spend hours in meetings and need to maximize free moments during the day:
+For a second brain to really work you have to use it consistently. I built a set of commands for my second brain around my work day to maximize my free moments during the day.
 
 - I use /briefing to kick off my day. This lets me know what needs attention, what's stuck on someone else, and what can wait for later in the week.
 - /pulse is for my most chaotic days. It lets me know what's changed since my last check-in. It highlights new asks, collisions, meeting conflicts, and things that resolved themselves while I was away.
@@ -61,11 +61,11 @@ A second brain only helps if you use it consistently. I built a set of commands 
 
 Each one of these commands I was doing manually. I modeled them after my own day so they feel natural to me.
 
-![Animated: someone asks the intern to pull the key requirements from the pricing sync notes. It drafts an epic that keeps three stated requirements apart from one unconfirmed assumption and one open question, with a note that it goes into Jira only after you say yes.](/blog/images/unpaid-intern-s7-reqs-wd.gif "Turn meeting notes into requirements.")
+![An animation of someone asking Unpaid Intern to pull key requirements from a pricing sync notes meeting. It drafts an epic that captures the 3 requirements from the meeting.](/blog/images/unpaid-intern-s7-reqs-wd.gif "Turn meeting notes into requirements.")
 
 ## I built a second brain you can start using today
 
-I created [Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work) as a second brain so none of my conversations (or yours!) have to start from scratch. It's free, and it's the only intern who should be unpaid. 😉 To start simply say "set me up" and it'll walk you through the rest of the setup process. Unpaid Intern learns your org chart, builds an acronym glossary, and keeps track of all your projects. It runs in Claude and Codex, and there's even a no-install kit for Copilot, ChatGPT, and Gemini. And I tested the heck out of this thing! In 301 tests run across 44 everyday situations, it never sent or deleted anything on its own without express permission, so you can trust it with your work tasks.
+To start with [Unpaid Intern](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work), just say "set me up" and it'll walk you through the rest of the setup process. Unpaid Intern runs in Claude and Codex, and there's even a no-install kit for Copilot, ChatGPT, and Gemini. And I tested the heck out of this thing! In 301 tests run across 44 everyday situations, it never sent or deleted anything on its own without my express permission, so you can trust it with your work tasks.
 
 Curious? You should [see how it works and install it](https://middleton.io/unpaid-intern/?utm_source=blog&utm_campaign=build-a-second-brain-for-work). You can take a look at [the code on GitHub](https://github.com/kevinmmiddleton/unpaid-intern) if you're curious, no black box here!
 
