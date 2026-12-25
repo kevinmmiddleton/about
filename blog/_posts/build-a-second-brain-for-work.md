@@ -50,14 +50,14 @@ With just a tiny little bit of setup, you can move away from one-off chats and m
 
 For a second brain to really work you have to use it consistently. I built a set of commands for my second brain around my work day to maximize my free moments during the day.
 
-- I use /briefing to kick off my day. This lets me know what needs attention, what's stuck on someone else, and what can wait for later in the week.
-- /pulse is for my most chaotic days. It lets me know what's changed since my last check-in. It highlights new asks, collisions, meeting conflicts, and things that resolved themselves while I was away.
-- I use /prep before important meetings so that I'm reminded of recent decisions, open questions, and outcomes that I should drive during the meeting.
-- And after these key meetings, I use /debrief. This one is huge. Debriefing after meetings by providing transcripts and any notes updates my knowledge base and follow-ups so next steps are clear and I can build that presentation and update requirements directly from a transcript (my favorite thing!).
+- I use `/briefing` to kick off my day. This lets me know what needs attention, what's stuck on someone else, and what can wait for later in the week.
+- `/pulse` is for my most chaotic days. It lets me know what's changed since my last check-in. It highlights new asks, collisions, meeting conflicts, and things that resolved themselves while I was away.
+- I use `/prep` before important meetings so that I'm reminded of recent decisions, open questions, and outcomes that I should drive during the meeting.
+- And after these key meetings, I use `/debrief`. This one is huge. Debriefing after meetings by providing transcripts and any notes updates my knowledge base and follow-ups so next steps are clear and I can build that presentation and update requirements directly from a transcript (my favorite thing!).
 - **A new requirement: `/write-epic`.** Meeting notes, previously captured requirements, and transcripts can easily be turned into draft tickets for **Jira** or Linear.
 - I'm always dropping new files in my agent's inbox (it's just a folder) and say "file my inbox". My agent takes the inputs and updates my knowledge base and projects. Since mine is also connected to Confluence, it also can update relevant project pages, too. A real time saver.
-- To teach myself a new concept quickly, I use /learn. I give it all the context I have (usually meeting notes or a kickoff presentation) and my second brain builds a short lesson with a quiz so I can quickly level up and test my knowledge. Great before a meeting where I need to come off as "the expert".
-- And at the end of the day, I use /close. Close catches anything I didn't accomplish and maps out my next moves for tomorrow.
+- To teach myself a new concept quickly, I use `/learn`. I give it all the context I have (usually meeting notes or a kickoff presentation) and my second brain builds a short lesson with a quiz so I can quickly level up and test my knowledge. Great before a meeting where I need to come off as "the expert".
+- And at the end of the day, I use `/close`. Close catches anything I didn't accomplish and maps out my next moves for tomorrow.
 
 Each one of these commands I was doing manually. I modeled them after my own day so they feel natural to me.
 
