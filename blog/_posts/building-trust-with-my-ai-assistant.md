@@ -58,11 +58,15 @@ My agent only flags me down for approvals for specific tasks like spending money
 
 I realized that after 100s of approval requests, I’d hardly denied any of them. It was time to raise trust with my agent.
 
+![Three steps, each taller than the last. Level 1, do it, then tell me: calendar holds and messages I’ve already approved. Level 2, giving it more control, a work in progress: replying and putting meetings on my calendar. Level 3, always ask: big decisions, large payments and deletions.](/blog/images/trust-levels.png "The higher the step, the more it needs me.")
+
 Level 1: you got this, agent, just tell me after you’ve done it. This includes things like adding holds to my calendar, and posting and replying to messages I’ve already approved. I get a note after each task or in my briefing as a FYI.
 
 Level 2: giving more control over to my agent (this is work in progress). Replying instead of drafting, even putting meetings on my calendar.
 
 Level 3: always ask. Big decisions, large payments or deletions still go through me. When in doubt, leave it up to me.
+
+What eats your week? [Tell me and I’ll take a look](https://middleton.io/enablement/#tasks).
 
 ## It keeps getting better
 
