@@ -17,7 +17,7 @@ stale_after: 2027-06-30
 # Personal Projects
 
 ## Middleton & Co.
-Middleton & Co. helps teams get started with AI on their real work, in the tools they already use, with a human in the loop for the things that matter. Client work includes a Claude content engine that Triplified's team now runs on its own.
+Middleton & Co. helps teams get started with AI on their real work, in the tools they already use, with a human in the loop for the things that matter. Client work includes a Claude content engine that was handed off to Triplified's team in May 2026.
 https://middleton.io/enablement/
 
 ## Unpaid Intern
