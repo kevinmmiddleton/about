@@ -58,7 +58,7 @@ My agent only flags me down for approvals for specific tasks like spending money
 
 I realized that after 100s of approval requests, I’d hardly denied any of them. It was time to raise trust with my agent.
 
-![Three steps, each taller than the last. Level 1, do it, then tell me: calendar holds and messages I’ve already approved. Level 2, giving it more control, a work in progress: replying and putting meetings on my calendar. Level 3, always ask: big decisions, large payments and deletions.](/blog/images/trust-levels.png "The higher the step, the more it needs me.")
+![Three steps, each taller than the last. Level 1, do it, then tell me: calendar holds and messages I’ve already approved. Level 2, giving it more control, a work in progress: replying and putting meetings on my calendar. Level 3, always ask: big decisions, large payments and deletions.](/blog/images/trust-levels.png "Small stuff, go for it. Big stuff, ask me.")
 
 Level 1: you got this, agent, just tell me after you’ve done it. This includes things like adding holds to my calendar, and posting and replying to messages I’ve already approved. I get a note after each task or in my briefing as a FYI.
 
