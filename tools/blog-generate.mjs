@@ -498,7 +498,7 @@ function articlePage(post, all) {
   const article = {
     "@context":"https://schema.org","@type":"Article",
     headline: post.title, description: post.excerpt,
-    author:{"@type":"Person","@id":"https://middleton.io/#kevin",name:"Kevin Middleton",url:SITE,sameAs:["https://www.linkedin.com/in/kevinmiddleton/","https://github.com/kevinmmiddleton","https://www.wikidata.org/wiki/Q140389537"]},
+    author:{"@type":"Person","@id":"https://middleton.io/#kevin",name:"Kevin Middleton",url:SITE,sameAs:["https://www.linkedin.com/in/kevinmiddleton","https://github.com/kevinmmiddleton","https://www.wikidata.org/wiki/Q140389537","https://news.ycombinator.com/user?id=kevinmiddleton"]},
     publisher:{"@type":"Person","@id":"https://middleton.io/#kevin",name:"Kevin Middleton",url:SITE},
     mainEntityOfPage:{"@type":"WebPage","@id":url}, url, image: coverAbs,
     articleSection:"Blog", keywords: post.tags||[],
