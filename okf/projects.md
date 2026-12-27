@@ -33,7 +33,7 @@ A short list of good jobs, twice a day. Invite only.
 https://shortlist.middleton.io/
 
 ## QuietFeed
-Live. An RSS reader where you decide what shows up: mute topics and spoilers, boost what you came for, share articles with friends. No algorithm and no AI in the app, by design. Free tier, and Plus at $5/month or $40/year.
+Live. An RSS reader. All the news you want, nothing you don't. Mute topics and spoilers, boost what you came for, share articles with friends. No algorithm and no AI in the app, by design. Free tier, and Plus at $5/month or $40/year.
 - Web: React 18, Vite, TanStack Query, Tailwind/shadcn, Supabase with TypeScript edge functions for feed ingestion (rate limiting, SSRF protection), Stripe billing, Sentry, 350+ Vitest test files plus Playwright end-to-end tests.
 - iOS: native SwiftUI app for iPhone and iPad with App Store billing, on the App Store since December 2026.
 Built solo. Made under Visionbort LLC, Kevin's company (see [`company.md`](company.md)); the App Store lists Visionbort LLC as the seller.
