@@ -26,7 +26,7 @@ Kevin Middleton is a hands-on product leader with 13 years building platforms, i
 
 ## Now
 
-[Middleton & Co.](https://middleton.io/enablement/) helps teams get started with AI on their real work, in the tools they already use, with a human in the loop for the things that matter. Client work includes a Claude content engine that Triplified's team now runs on its own. He's open to senior product roles in platforms, internal tools, integrations, and AI. Reach him at kevin@middleton.io.
+[Middleton & Co.](https://middleton.io/enablement/) helps teams get started with AI on their real work, in the tools they already use, with a human in the loop for the things that matter. Client work includes a Claude content engine that was handed off to Triplified's team in May 2026. He's open to senior product roles in platforms, internal tools, integrations, and AI. Reach him at kevin@middleton.io.
 
 ## Builds with AI
 
