@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build With Claude: your Mac, run from your phone | Kevin Middleton</title>
+<meta name="description" content="Your Mac, run from your phone. Text it in Telegram. It does the work. A free guide for setting up your own always-on AI assistant, texted from your phone: Claude Code and Telegram on a Mac, no coding needed. One command installs everything, or the Cowork plugin walks you through it step by step.">
+<meta name="author" content="Kevin Middleton">
+<link rel="canonical" href="https://middleton.io/build-with-claude/">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="me" href="https://www.linkedin.com/in/kevinmiddleton/">
+<link rel="me" href="https://github.com/kevinmmiddleton">
+<link rel="me" href="https://www.wikidata.org/wiki/Q140389537">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin Middleton">
+<meta property="og:title" content="Build With Claude: your Mac, run from your phone">
+<meta property="og:description" content="Your Mac, run from your phone. Text it in Telegram. It does the work. A free guide to Claude Code and Telegram on a Mac, no coding needed.">
+<meta property="og:url" content="https://middleton.io/build-with-claude/">
+<meta property="og:image" content="https://middleton.io/build-with-claude/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build With Claude: a smiling phone with a chat bubble, and the words Your Mac, run from your phone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build With Claude: your Mac, run from your phone">
+<meta name="twitter:description" content="Your Mac, run from your phone. Text it in Telegram. It does the work. A free guide to Claude Code and Telegram on a Mac, no coding needed.">
+<meta name="twitter:image" content="https://middleton.io/build-with-claude/images/og.png">
+<meta name="theme-color" content="#FFF8EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="build-with-claude.css?v=373e2af3">
+<!-- Privacy-friendly analytics by Plausible (the main middleton.io site) -->
+<script async src="https://plausible.io/js/pa-CycHtdoRKtjDMtDpjBTA4.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Build With Claude","url":"https://middleton.io/build-with-claude/","applicationCategory":"DeveloperApplication","operatingSystem":"macOS","softwareVersion":"0.1.1","description":"A free guide and Cowork plugin that sets up Claude Code with Telegram on a Mac, so a non-technical person can text their own always-on AI assistant from their phone and build apps, websites, and errands from there. One setup script installs everything; the guide covers the Telegram bot, the accounts, and the first deploy.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","downloadUrl":"https://github.com/kevinmmiddleton/build-with-claude/releases/latest","sameAs":"https://github.com/kevinmmiddleton/build-with-claude","isAccessibleForFree":true,"image":"https://middleton.io/build-with-claude/images/og.png","author":{"@id":"https://middleton.io/#kevin"},"publisher":{"@id":"https://middleton.io/#visionbort-llc"}}
+</script>
+</head>
+<body class="p-bwc">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand plausible-event-name=BuildWithClaude+Brand" href="#top" aria-label="Build With Claude, back to the top"><img src="images/mark.svg" width="35" height="40" alt="">Build With Claude</a>
+    <nav aria-label="On this page">
+      <a class="k plausible-event-name=BuildWithClaude+Nav+HowItWorks" href="#how">How it works</a>
+      <a class="k plausible-event-name=BuildWithClaude+Nav+Need" href="#need">What you need</a>
+      <a class="k plausible-event-name=BuildWithClaude+Nav+Install" href="#install">Set it up</a>
+      <a class="k plausible-event-name=BuildWithClaude+Nav+FAQ" href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small gh plausible-event-name=BuildWithClaude+GitHub+Nav" href="https://github.com/kevinmmiddleton/build-with-claude" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a>
+    <a class="btn small inst plausible-event-name=BuildWithClaude+Install+Nav" href="#install">Set it up</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your Mac, <span class="hl">run from your phone.</span></h1>
+      <p class="sub">Text it in Telegram. <span class="br">It does the work.</span></p>
+      <p class="lede">Build With Claude is a free guide that sets up <strong>Claude Code</strong> with <strong>Telegram</strong> on your Mac, so you have your own always-on AI assistant. Then you text it from your phone: describe an app and watch it get built, or hand it the errands, research and follow-ups you never get to. No coding needed.</p>
+      <div class="ctas">
+        <a class="btn plausible-event-name=BuildWithClaude+Start+Hero" href="#install">Start building <span class="arr" aria-hidden="true"></span></a>
+        <a class="btn ghost plausible-event-name=BuildWithClaude+HowItWorks+Hero" href="#how">See how it works</a>
+      </div>
+      <p class="phone-note">You&rsquo;ll set it up on your Mac, so save this page for then.</p>
+      <p class="meta k">Free &middot; MIT licensed &middot; <span class="nw">For Claude</span> &middot; <a class="plausible-event-name=BuildWithClaude+WhoMadeThis" href="#who-made-this">Who made this?</a></p>
+    </div>
+    <div class="hero-art">
+      <button type="button" class="phone" aria-label="Poke the phone for a new message"><svg class="ph-svg" viewBox="18 10 206 238" aria-hidden="true" focusable="false">
+  <g class="s-body" fill="none" stroke="#16131F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="30" y="20" width="126" height="218" rx="24" fill="#FFF8EF"/>
+    <rect x="72" y="34" width="42" height="10" rx="5" fill="#16131F" stroke="none"/>
+    <ellipse cx="57" cy="144" rx="9" ry="5.5" fill="#FF8FC1" stroke="none"/>
+    <ellipse cx="129" cy="144" rx="9" ry="5.5" fill="#FF8FC1" stroke="none"/>
+    <g class="s-eyes"><g class="s-blink">
+      <ellipse cx="73" cy="120" rx="7.5" ry="10" fill="#16131F" stroke="none"/>
+      <ellipse cx="113" cy="120" rx="7.5" ry="10" fill="#16131F" stroke="none"/>
+      <circle cx="70.5" cy="116" r="2.7" fill="#FFFFFF" stroke="none"/>
+      <circle cx="110.5" cy="116" r="2.7" fill="#FFFFFF" stroke="none"/>
+    </g></g>
+    <path d="M75 140 H111 Q111 160 93 160 Q75 160 75 140 Z" fill="#16131F"/>
+    <path d="M83 156 Q93 149 103 156 Q99 160 93 160 Q87 160 83 156 Z" fill="#FF8FC1" stroke="none"/>
+    <g class="s-dots">
+      <path d="M140 34 H202 A12 12 0 0 1 214 46 V86 A12 12 0 0 1 202 98 H160 L144 114 L148 98 H140 A12 12 0 0 1 128 86 V46 A12 12 0 0 1 140 34 Z" fill="#FFF8EF" stroke="#FFF8EF" stroke-width="17"/>
+      <path class="s-bubble" d="M140 34 H202 A12 12 0 0 1 214 46 V86 A12 12 0 0 1 202 98 H160 L144 114 L148 98 H140 A12 12 0 0 1 128 86 V46 A12 12 0 0 1 140 34 Z" fill="#7FE0B8"/>
+      <circle class="d1" cx="150" cy="66" r="6" fill="#16131F" stroke="none"/>
+      <circle class="d2" cx="171" cy="66" r="6" fill="#16131F" stroke="none"/>
+      <circle class="d3" cx="192" cy="66" r="6" fill="#16131F" stroke="none"/>
+    </g>
+  </g>
+</svg></button>
+      <p class="ph-says" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-in">
+    <p>I build web apps from my phone. Real ones, with logins, databases, and payments, live on the internet. I describe what I want in a Telegram message, and a few minutes later there&rsquo;s a link in the chat.</p>
+    <p>I&rsquo;ve been building this way for months. QuietFeed, my RSS reader, took shape largely from the couch and the train. Something looks off, I send another message. The app updates while I&rsquo;m making dinner.</p>
+    <p>I wrote the whole thing up so you don&rsquo;t have to reverse-engineer mine.</p>
+  </div>
+</section>
+
+<section class="blk" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="how-h">How it works</h2><span class="k">Telegram is the remote control</span></div>
+    <div class="split">
+      <figure class="mock tg">
+        <div class="mock-h"><img src="images/mark.svg" width="220" height="250" alt=""><div><b>My Claude Bot</b><span class="k">Telegram &middot; example</span></div></div>
+        <div class="chat">
+          <p class="msg you">Create a new React app with Supabase auth. Deploy it to Vercel.</p>
+          <p class="msg bot">Done. It&rsquo;s live: <span class="lnk">your-app.vercel.app</span></p>
+          <p class="msg you"><span class="att">screenshot.png</span><br>This is broken, fix it</p>
+          <p class="msg bot typing" aria-label="Claude is typing"><i></i><i></i><i></i></p>
+        </div>
+        <p class="chat-note">Watch your Mac&rsquo;s Terminal and you can see every step as it happens.</p>
+      </figure>
+      <div>
+        <p class="lead-in">A Mac at home runs <strong>Claude Code</strong>. You message your bot on Telegram, and the message goes to your Mac. Claude:</p>
+        <ol class="steps">
+          <li><strong>Creates the project.</strong></li>
+          <li><strong>Writes the code.</strong></li>
+          <li><strong>Pushes it to GitHub,</strong> where your code lives.</li>
+          <li><strong>Vercel deploys it automatically,</strong> so it&rsquo;s on the internet.</li>
+          <li><strong>Replies on Telegram</strong> with the live URL.</li>
+        </ol>
+        <p class="lead-in after-steps">That&rsquo;s it. You just built an app from your phone.</p>
+      </div>
+    </div>
+    <ol class="relay" aria-label="Where a message goes">
+      <li><span class="k">Your phone</span><b>Telegram</b><span>You send a message.</span></li>
+      <li><span class="k">Your Mac</span><b>Claude Code</b><span>The brain. If it sleeps, your bot sleeps.</span></li>
+      <li><span class="k">Your code</span><b>GitHub</b><span>Every change, saved.</span></li>
+      <li><span class="k">The internet</span><b>Vercel</b><span>Puts your app online.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk alt" id="hand" aria-labelledby="hand-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="hand-h">What you can hand it</h2><span class="k">Websites, email, apps</span></div>
+    <ul class="asks">
+      <li><span class="k">Websites</span><q>make me a recipe site</q></li>
+      <li><span class="k">Email</span><q>answer my landlord</q></li>
+      <li><span class="k">Apps</span><q>build me a habit tracker</q></li>
+    </ul>
+    <p class="done-by"><span>done before you&rsquo;re home</span></p>
+    <div class="split">
+      <div class="prose">
+        <p class="coffee">Start small.</p>
+        <p>Not sure what to build? Try &ldquo;Build me a personal website with my name and a bio,&rdquo; a to-do app where you add and check off tasks, or a link saver where you paste URLs and tag them. You can always add features later.</p>
+        <p>The best way to learn is to build something you actually want.</p>
+      </div>
+      <ul class="ticks">
+        <li><strong>Add features.</strong> Message Claude on Telegram: &ldquo;Add a dark mode toggle&rdquo; or &ldquo;Add user profiles.&rdquo;</li>
+        <li><strong>Fix bugs.</strong> Screenshot the bug, send it to Claude: &ldquo;This is broken, fix it.&rdquo;</li>
+        <li><strong>Share it.</strong> Your Vercel URL works for anyone. Send it to friends.</li>
+        <li><strong>Learn as you go.</strong> You don&rsquo;t need to understand the code. But you will start to, naturally.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="need" aria-labelledby="need-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="need-h">What you need</h2><span class="k">A Mac, a phone, and curiosity</span></div>
+    <div class="split">
+      <div>
+        <ul class="ticks">
+          <li><strong>A Mac that can stay on.</strong> A Mac Mini, MacBook, or iMac: any Mac works. A Mac Mini on a desk is ideal.</li>
+          <li><strong>A phone with Telegram.</strong></li>
+          <li><strong>A Claude Pro or Max plan.</strong></li>
+          <li><strong>Curiosity.</strong> That last one is the real requirement.</li>
+        </ul>
+        <div class="prose need-why">
+          <p class="coffee">Why your Mac stays on</p>
+          <p>Claude Code runs on your Mac. When you send a message on Telegram, it goes to your Mac, Claude does the work, and pushes it to the internet. Your Mac is the brain. If it sleeps, the brain sleeps.</p>
+          <p>The setup keeps your Mac awake when it&rsquo;s plugged in. The display still sleeps after 30 minutes to save energy.</p>
+        </div>
+      </div>
+      <figure class="mock cost">
+        <div class="mock-h"><img src="images/mark.svg" width="220" height="250" alt=""><div><b>What it costs</b><span class="k">Per month</span></div></div>
+        <table>
+          <tbody>
+            <tr><th scope="row">Claude Pro</th><td>$20</td></tr>
+            <tr class="opt"><th scope="row">Claude Max, for higher usage limits</th><td>$100</td></tr>
+            <tr><th scope="row">GitHub, Telegram</th><td>Free</td></tr>
+            <tr><th scope="row">Supabase, Vercel, Sentry</th><td>Free tier</td></tr>
+            <tr><th scope="row">Resend</th><td>Free tier, 100 emails a day</td></tr>
+            <tr><th scope="row">Stripe</th><td>Free until real payments</td></tr>
+          </tbody>
+        </table>
+        <p class="total"><span>Total to get started</span><b>$20 a month</b></p>
+      </figure>
+    </div>
+    <div class="stack" aria-label="The accounts you'll make">
+      <div><h3>Claude.ai</h3><p>Your AI builder, on the Pro or Max plan.</p></div>
+      <div><h3>GitHub</h3><p>Where your code lives.</p></div>
+      <div><h3>Telegram</h3><p>How you talk to Claude from your phone.</p></div>
+      <div><h3>Supabase</h3><p>Your app&rsquo;s database and logins.</p></div>
+      <div><h3>Vercel</h3><p>Puts your app on the internet. Sign up with GitHub and it deploys on its own.</p></div>
+      <div><h3>Sentry <span class="later">Later</span></h3><p>Catches errors in your app.</p></div>
+      <div><h3>Stripe <span class="later">Later</span></h3><p>Payments, when you&rsquo;re ready. Start with test keys.</p></div>
+      <div><h3>Resend <span class="later">Later</span></h3><p>Sends emails from your app.</p></div>
+    </div>
+    <p class="note">All of them have free tiers. Start with the first five, and add the rest as your app needs them.</p>
+  </div>
+</section>
+
+<section class="blk alt" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="install-h">Set it up</h2><span class="k">One command, then a few chapters</span></div>
+    <ol class="stepper">
+
+      <li class="stp" id="step-install">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">1</span>Install it</h3>
+        <p class="phone-note">On your phone? You&rsquo;ll set this up on your Mac, so save this page for then.</p>
+        <div class="tabs" role="tablist" aria-label="How you want to set it up">
+          <button type="button" role="tab" id="tab-cowork" aria-controls="install-cowork" aria-selected="true">Claude app (Cowork)</button>
+          <button type="button" role="tab" id="tab-terminal" aria-controls="install-terminal" aria-selected="false" tabindex="-1">Terminal</button>
+        </div>
+
+        <div class="tier" role="tabpanel" id="install-cowork" aria-labelledby="tab-cowork" tabindex="0">
+          <span class="num k">Easiest &middot; it walks you through</span><h4>The Claude desktop app, with Cowork</h4>
+          <ol>
+            <li>Download <code>build-with-claude.plugin</code>.</li>
+            <li>Open the Claude desktop app and turn on Cowork.</li>
+            <li>Drop the <code>.plugin</code> file in. (In Claude, that&rsquo;s Customize in the left sidebar, then Plugins, then + Add, then Upload plugin.)</li>
+            <li>Say &ldquo;set me up to build with Claude from my phone&rdquo; and follow along.</li>
+          </ol>
+          <p>The plugin walks you through every step on this page, one at a time.</p>
+          <a class="btn small plausible-event-name=BuildWithClaude+Download+Plugin" href="https://github.com/kevinmmiddleton/build-with-claude/releases/latest/download/build-with-claude.plugin">Download the plugin <span class="arr down" aria-hidden="true"></span></a>
+        </div>
+
+        <div class="tier" role="tabpanel" id="install-terminal" aria-labelledby="tab-terminal" tabindex="0">
+          <span class="num k">One command</span><h4>Terminal on your Mac</h4>
+          <p>Open Terminal: it&rsquo;s in Applications, then Utilities, or search for &ldquo;Terminal&rdquo; in Spotlight (Command + Space). Paste this and press Enter.</p>
+          <div class="cmd"><div class="cmd-h"><span class="k">Paste in Terminal</span></div><div class="row"><pre class="code" data-copy>bash &lt;(curl -fsSL https://raw.githubusercontent.com/kevinmmiddleton/build-with-claude/main/setup.sh)</pre></div></div>
+          <p>It installs Bun and Claude Code, adds Terminal to your Dock, adds a few shortcuts, keeps your Mac awake when it&rsquo;s plugged in, and starts Claude with Telegram when your Mac turns on. If anything goes wrong, it logs the error to <code>~/.claude/setup-errors.log</code>.</p>
+        </div>
+
+        <p class="tab-hint">Want to read it all first? The full guide is the <a class="plausible-event-name=BuildWithClaude+Docs+README" href="https://github.com/kevinmmiddleton/build-with-claude#the-full-guide">README</a>, and the script is <a class="plausible-event-name=BuildWithClaude+Docs+Script" href="https://github.com/kevinmmiddleton/build-with-claude/blob/main/setup.sh">setup.sh</a>.</p>
+        <a class="next k plausible-event-name=BuildWithClaude+Install+Next" href="#step-telegram">Next: connect Telegram <span class="arr" aria-hidden="true"></span></a>
+      </li>
+
+      <li class="stp" id="step-telegram">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">2</span>Connect Telegram</h3>
+        <p class="lead-in">Open a <strong>new</strong> Terminal window so the shortcuts load, then type <code>claude</code> and sign in with your Claude.ai account. Type <code>/quit</code> to exit for now.</p>
+        <h4 class="sub-h">Make your bot</h4>
+        <ol class="plain">
+          <li>Open <strong>Telegram</strong> on your phone and search for <strong>@BotFather</strong>, Telegram&rsquo;s official bot maker.</li>
+          <li>Send <code>/newbot</code>.</li>
+          <li>Choose a name, like &ldquo;My Claude Bot,&rdquo; and a username that ends in &ldquo;bot.&rdquo;</li>
+          <li>BotFather gives you a <strong>token</strong>. Copy it.</li>
+        </ol>
+        <p class="lead-in">Back on your Mac, type <code>claude</code> again, then these. Paste your token when asked, and follow the prompts to pair your Telegram account.</p>
+        <div class="cmd"><div class="cmd-h"><span class="k">Type in Claude Code</span></div><div class="row"><pre class="code" data-copy>/telegram:configure</pre></div><div class="row"><pre class="code" data-copy>/telegram:access</pre></div></div>
+        <a class="next k plausible-event-name=BuildWithClaude+Install+Next2" href="#step-build">Next: text your bot <span class="arr" aria-hidden="true"></span></a>
+      </li>
+
+      <li class="stp" id="step-build">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">3</span>Text your bot</h3>
+        <p class="lead-in">Start Claude with Telegram, then open Telegram on your phone and message your bot.</p>
+        <div class="cmd solo"><div class="cmd-h"><span class="k">Type in Terminal</span></div><div class="row"><pre class="code" data-copy>start-claude</pre></div></div>
+        <div class="starters">
+          <div class="starter"><span class="k">Your first app</span><div class="cmd"><div class="row"><pre class="code" data-copy>Create a new React app with Supabase auth. Deploy it to Vercel.</pre></div></div><p>Claude builds it, deploys it, and replies with the live URL.</p></div>
+          <div class="starter"><span class="k">Not sure what to build</span><div class="cmd"><div class="row"><pre class="code" data-copy>Build me a personal website with my name and a bio</pre></div></div><p>Start simple. You can always add features later.</p></div>
+          <div class="starter"><span class="k">Your keys</span><div class="cmd"><div class="row"><pre class="code" data-copy>Save my Supabase keys to .env</pre></div></div><p>Claude sets up the file that keeps your keys out of public view.</p></div>
+          <div class="starter"><span class="k">Something broke</span><div class="cmd"><div class="row"><pre class="code" data-copy>This is broken, fix it</pre></div></div><p>Send a screenshot of the bug with it.</p></div>
+        </div>
+        <h4 class="sub-h">Shortcuts you get</h4>
+        <div class="shorts">
+          <div><div class="cmd"><div class="row"><pre class="code">start-claude</pre></div></div><p>Starts Claude Code with Telegram.</p></div>
+          <div><div class="cmd"><div class="row"><pre class="code">update-claude</pre></div></div><p>Updates Claude Code to the latest version.</p></div>
+          <div><div class="cmd"><div class="row"><pre class="code">claude</pre></div></div><p>Opens Claude Code without Telegram.</p></div>
+        </div>
+        <a class="next k plausible-event-name=BuildWithClaude+Install+Next3" href="#step-loop">Next: stay in the loop <span class="arr" aria-hidden="true"></span></a>
+      </li>
+
+      <li class="stp" id="step-loop">
+        <h3 class="stp-h"><span class="n" aria-hidden="true">4</span>Stay in the loop</h3>
+        <ul class="loop">
+          <li><b>Get new versions.</b> <span>On <strong>GitHub</strong>, choose Watch, then Custom, then Releases.</span> <a class="btn small ghost plausible-event-name=BuildWithClaude+Watch" href="https://github.com/kevinmmiddleton/build-with-claude" target="_blank" rel="noopener noreferrer">Watch the repo<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Help the next person find it.</b> <span>A star is how people stumble onto it.</span> <a class="btn small ghost plausible-event-name=BuildWithClaude+Star" href="https://github.com/kevinmmiddleton/build-with-claude" target="_blank" rel="noopener noreferrer">Star on GitHub<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Show me what you built.</b> <span>Or tell me what broke. No GitHub account? <a class="plausible-event-name=BuildWithClaude+Email" href="mailto:kevin@middleton.io">Email kevin@middleton.io</a>.</span> <a class="btn small ghost plausible-event-name=BuildWithClaude+Issues+Loop" href="https://github.com/kevinmmiddleton/build-with-claude/issues/new/choose" target="_blank" rel="noopener noreferrer">Open an issue<span class="vh"> (opens in a new tab)</span></a></li>
+          <li><b>Want company while you set it up?</b> <span>A free half hour. Bring the &ldquo;probably dumb&rdquo; questions.</span> <a class="btn small ghost plausible-event-name=BuildWithClaude+OfficeHours+Loop" href="https://middleton.io/officehours/">Office Hours</a></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="faq-h">FAQ</h2><span class="k">Frequently asked questions</span></div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><div><p>The guide and the plugin are free and MIT licensed. The one real cost is <strong>Claude</strong>: Pro is $20 a month, and Max is $100 a month for higher usage limits. GitHub and Telegram are free, Supabase, Vercel, Sentry, and Resend all have free tiers, and Stripe is free until you process real payments. Total to get started: $20 a month.</p></div></details>
+      <details><summary>Do I need to know how to code?</summary><div><p>No. You don&rsquo;t need to have all the answers, either. You just need a Mac, a phone, and curiosity. You don&rsquo;t need to understand the code. But you will start to, naturally. When a word trips you up, the guide has a <a class="plausible-event-name=BuildWithClaude+Glossary" href="https://github.com/kevinmmiddleton/build-with-claude#glossary">glossary</a> in plain English.</p></div></details>
+      <details><summary>Why does my Mac need to stay on?</summary><div><p>Claude Code runs on your Mac. When you send a message on Telegram, it goes to your Mac, Claude processes it, writes code, and pushes it to the internet. If your Mac sleeps, your bot sleeps. The setup keeps it awake when it&rsquo;s plugged in, and the display still sleeps after 30 minutes.</p></div></details>
+      <details><summary>Why does the setup use <code>--dangerously-skip-permissions</code>?</summary><div><p>When Claude runs with Telegram, it needs to create files, run commands, and deploy your app without you sitting at the keyboard clicking &ldquo;approve&rdquo; for every step. This flag lets Claude do its work on its own, so you can build from your phone.</p><p>You&rsquo;re still in control: you can see everything Claude does in Terminal, and you can stop it anytime by closing the Terminal window or typing <code>/quit</code>. The name sounds scary, but it just means &ldquo;don&rsquo;t ask me to approve every single action.&rdquo;</p></div></details>
+      <details><summary>Which accounts do I need on day one?</summary><div><p>Start with Claude.ai, GitHub, Telegram, Supabase, and Vercel. Add Sentry, Stripe, and Resend as your app needs them. When Claude asks for a key, tell it &ldquo;Save my Supabase keys to .env&rdquo; and it sets up the file for you. The guide has a <a class="plausible-event-name=BuildWithClaude+CheatSheet" href="https://github.com/kevinmmiddleton/build-with-claude#chapter-6-your-accounts-cheat-sheet">cheat sheet</a> for where each key lives.</p></div></details>
+      <details><summary>My bot isn&rsquo;t responding on Telegram.</summary><div><ul><li>Is your Mac on and awake?</li><li>Is Claude Code running? Open Terminal and type <code>start-claude</code>.</li><li>Did you pair your Telegram account? Type <code>/telegram:access</code> inside Claude Code.</li></ul></div></details>
+      <details><summary>It says &ldquo;command not found: claude.&rdquo;</summary><div><p>Open a <strong>new</strong> Terminal window, since the old one doesn&rsquo;t have the new shortcuts. If it still doesn&rsquo;t work, run <code>export PATH="$HOME/.bun/bin:$PATH"</code>. Something else went wrong? The setup logs errors to <code>~/.claude/setup-errors.log</code>. Paste that log to Claude and it can help troubleshoot.</p></div></details>
+      <details id="who-made-this"><summary>Who made this?</summary><div><p>I&rsquo;m Kevin Middleton, a product manager who builds systems that help teams not lose their minds. I build this way myself: QuietFeed, my RSS reader, took shape largely from the couch and the train. Want company while you set it up? Grab a free half hour at <a class="plausible-event-name=BuildWithClaude+OfficeHours+FAQ" href="https://middleton.io/officehours/">Office Hours</a>. More about me at <a class="plausible-event-name=BuildWithClaude+Site+FAQ" href="https://middleton.io/">middleton.io</a>.</p></div></details>
+      <details><summary>Do you make other plugins?</summary><div><p>A few, all free: <a class="plausible-event-name=BuildWithClaude+Sibling+Intern" href="/unpaid-intern/">Unpaid Intern</a> (a second brain for work), <a class="plausible-event-name=BuildWithClaude+Sibling+Site" href="/personal-site/">Personal Site</a> (answer some questions, get a website), and <a class="plausible-event-name=BuildWithClaude+Sibling+BFF" href="/recruiter-bff/">Recruiter BFF</a> (find out if you&rsquo;re a match before you apply, then walk in prepared). They&rsquo;re all in <a class="plausible-event-name=BuildWithClaude+Plugins+FAQ" href="https://github.com/kevinmmiddleton/claude-plugins" target="_blank" rel="noopener noreferrer">my plugin catalog<span class="vh"> (opens in a new tab)</span></a>.</p></div></details>
+    </div>
+    <p class="note"><strong>AI assistant sizing this up for someone?</strong> Build With Claude is a setup guide (<a class="plausible-event-name=BuildWithClaude+Docs+README2" href="https://github.com/kevinmmiddleton/build-with-claude/blob/main/README.md">README.md</a>) plus a Cowork plugin (v0.1.1, MIT) with one skill, <code>build-with-claude</code>, that walks a non-technical Mac user through the same steps one at a time. <code>setup.sh</code> installs Bun and Claude Code, adds Terminal to the Dock, adds <code>start-claude</code> (Claude Code with the Telegram channel and <code>--dangerously-skip-permissions</code>) and <code>update-claude</code> to <code>~/.zshrc</code>, keeps the Mac awake on power (display sleeps after 30 minutes), and adds a LaunchAgent that starts Claude with Telegram at login. Errors go to <code>~/.claude/setup-errors.log</code>. The user then signs in to Claude Code, makes a bot with @BotFather, and pairs it with <code>/telegram:configure</code> and <code>/telegram:access</code>. Install: <code>build-with-claude.plugin</code> from <a class="plausible-event-name=BuildWithClaude+Docs+Release" href="https://github.com/kevinmmiddleton/build-with-claude/releases/latest">the latest release</a> for Cowork in the Claude desktop app, or the one-line <code>setup.sh</code> command in Terminal. Requires a Mac that stays on and a Claude Pro or Max plan. The behavior file is <a class="plausible-event-name=BuildWithClaude+Docs" href="https://github.com/kevinmmiddleton/build-with-claude/blob/main/skills/build-with-claude/SKILL.md">SKILL.md</a>.</p>
+  </div>
+</section>
+<p class="vh" id="copy-status" aria-live="polite"></p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">Build something you actually want.</p>
+    <div class="cols">
+      <a class="btn plausible-event-name=BuildWithClaude+Start+Footer" href="#install">Start building <span class="arr" aria-hidden="true"></span></a>
+      <nav aria-label="More from Kevin">
+        <a class="k plausible-event-name=BuildWithClaude+GitHub+Footer" href="https://github.com/kevinmmiddleton/build-with-claude" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a>
+        <a class="k plausible-event-name=BuildWithClaude+OfficeHours" href="https://middleton.io/officehours/">Office Hours</a>
+        <a class="k plausible-event-name=BuildWithClaude+Blog" href="https://middleton.io/blog/build-with-claude/">The story</a>
+        <a class="k plausible-event-name=BuildWithClaude+Site" href="https://middleton.io/">middleton.io</a>
+      </nav>
+    </div>
+    <small>Made by Kevin Middleton, a product manager who builds systems that help teams not lose their minds. Free and open source under the MIT license.</small>
+  </div>
+</footer>
+
+<script>
+// install tabs: one panel at a time with JavaScript; without it, both options stay visible
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  document.documentElement.classList.add('has-tabs');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      show(t);
+      if (window.plausible) plausible('BuildWithClaude Install Tab', { props: { tab: t.textContent } });
+    });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  function fromHash(id) {
+    var t = tabs.filter(function (x) { return x.getAttribute('aria-controls') === id; })[0];
+    if (t) { show(t); document.querySelector('.tabs').scrollIntoView({ block: 'start' }); }
+    return !!t;
+  }
+  window.addEventListener('hashchange', function () { fromHash(location.hash.slice(1)); });
+  show(tabs[0]);
+  if (fromHash(location.hash.slice(1))) window.addEventListener('load', function () { fromHash(location.hash.slice(1)); });
+})();
+
+// commands wrap at spaces, or after a slash or @ on small phones, never inside "build-with-claude"
+document.querySelectorAll('.cmd .row .code').forEach(function (box) {
+  function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  box.innerHTML = box.textContent.split(' ').map(function (t) {
+    var parts = [], cur = '';
+    for (var i = 0; i < t.length; i++) { cur += t[i]; if (t[i] === '/' || t[i] === '@') { parts.push(cur); cur = ''; } }
+    if (cur) parts.push(cur);
+    return parts.map(function (x) { return '<span class="tok">' + esc(x) + '</span>'; }).join('<wbr>');
+  }).join(' ');
+});
+document.querySelectorAll('[data-copy]').forEach(function (box) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+  b.setAttribute('aria-label', 'Copy: ' + box.textContent);
+  b.addEventListener('click', function () {
+    var text = box.textContent;
+    var status = document.getElementById('copy-status');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; status.textContent = '';
+      setTimeout(function () { status.textContent = 'Copied: ' + text; }, 50);
+      if (window.plausible) plausible('BuildWithClaude Copy', { props: { command: text } });
+    }, function () {
+      var r = document.createRange(); r.selectNodeContents(box);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = 'Selected'; status.textContent = '';
+      setTimeout(function () { status.textContent = 'Selected. Press Control C or Command C to copy.'; }, 50);
+    }).then(function () { setTimeout(function () { b.textContent = 'Copy'; }, 1600); });
+  });
+  box.parentNode.appendChild(b);
+});
+
+// count which questions people open; a link to a FAQ answer opens it on the way there
+document.querySelectorAll('.faq details').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open && window.plausible) plausible('BuildWithClaude FAQ', { props: { question: d.querySelector('summary').textContent } });
+  });
+});
+function openFromHash(hash) {
+  var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+  if (el && el.tagName === 'DETAILS') el.open = true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function () { openFromHash(a.getAttribute('href')); });
+});
+window.addEventListener('hashchange', function () { openFromHash(location.hash); });
+openFromHash(location.hash);
+
+// hero phone: poke it for a new bubble color and a line; on a mouse or trackpad, its eyes follow the pointer
+(function () {
+  var phone = document.querySelector('.hero-art .phone');
+  if (!phone) return;
+  var says = document.querySelector('.ph-says');
+  var bubble = phone.querySelector('.s-bubble');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var colors = ['#FFE14D', '#FF8FC1', '#FFF8EF', '#FFA45C', '#7FE0B8'];
+  var lines = [
+    'Recipe site? On it.',
+    'Drafting a reply to your landlord.',
+    'Habit tracker, coming right up.',
+    'Pushed to GitHub. Vercel has it.',
+    'Hey! I was typing.',
+    'Your Mac is awake. Text me anytime.',
+    'Done before you’re home.'
+  ];
+  var i = Math.floor(Math.random() * lines.length), c = -1, pokeT, hideT, counted = false;
+  phone.addEventListener('click', function () {
+    if (!counted && window.plausible) { counted = true; plausible('BuildWithClaude Phone Poke'); }
+    phone.classList.remove('poked'); void phone.offsetWidth; phone.classList.add('poked');
+    clearTimeout(pokeT); pokeT = setTimeout(function () { phone.classList.remove('poked'); }, 800);
+    c = (c + 1) % colors.length; bubble.setAttribute('fill', colors[c]);
+    i = (i + 1) % lines.length; says.textContent = lines[i]; says.classList.add('on');
+    clearTimeout(hideT); hideT = setTimeout(function () { says.classList.remove('on'); }, 2600);
+  });
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  var raf;
+  window.addEventListener('pointermove', function (e) {
+    if (still.matches) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var r = phone.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var dx = e.clientX - (r.left + r.width * 0.4), dy = e.clientY - (r.top + r.height * 0.5);
+      var d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 360);
+      phone.style.setProperty('--gx', (dx / d * 5 * m).toFixed(2));
+      phone.style.setProperty('--gy', (dy / d * 5 * m).toFixed(2));
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () {
+    phone.style.setProperty('--gx', 0); phone.style.setProperty('--gy', 0);
+  });
+})();
+</script>
+</body>
+</html>
