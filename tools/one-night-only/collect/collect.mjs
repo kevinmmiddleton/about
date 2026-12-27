@@ -185,7 +185,7 @@ async function runSource(mod, ctx, args) {
     return {
       id: mod.id, ok: true,
       screenings: out.screenings || [], venues: out.venues || [],
-      filmYears: out.filmYears || null,
+      filmYears: out.filmYears || null, emptyProof: out.emptyProof || null,
       stats: out.stats || {}, notes: out.notes || [], ms: Date.now() - started,
     };
   } catch (err) {
@@ -644,6 +644,8 @@ async function main() {
   const violations = [];
   const warnings = [];
   const emptied = new Set();   // demoted zeroes: publish, but treat as down
+  const offSeason = new Set(); // proven off-season zeroes: same handling, own label
+  const nyMonth = Number(localDate(ctx.now).slice(5, 7));
   for (const r of results) {
     if (!r.ok) continue;
     const prior = state.sources[r.id] || {};
@@ -651,7 +653,24 @@ async function main() {
     const lastOk = prior.last_ok_count || 0;
     const high = prior.high_water || 0;
     const acked = args.acceptZero.includes(r.id);
-    if (n === 0 && high >= GUARD.zeroFloor && high < GUARD.vetoFloor && !acked) {
+    // The off-season rule. A seasonal source (one that exports offSeasonMonths)
+    // may return zero without a human only when BOTH hold: it is one of those
+    // months in New York, AND the source proved its upstream feed is alive and
+    // simply has nothing in it (r.emptyProof.verified). In season, or with no
+    // proof, the zero guard below applies exactly as before. Held as stale like
+    // a demoted zero, so nothing is tombstoned on the strength of an empty feed.
+    const mod = SOURCES.find((m) => m.id === r.id);
+    const seasonal = Array.isArray(mod && mod.offSeasonMonths) && mod.offSeasonMonths.includes(nyMonth);
+    if (n === 0 && high >= GUARD.zeroFloor && !acked && seasonal &&
+        r.emptyProof && r.emptyProof.verified) {
+      emptied.add(r.id);
+      offSeason.add(r.id);
+      warnings.push(
+        `${r.id}: returned ZERO screenings, accepted as off season (month ${nyMonth}).\n` +
+        `    ${r.emptyProof.detail}.\n` +
+        '    Publishing without it; anything it listed before carries forward as stale.'
+      );
+    } else if (n === 0 && high >= GUARD.zeroFloor && high < GUARD.vetoFloor && !acked) {
       emptied.add(r.id);
       warnings.push(
         `${r.id}: returned ZERO screenings (best ever ${high}, last good run ${lastOk}).\n` +
@@ -880,13 +899,15 @@ async function main() {
       // against zero.
       nextState.sources[mod.id] = {
         label: mod.label,
-        status: 'empty',
+        status: offSeason.has(mod.id) ? 'off-season' : 'empty',
         stale: true,
         last_change_at: prior.last_change_at || null,
         last_ok_count: prior.last_ok_count || 0,
         high_water: prior.high_water || 0,
-        consecutive_failures: (prior.consecutive_failures || 0) + 1,
-        last_error: 'returned zero screenings (below the veto floor)',
+        consecutive_failures: offSeason.has(mod.id) ? 0 : (prior.consecutive_failures || 0) + 1,
+        last_error: offSeason.has(mod.id)
+          ? 'off season: feed is healthy and has no screenings'
+          : 'returned zero screenings (below the veto floor)',
       };
     } else if (r.ok) {
       const n = r.screenings.length;
@@ -931,6 +952,7 @@ async function main() {
     const r = results.find((x) => x.id === mod.id);
     const st = nextState.sources[mod.id];
     const mark = !r ? 'not run'
+      : offSeason.has(mod.id) ? 'ZERO (off season, using last good data)'
       : emptied.has(mod.id) ? 'ZERO (stale, using last good data)'
       : r.ok ? `${r.screenings.length}`
       : 'FAILED (stale, using last good data)';

@@ -120,6 +120,16 @@ the split over as two structured fields.
    listing on the site for fifteen days, and an unrelated NYC Open Data schema
    change sat undetected behind the refusal the whole time.
 
+   A **seasonal** source (one that exports `offSeasonMonths`, today only
+   `nyc-parks`) gets one more way through, and only off season. In those
+   months its zero is accepted without a human when the source also returns
+   `emptyProof.verified`: for Parks, a second query of the same dataset shows
+   100+ events, categories populated, and a window running from about today to
+   at least a week out, just with no films in it. It is held stale like a
+   demoted zero, so nothing is tombstoned. In season, or without that proof,
+   the guard is unchanged. This exists because the last Parks film of 2026 was
+   on 2026-12-09 and the guard then refused every run from 2026-12-20 on.
+
    Which is also why `.github/workflows/one-night-only.yml` runs
    `tools/one-night-only/notify-stale.mjs` on failure. A red run in the Actions
    tab is not a notification. After three failures in a row (more than a day at

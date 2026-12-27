@@ -64,6 +64,13 @@ export const profile = {
 };
 const RESOURCE = 'https://data.cityofnewyork.us/resource/w3wp-dpdi.json';
 
+// Outdoor movie season is roughly May to October. In these months an empty
+// film list is the normal state of the feed, not a parser failure: the last
+// film row of 2026 was on 2026-12-09, and the zero guard then refused every
+// run from 2026-12-20 on. collect.mjs reads this, and only accepts a zero in
+// these months when proveEmpty() shows the feed itself is healthy.
+export const offSeasonMonths = [11, 12, 1, 2, 3, 4];
+
 const SELECT = [
   'guid', 'title', 'starttime', 'endtime',
   'parknames', 'parkids', 'location', 'coordinates', 'categories',
@@ -182,6 +189,13 @@ export async function collect(ctx) {
   const today = localDate(ctx.now);
   assertWindow(id, screenings, shiftDate(today, -3), shiftDate(today, 21));
 
+  // A zero from this source is only believable if the feed itself is provably
+  // alive. See proveEmpty() and the off-season rule in collect.mjs.
+  const emptyProof = screenings.length === 0 && rows.length === 0
+    ? await proveEmpty(ctx, today)
+    : null;
+  if (emptyProof) notes.push(`empty check: ${emptyProof.detail}`);
+
   if (reviewFlags) {
     notes.push(
       `${reviewFlags} rows mention a presenter or partner in the description; ` +
@@ -197,7 +211,69 @@ export async function collect(ctx) {
       reviewFlags,
     },
     notes,
+    emptyProof,
   };
+}
+
+// What a healthy "Upcoming 14 Days" feed looks like, measured 2026-12-27 with
+// zero film rows in it: 482 events, 473 with categories, earliest today,
+// latest fourteen days out. The thresholds sit well under that so an ordinary
+// quiet week passes and a broken feed does not.
+const HEALTH = {
+  minRows: 100,
+  minCategorisedShare: 0.8,
+  // The earliest event must be no more than this many days before today. An
+  // abandoned dataset keeps serving its last window, and that window drifts
+  // into the past. That is exactly what happened to the seven sibling datasets.
+  maxEarliestLagDays: 2,
+  // The latest event must reach at least this far ahead, or the window has
+  // shrunk and the empty film list means nothing.
+  minLatestLeadDays: 7,
+};
+
+/**
+ * Called only when the film query came back empty. Asks the same dataset, with
+ * no category filter, whether it is alive: enough rows, the `categories` field
+ * still populated (so the filter is not silently matching a renamed column),
+ * and a rolling window that starts around today and reaches a week out.
+ *
+ * Returns { verified, detail }. `verified` is evidence that the feed is
+ * healthy and simply has no films in it. It is NOT permission to publish on its
+ * own: collect.mjs also requires the date to be in this source's off season.
+ * A probe that cannot run (HTTP error, odd body) is not verified, never a throw,
+ * so the zero guard keeps the final say.
+ */
+async function proveEmpty(ctx, today) {
+  const select = 'count(*) as n, count(categories) as with_categories, ' +
+    'min(starttime) as earliest, max(starttime) as latest';
+  const url = `${RESOURCE}?$select=${encodeURIComponent(select)}`;
+  let row;
+  try {
+    const res = await fetchText(url, {
+      cache: ctx.cache, expect: /application\/json/i, accept: 'application/json',
+      minDelayMs: 1000,
+    });
+    const parsed = JSON.parse(res.body);
+    row = Array.isArray(parsed) ? parsed[0] : null;
+  } catch (err) {
+    return { verified: false, detail: `health probe failed (${err && err.message ? err.message.split('\n')[0] : err})` };
+  }
+  if (!row) return { verified: false, detail: 'health probe returned no row' };
+
+  const n = Number(row.n) || 0;
+  const withCat = Number(row.with_categories) || 0;
+  const earliest = dateOnly(row.earliest);
+  const latest = dateOnly(row.latest);
+  const detail = `feed has ${n} event(s), ${withCat} with categories, ` +
+    `${earliest || '?'} to ${latest || '?'}, none of them film`;
+  const problems = [];
+  if (n < HEALTH.minRows) problems.push(`under ${HEALTH.minRows} events`);
+  if (n && withCat / n < HEALTH.minCategorisedShare) problems.push('categories mostly missing');
+  if (!earliest || earliest < shiftDate(today, -HEALTH.maxEarliestLagDays)) problems.push('window is stale');
+  if (!latest || latest < shiftDate(today, HEALTH.minLatestLeadDays)) problems.push('window is short');
+  return problems.length
+    ? { verified: false, detail: `${detail}; NOT healthy: ${problems.join(', ')}` }
+    : { verified: true, detail };
 }
 
 /**
