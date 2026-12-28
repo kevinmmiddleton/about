@@ -1,5 +1,7 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: "Kevin Middleton: Open Knowledge Bundle"
+description: A machine-readable OKF bundle of Kevin's profile, systems, methods, and work as cross-linked Markdown concepts, built for AI agents.
 ---
 
 # Kevin Middleton: Open Knowledge Bundle
@@ -32,4 +34,4 @@ Source of truth for this content is the website at https://middleton.io. Files i
 - [`contact.md`](contact.md): how to reach Kevin
 - [`log.md`](log.md): change history for this bundle
 
-Last reviewed: 2026-12-07. OKF spec version targeted: v0.2.
+Last reviewed: 2026-12-07. OKF spec version targeted: v0.3.
