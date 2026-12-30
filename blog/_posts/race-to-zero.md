@@ -25,11 +25,21 @@ I will say if everyone can run their own model at home it would change everythin
 
 [Kevin: why would it change everything? One or two lines, e.g. owning your own context and model.]
 
+Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
+
+> "...We will all recognize that obviously the A.I. is going to be better at making money than us. We're such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans."
+>
+> ([The New York Times, Dec 29, 2026](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html))
+
 Been using AI for an actual helpful thing: one of my best friends with a small business, helping him apply for grants and fix some of his outdated registrations so he can finance some new vehicles for his medical transportation business.
 
 My agent emails him weekly for new grant opportunities, and we're building a re-usable profile so that every grant answer can be re-used for future grants.
 
 He runs every aspect of the business himself, so it's difficult for him to do these kinds of things.
+
+… with the Alex Wang thing… I hate that bad people become so fucking RICH
+
+Like... my personal limiter is what has kept me where I am, and I am OK with that, but man, does this fucking SUCK
 
 Still trying to figure out economic abundance.
 
