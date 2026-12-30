@@ -1,5 +1,5 @@
 ---
-title: "We're in a weird place"
+title: We're in a weird place
 slug: weird-place
 status: draft
 published_at: 2026-12-30
@@ -12,26 +12,33 @@ tags:
   - AI
 featured: false
 sort_order: null
-excerpt: "I don't think AI is going to lead us into abundance, not for everyone."
+excerpt: I don't think AI is going to lead us into abundance, not for everyone.
 cover_image: ''
 cover_alt: ''
+og_image: ''
+cover_full: false
 lede_align: left
+title_break: false
 linkedin_url: ''
 ---
 
-We're in a weird place.
+AI, AI, AI, AI, AI. Ah!!! We're in a weird place right now.
 
-I'm worried about if people understand where we are, and where things could go.
+Yes, another post about AI. Groundbreaking. But, I am worried if enough people really understand where we are in this moment, and where things could go. Or if they've even heard and understand the arguments being made right now.
 
-I don't think AI is going to be used by everyone, not by a long shot. But also it's being put in everything, and people using it do get some advantages.
+I don't think AI is going to be used by everyone, not by a long shot. But also it's being put in everything, a lot of people are using it against their will, and other people are using it to their advantage.
 
-My friend was shocked last night that I had my agent do a live chat with a support agent (a real human, not a bot), and provided screenshots in real time and followed up with the requests of the agent in real time. Again not necessarily groundbreaking but this wasn't possible a year ago, not at this level.
+My friend was shocked the other night that I had my agent do a live chat with a support agent (a real human, not a bot) to troubleshoot an issue, and provided screenshots in real time and followed up with the requests of the agent in real time. This is not necessarily earth-shattering but this wasn't possible a year ago, not at this level.
 
-My mom, though, doesn't use AI, and probably won't, but she will be impacted by AI, even if it's just how her medical services are determined, or even the media she consumes.
+Some of my family and a few friends don't really use AI, and they probably won't, but they'll be impacted by AI, even if it's just how their medical services are determined, or even the media they consume.
 
-Most job roles, especially if you're any kind of knowledge worker, mention AI. Funny bc if a job talks about "crypto" it's on my personal ban list, but I can make no such rule about "AI".
+AI has already fully taken over at work (at least anywhere there are computers). Most job postings, especially for any kind of knowledge work, mention AI. [pull a quote from here: [https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings](https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings)] When the AI backlash began you could avoid any jobs for AI labs or AI roles. [maybe use a quote from here: [https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a](https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a)] Personally, if a job mentions anything about "crypto" it's no for me, but I (and probably you, too) can't ignore every job that mentions "AI" because it's everywhere and we all still need to work, though a bunch of tech CEO's are saying that AI will lead to "super abundance" for everyone... more on that later.
 
-Like I said, it's a weird time.
+## What's next and should we be worried?
+
+There's a large distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for fun!
+
+### Total AI Doom
 
 I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
 
