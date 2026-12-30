@@ -21,6 +21,8 @@ linkedin_url: ''
 
 We're in a weird place.
 
+I'm worried about if people understand where we are, and where things could go.
+
 I don't think AI is going to be used by everyone, not by a long shot. But also it's being put in everything, and people using it do get some advantages.
 
 My friend was shocked last night that I had my agent do a live chat with a support agent (a real human, not a bot), and provided screenshots in real time and followed up with the requests of the agent in real time. Again not necessarily groundbreaking but this wasn't possible a year ago, not at this level.
