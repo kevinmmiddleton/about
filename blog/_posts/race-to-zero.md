@@ -59,6 +59,18 @@ This works, for now. What happens when everyone's agent is applying for grants? 
 
 Give me those Star Trek replicators on every corner.
 
+We're in a weird place.
+
+I don't think AI is going to be used by everyone, not by a long shot. But also it's being put in everything, and people using it do get some advantages.
+
+My friend was shocked last night that I had my agent do a live chat with a support agent (a real human, not a bot), and provided screenshots in real time and followed up with the requests of the agent in real time. Again not necessarily groundbreaking but this wasn't possible a year ago, not at this level.
+
+My mom, though, doesn't use AI, and probably won't, but she will be impacted by AI, even if it's just how her medical services are determined, or even the media she consumes.
+
+Most job roles, especially if you're any kind of knowledge worker, mention AI. Funny bc if a job talks about "crypto" it's on my personal ban list, but I can make no such rule about "AI".
+
+Like I said, it's a weird time.
+
 What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
 
 What I do… in my free time, is figure out how I can take any extra bandwidth I have to help my friends figure this shit out. I've met with dozens of people to talk about career, helping people figure out this shit, I've shared a lot of the things I've built to help people. It's kinda all we can do right now, other than… ya know… VOTE.
