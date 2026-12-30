@@ -41,9 +41,15 @@ He runs every aspect of the business himself, so it's difficult for him to do th
 
 Like... my personal limiter is what has kept me where I am, and I am OK with that, but man, does this fucking SUCK
 
+If I had no morals and just pedal to the metal… and no loyalty and willing to lie, cheat, and steal… sure, I could be very rich, but because I don't and I'm not… then… working class!
+
+Have you watched "The Altruists"
+
 Still trying to figure out economic abundance.
 
-So... everyone gets the tools, bc they will… so everyone will be able to edge out others with AI… I mean, even looking at my micro example, helping my friend apply to grants with AI. This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
+So... everyone gets the tools, bc they will… so everyone will be able to edge out others with AI… I mean, even looking at my micro example, helping my friend apply to grants with AI.
+
+This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
 
 What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
 
