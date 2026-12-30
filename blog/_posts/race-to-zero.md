@@ -51,6 +51,10 @@ So... everyone gets the tools, bc they will… so everyone will be able to edge 
 
 This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
 
+¯\\\_(ツ)\_/¯
+
+Give me those Star Trek replicators on every corner.
+
 What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
 
 What I do… in my free time, is figure out how I can take any extra bandwidth I have to help my friends figure this shit out. I've met with dozens of people to talk about career, helping people figure out this shit, I've shared a lot of the things I've built to help people. It's kinda all we can do right now, other than… ya know… VOTE.
