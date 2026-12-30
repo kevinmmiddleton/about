@@ -1,0 +1,42 @@
+---
+title: '[Kevin: title. Working title: Race to zero]'
+slug: race-to-zero
+status: draft
+published_at: 2026-12-30
+updated_at: ''
+topic: Tech & Society
+topic_new: ''
+series: ''
+series_order: null
+tags:
+  - AI
+featured: false
+sort_order: null
+excerpt: '[Kevin: one-line excerpt]'
+cover_image: ''
+cover_alt: ''
+lede_align: left
+linkedin_url: ''
+---
+
+I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
+
+I will say if everyone can run their own model at home it would change everything.
+
+[Kevin: why would it change everything? One or two lines, e.g. owning your own context and model.]
+
+Been using AI for an actual helpful thing: one of my best friends with a small business, helping him apply for grants and fix some of his outdated registrations so he can finance some new vehicles for his medical transportation business.
+
+My agent emails him weekly for new grant opportunities, and we're building a re-usable profile so that every grant answer can be re-used for future grants.
+
+He runs every aspect of the business himself, so it's difficult for him to do these kinds of things.
+
+Still trying to figure out economic abundance.
+
+So... everyone gets the tools, bc they will… so everyone will be able to edge out others with AI… I mean, even looking at my micro example, helping my friend apply to grants with AI. This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
+
+What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
+
+What I do… in my free time, is figure out how I can take any extra bandwidth I have to help my friends figure this shit out. I've met with dozens of people to talk about career, helping people figure out this shit, I've shared a lot of the things I've built to help people. It's kinda all we can do right now, other than… ya know… VOTE.
+
+[Kevin: how does it end? What do you think happens if AI really does go to $0, or what should people do about it?]
