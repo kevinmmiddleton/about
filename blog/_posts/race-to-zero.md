@@ -31,6 +31,10 @@ Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
 >
 > ([The New York Times, Dec 29, 2026](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html))
 
+His apology on X: "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
+
+Don't worry guys he's sorry!!! They made him say it! It was private! D'oh! Oopsy!
+
 Been using AI for an actual helpful thing: one of my best friends with a small business, helping him apply for grants and fix some of his outdated registrations so he can finance some new vehicles for his medical transportation business.
 
 My agent emails him weekly for new grant opportunities, and we're building a re-usable profile so that every grant answer can be re-used for future grants.
