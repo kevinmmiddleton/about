@@ -1,0 +1,103 @@
+---
+title: "We're in a weird place (v2, rearranged)"
+slug: weird-place-v2
+status: draft
+published_at: 2026-12-30
+updated_at: ''
+topic: Tech & Society
+topic_new: ''
+series: ''
+series_order: null
+tags:
+  - AI
+featured: false
+sort_order: null
+excerpt: I don't think AI is going to lead us into abundance, not for everyone.
+cover_image: ''
+cover_alt: ''
+og_image: ''
+cover_full: false
+lede_align: left
+title_break: false
+linkedin_url: ''
+---
+
+AI, AI, AI, AI, AI. Ah!!! We're in a weird place right now.
+
+Another think piece about AI. Groundbreaking. But, I am worried if enough people really understand where we are in this moment, and where things could go. Or if they've even heard and understand the arguments being made right now. Some folks are talking armageddon and "guardrails" and others are moving through the world as if it doesn't exist. But it very much does, and although it's overwhelming we shouldn't ignore the potential impacts. And I know being forced to learn things is annoying, but here we are.
+
+AI isn't going to be intentionally used by everyone, not by a long shot. But also it's being put in everything, a lot of people are using it against their will, and other people are using it to their advantage over you, maybe. That last part should get your attention.
+
+### Your friends and neighbors are using AI to their advantage
+
+My friend was shocked the other night that I had my agent do a live chat with a support agent (a real human, not a bot) to troubleshoot an issue, and provided screenshots in real time and followed up with the requests of the agent in real time. This is not necessarily earth-shattering but this wasn't possible a year ago, not at this level. The next part, I think, is more attention-grabbing. We're also building him a grant search system that emails him weekly about grant opportunities. These are opportunities that he wouldn't have had time to search for on his own. On the surface, this is great (we both sure think so)! And it will give him an advantage over other small businesses competing for grants. I don't think I'd be so happy if I was competing for those grants and lacked the resources or skills to find them, though. But they'll probably never find out why they're being left behind, and that's kind of the problem, _yeah_?
+
+Some of my family and a few friends don't really use AI, and they probably won't, but they'll surely be impacted by AI, even if it's just how their medical services are determined, or even the media they consume.
+
+AI is already everywhere at work (at least anywhere there are computers). Most job postings, especially for any kind of knowledge work, mention AI. [pull a quote from here: [https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings](https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings)] When the AI backlash began you could avoid any jobs for AI labs or AI roles. [maybe use a quote from here: [https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a](https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a)] Personally, if a job mentions anything about "crypto" it's no for me, but I (and probably you, too) can't ignore every job that mentions "AI" because it's everywhere and we all still need to work, though a bunch of tech CEOs are saying that AI will lead to "super abundance" for everyone... more on that later.
+
+The AI backlash has been real, and having significant impacts that cross political lines. It seems all kinds of folks want nothing to do with AI. Nobody wants a data center in their backyard ([Gallup](https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx)), schools just won a battle against removing AI from Google products ([Gothamist](https://gothamist.com/news/google-to-let-nyc-schools-opt-out-of-ai-search-features-under-1-billion-settlement)), candidates want AI out of the hiring process ([NYC DCWP](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf), [Fast Company](https://www.fastcompany.com/91639472/people-cant-stop-trolling-ai-job-interviewers)), and Californians are demanding the right to always speak to a human ([The Washington Post](https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/)).
+
+## What's next and should we be worried?
+
+There's a large distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for fun!
+
+### Total AI Doom
+
+[Kevin: the Tao Lin video could go here, if you want it in]
+
+Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
+
+> "...We will all recognize that obviously the A.I. is going to be better at making money than us. We're such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans."
+>
+> ([The New York Times, Dec 29, 2026](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html))
+
+His apology on X: "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
+
+Don't worry guys he's sorry!!! They made him say it! It was private! D'oh! Oopsy!
+
+… with the Alex Wang thing… I hate that bad people become so fucking RICH
+
+Like... my personal limiter is what has kept me where I am, and I am OK with that, but man, does this fucking SUCK
+
+If I had no morals and just pedal to the metal… and no loyalty and willing to lie, cheat, and steal… sure, I could be very rich, but because I don't and I'm not… then… working class!
+
+### Total nothing-burger
+
+I think we're in a weird time, because it's so expensive now, it will impact our economy, there's no way we're avoiding an economic downturn, and there's no way that every AI company is going to survive. They're no different than any other company during a bust.
+
+If AI turns into a commodity and goes to $0 or at least near it, I think it will return to what it really is meant to be: a thing that helps us get our work done. What we wanted Clippy to be in the 90s.
+
+I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
+
+### Where I land
+
+Have you watched "The Altruists"
+
+Still trying to figure out economic abundance.
+
+So... everyone gets the tools, bc they will… so everyone will be able to edge out others with AI… I mean, even looking at my micro example, helping my friend apply to grants with AI.
+
+This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
+
+I don't think that AI is going to lead us into abundance, not for everyone. I think the people who figure out how to leverage it in the right window will benefit, for a time. Once enough of the population knows how to leverage AI, that advantage will disappear, especially if AI fully commoditizes. I am not an AI doomer, but I do think we're about to go through a storm of an unknown size and impact, and after we'll have to pick up the pieces. It could be a light sprinkle or a class 5 hurricane, and the fact that enough people aren't even tuned in to realize is what worries me, but like with most new technology there are the folks that are on the bleeding edge and everyone else. Usually that's fine, but in this case, something this potentially world-changing and people not even realizing how impactful it could be is the worrying part. People talk about the industrial revolution being world-changing, and it was, but it didn't happen in the span of 5 years, it was spread over 100.
+
+¯\\\_(ツ)\_/¯
+
+Give me those Star Trek replicators on every corner.
+
+### What I want
+
+I will say if everyone can run their own model at home it would change everything.
+
+I've shared my thoughts on owning your context and I have most all of my own context on my Mac mini, but as soon as I'm able, I want to host my own model, too. The idea of owning both my full context, model, and full privacy is what we should all demand. It's just that the models aren't quite there yet (and why AI companies want to ban open weight models).
+
+If we could all host our own models on say a family-shared device as I've proposed, we could all use our own agents to help with all sorts of projects for work and home, and we'd retain all of our privacy, too. We could leverage personal agents to help with our personal and business pursuits, truly save time, and with the right equipment, worth the investment. We're not there yet cost-wise, but I really do think that as AI fully commodifies and races to $0, we'll all benefit, just not right now.
+
+There's been a lot of talk of a permanent underclass, the majority of folks who aren't AI-native who fall behind and will never be able to catch up. Hopefully this doesn't come to pass, and if AI truly becomes commodified then it won't.
+
+### What I'm doing about it
+
+What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
+
+What I do… in my free time, is figure out how I can take any extra bandwidth I have to help my friends figure this shit out. I've met with dozens of people to talk about career, helping people figure out this shit, I've shared a lot of the things I've built to help people. It's kinda all we can do right now, other than… ya know… VOTE.
