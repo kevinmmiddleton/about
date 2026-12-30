@@ -24,13 +24,15 @@ linkedin_url: ''
 
 AI, AI, AI, AI, AI. Ah!!! We're in a weird place right now.
 
-Yes, another post about AI. Groundbreaking. But, I am worried if enough people really understand where we are in this moment, and where things could go. Or if they've even heard and understand the arguments being made right now.
+Another think piece about AI. Groundbreaking. But, I am worried if enough people really understand where we are in this moment, and where things could go. Or if they've even heard and understand the arguments being made right now. Some folks are talking armageddon and "guardrails" and others are moving through the world as if it doesn't exist. But it very much does, and although it's overwhelming we shouldn't ignore the potential impacts. And I know being forced to learn things is annoying, but here we are.
 
-I don't think AI is going to be used by everyone, not by a long shot. But also it's being put in everything, a lot of people are using it against their will, and other people are using it to their advantage.
+AI isn't going to be intentionally used by everyone, not by a long shot. But also it's being put in everything, a lot of people are using it against their will, and other people are using it to their advantage over you, maybe. That last part should get your attention.
 
-My friend was shocked the other night that I had my agent do a live chat with a support agent (a real human, not a bot) to troubleshoot an issue, and provided screenshots in real time and followed up with the requests of the agent in real time. This is not necessarily earth-shattering but this wasn't possible a year ago, not at this level.
+### Your friends and neighbors are using AI to their advantage
 
-Some of my family and a few friends don't really use AI, and they probably won't, but they'll be impacted by AI, even if it's just how their medical services are determined, or even the media they consume.
+My friend was shocked the other night that I had my agent do a live chat with a support agent (a real human, not a bot) to troubleshoot an issue, and provided screenshots in real time and followed up with the requests of the agent in real time. This is not necessarily earth-shattering but this wasn't possible a year ago, not at this level. The next part, I think, is more attention-grabbing. We're also building him a grant search system that emails him weekly about grant opportunities. These are opportunities that he wouldn't have had time to search for on his own. On the surface, this is great (we both sure think so)! And it will give him an advantage over other small businesses competing for grants. I don't think I'd be so happy if I was competing for those grants and lacked the resources or skills to find them, though. But they'll probably never find out why they're being left behind, and that's kind of the problem, _yeah_?
+
+Some of my family and a few friends don't really use AI, and they probably won't, but they'll surely be impacted by AI, even if it's just how their medical services are determined, or even the media they consume.
 
 AI has already fully taken over at work (at least anywhere there are computers). Most job postings, especially for any kind of knowledge work, mention AI. [pull a quote from here: [https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings](https://www.ashbyhq.com/talent-trends-report/reports/ai-job-postings)] When the AI backlash began you could avoid any jobs for AI labs or AI roles. [maybe use a quote from here: [https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a](https://www.wsj.com/cio-journal/the-ai-backlash-builds-3831754a)] Personally, if a job mentions anything about "crypto" it's no for me, but I (and probably you, too) can't ignore every job that mentions "AI" because it's everywhere and we all still need to work, though a bunch of tech CEO's are saying that AI will lead to "super abundance" for everyone... more on that later.
 
