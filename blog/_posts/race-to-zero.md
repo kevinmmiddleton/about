@@ -23,7 +23,11 @@ I wonder if open weight models will basically neuter companies charging and brin
 
 I will say if everyone can run their own model at home it would change everything.
 
-[Kevin: why would it change everything? One or two lines, e.g. owning your own context and model.]
+I've shared my thoughts on owning your context and I have most all of my own context on my Mac mini, but as soon as I'm able, I want to host my own model, too. The idea of owning both my full context, model, and fully privacy is what we should all demand. It's just that the models aren't quite there yet (and why AI companies want to ban open weight models).
+
+If we could all host our own models on say a family-shared device as I've proposed, we could all use our own agents to help with all sorts of projects for work and home, and we'd retain all of our privacy, too. We could leverage personal agents to help with our personal and business pursuits, truly save time, and with the right equipment, worth the investment. We're not there yet cost-wise, but I really do think that as AI fully commodifies and races to $0, we'll all benefit, just not right now.
+
+There's been a lot of talk of a permanent underclass, the majority of folks who aren't AI-native who fall behind and will never be able to catch up. Hopefully this doesn't come to pass, and if AI truly becomes commodified then it won't.
 
 Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
 
