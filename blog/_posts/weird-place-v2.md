@@ -1,5 +1,5 @@
 ---
-title: "We're in a weird place (v2, rearranged)"
+title: We're in a weird place (v2, rearranged)
 slug: weird-place-v2
 status: draft
 published_at: 2026-12-30
@@ -54,13 +54,7 @@ Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
 
 His apology on X: "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
 
-Don't worry guys he's sorry!!! They made him say it! It was private! D'oh! Oopsy!
-
-… with the Alex Wang thing… I hate that bad people become so fucking RICH
-
-Like... my personal limiter is what has kept me where I am, and I am OK with that, but man, does this fucking SUCK
-
-If I had no morals and just pedal to the metal… and no loyalty and willing to lie, cheat, and steal… sure, I could be very rich, but because I don't and I'm not… then… working class!
+But don't worry everyone, he's sorry!!! They made him say it! It was private! D'oh! Oopsy!
 
 ### Total nothing-burger
 
