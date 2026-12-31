@@ -46,7 +46,7 @@ So if AI is so dangerous, and it needs guardrails, why aren't we doing something
 
 So here we are, Pandora's box cracked open and all we're talking about is maybe [slowing it down](https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai), but no talk of stopping it. Because maybe it will cure cancer! But also maybe [might kill everyone?](https://www.cnn.com/2026/09/17/tech/how-will-ai-exterminate-humanity-cec)
 
-There's a a huge distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for _fun_!
+There's a huge distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for _fun_!
 
 ### Scenario 1: Total AI Doom
 
@@ -62,7 +62,7 @@ People are reacting to [this recent interview](https://youtu.be/OPZCQk8jF-I) wit
 
 He's pretty flippant while also not being an expert on every facet, which makes him both scary and an unreliable narrator. I think my obligation is to explain this to my friends and family and tell them they need to know about this even if they don't want to engage with it.
 
-And not to be outdone, it was [recently revealed that Alexandr Wang, Meta's head of AI](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?unlocked_article_code=1.blE.m9y0.aRGp0Dl_r52V&smid=nytcore-ios-share), describing HUMANS (_yay_):
+And not to be outdone, it was [recently revealed how Alexandr Wang, Meta's head of AI](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?unlocked_article_code=1.blE.m9y0.aRGp0Dl_r52V&smid=nytcore-ios-share), describes HUMANS (_yay_):
 
 > "...We will all recognize that obviously the A.I. is going to be better at making money than us. We're such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans."
 >
@@ -72,17 +72,17 @@ Which was followed (of course) by [Wang's apology on X](https://x.com/alexandr_w
 
 **But don't worry everyone, he's _sorry_!!! They made him say it! It was private! D'oh! Oopsy!**
 
-So, all the talk about AI having a 10-20% chance of killing us all? I think AI on its own... I'd say not so much, because we can actually unplug AI, physically it requires power to operate. I think my AI doomsday scenario involves humans leveraging AI in nefarious ways. I kind of liken this to 3D printed guns... I really loathe the idea, but I also don't know how to stop 3D printers from creating weapons. My prediction: we're far from finished from this discussion for good reason. While AI is not inevitable this years' long discussion about AI is far from over.
+So, all the talk about AI having a [greater than 10% chance](https://www.cnn.com/2026/09/17/tech/how-will-ai-exterminate-humanity-cec) of killing us all? I think AI on its own... I'd say not so much, because we can actually unplug AI, physically it requires power to operate. I think my AI doomsday scenario involves humans leveraging AI in nefarious ways. I kind of liken this to 3D printed guns... I really loathe the idea, but I also don't know how to stop 3D printers from creating weapons. My prediction: we're far from finished with this discussion for good reason. While AI is not inevitable this years-long discussion about AI is far from over.
 
 ### Scenario 2: Total nothing-burger (hint: this ain't it)
 
-It's easy to think about AI as nothing to worry and something that's out of reach from most people, because it's so expensive now, it will impact our economy, there's no way we're avoiding an economic downturn, and there's no way that every AI company is going to survive. They're no different than any other company during a bust.
+It's easy to think about AI as nothing to worry about and something that's out of reach from most people, because it's so expensive now. But it will impact our economy, there's no way we're avoiding an economic downturn, and there's no way that every AI company is going to survive. They're no different than any other company during a bust.
 
 If AI turns into a commodity and goes to $0 or at least near it, I think it will return to what it really is meant to be: a thing that helps us get our work done. What we wanted Clippy to be in the 90s.
 
 And I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
 
-But, I think there's absolutely no way that AI will turn out to be a fad. We're stuck with this one, and in that way, I guess it is inevitable. I've never seen humanity get technology and then chuck it into volcano never to be used again. And so, I just don't think the idea of AI coming and going is a thing that will ever happen. But, it sure will make a bunch of us feel nostalgic and I hear that [analog products are back](https://www.cnet.com/tech/computing/how-to-go-analog-in-2026/), which is cool!
+But, I think there's absolutely no way that AI will turn out to be a fad. We're stuck with this one, and in that way, I guess it is inevitable. I've never seen humanity get technology and then chuck it into a volcano never to be used again. And so, I just don't think the idea of AI coming and going is a thing that will ever happen. But, it sure will make a bunch of us feel nostalgic and I hear that [analog products are back](https://www.cnet.com/tech/computing/how-to-go-analog-in-2026/), which is cool!
 
 ### Scenario 3: The messy middle
 
@@ -94,7 +94,7 @@ So... everyone gets the tools, bc they will… so everyone will be able to edge 
 
 This works, for now. What happens when everyone's agent is applying for grants? The advantage is temporary. Which means the economic abundance could also be temporary, if it's ever realized at all.
 
-I don't think that AI is going to lead us into abundance, not for everyone. I think the people who figure out how to leverage it in the right window will benefit, for a time. Once enough of the population knows how to leverage AI, that advantage will disappear, especially if AI fully commoditizes. I am not an AI doomer, but I do think we're about to go through a storm of an unknown size and impact, and after we'll have to pick up the pieces. It could be a light sprinkle or a class 5 hurricane, and the fact that enough people aren't even tuned in to realize is what worries me, but like with most new technology there are the folks that are on the bleeding edge and everyone else. Usually that's fine, but in this case, something this potentially world-changing and people not even realizing how impactful it could be is the worrying part. People talk about the industrial revolution being world-changing, and it was, but it didn't happen in the span of 5 years, it was spread over 100.
+I don't think that AI is going to lead us into abundance, not for everyone. I think the people who figure out how to leverage it in the right window will benefit, for a time. Once enough of the population knows how to leverage AI, that advantage will disappear, especially if AI fully commodifies. I am not an AI doomer, but I do think we're about to go through a storm of an unknown size and impact, and after we'll have to pick up the pieces. It could be a light sprinkle or a class 5 hurricane, and the fact that enough people aren't even tuned in to realize is what worries me, but like with most new technology there are the folks that are on the bleeding edge and everyone else. Usually that's fine, but in this case, something this potentially world-changing and people not even realizing how impactful it could be is the worrying part. People talk about the industrial revolution being world-changing, and it was, but it didn't happen in the span of 5 years, it was spread over 100.
 
 ¯\\\_(ツ)\_/¯
 
@@ -112,6 +112,6 @@ There's been a lot of talk of a permanent underclass, the majority of folks who 
 
 ### What I'm doing about it
 
-What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commoditized, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
+What I am personally struggling with right now… is how can anyone, me included, work for a company, when nothing is durable anymore, and people are just selling commodified, temporary goods… and so infrequently do we do things that actually matter… I really struggle with that.
 
 What I do… in my free time, is figure out how I can take any extra bandwidth I have to help my friends figure this shit out. I've met with dozens of people to talk about career, helping people figure out this shit, I've shared a lot of the things I've built to help people. It's kinda all we can do right now, other than… ya know… VOTE.
