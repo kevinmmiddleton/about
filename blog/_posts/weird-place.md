@@ -44,6 +44,16 @@ There's a large distance between total destruction of the human race and a total
 
 ### Total AI Doom
 
+People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao Lin, who works at Anthropic ([X](https://x.com/0xtombine/status/2137299327684952342), [Bluesky](https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bc1203d1e1eb)). This channel has done a few interviews.
+
+> "I have timelines of something like 1.3 years to getting broadly superhuman AI." ([3:58](https://youtu.be/OPZCQk8jF-I?t=238))
+
+> "I think that it's very likely that pretty much all humans on Earth will become permanently unemployable and will need to strictly rely on government welfare to sustain themselves and human employment will go away." ([15:38](https://youtu.be/OPZCQk8jF-I?t=938))
+
+> Asked if people should be angry at him: "Yeah, people should be angry at me and everyone else developing AI. It's really not that bad to have people be angry at you, you know? We live in a bubble. I won't meet those people." ([27:04](https://youtu.be/OPZCQk8jF-I?t=1624))
+
+He's pretty flippant while also not being an expert on every facet, which makes him both scary and an unreliable narrator. I think my obligation is to explain this to my friends and family and tell them they need to know about this even if they don't want to engage with it.
+
 I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
 
 I will say if everyone can run their own model at home it would change everything.
