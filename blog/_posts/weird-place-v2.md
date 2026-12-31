@@ -44,7 +44,7 @@ There's a large distance between total destruction of the human race and a total
 
 ### Total AI Doom
 
-People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao Lin, who works at Anthropic ([X](https://x.com/0xtombine/status/2137299327684952342), [Bluesky](https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bc1203d1e1eb)). This channel has done a few interviews.
+People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao Lin, who works at Anthropic ([X](https://x.com/0xtombine/status/2137299327684952342), [Bluesky](https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bc1203d1e1eb)). [This channel](https://www.youtube.com/@PalisadeResearch) has done a few interviews like this interviewing folks who work at frontier AI labs.
 
 > "I have timelines of something like 1.3 years to getting broadly superhuman AI." ([3:58](https://youtu.be/OPZCQk8jF-I?t=238))
 
@@ -56,15 +56,15 @@ People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao L
 
 He's pretty flippant while also not being an expert on every facet, which makes him both scary and an unreliable narrator. I think my obligation is to explain this to my friends and family and tell them they need to know about this even if they don't want to engage with it.
 
-Alexandr Wang, Meta's head of AI, describing HUMANS, yay.
+Alexandr Wang, Meta's head of AI, describing *HUMANS (*yay)_:_
 
 > "...We will all recognize that obviously the A.I. is going to be better at making money than us. We're such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans."
 >
 > ([The New York Times, Dec 29, 2026](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html))
 
-His apology on X: "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
+[Wang's apology on X](https://x.com/alexandr_wang/status/2138041488231879045): "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
 
-But don't worry everyone, he's sorry!!! They made him say it! It was private! D'oh! Oopsy!
+**But don't worry everyone, he's _sorry_!!! They made him say it! It was private! D'oh! Oopsy!**
 
 ### Total nothing-burger
 
