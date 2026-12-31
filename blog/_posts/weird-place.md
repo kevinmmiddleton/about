@@ -52,6 +52,8 @@ People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao L
 
 > Asked if people should be angry at him: "Yeah, people should be angry at me and everyone else developing AI. It's really not that bad to have people be angry at you, you know? We live in a bubble. I won't meet those people." ([27:04](https://youtu.be/OPZCQk8jF-I?t=1624))
 
+> On whether quitting a lab in protest matters: "This is not my domain of expertise like how much it matters to leave companies for comms versus other comms actions. I don't know." ([51:26](https://youtu.be/OPZCQk8jF-I?t=3086))
+
 He's pretty flippant while also not being an expert on every facet, which makes him both scary and an unreliable narrator. I think my obligation is to explain this to my friends and family and tell them they need to know about this even if they don't want to engage with it.
 
 I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
