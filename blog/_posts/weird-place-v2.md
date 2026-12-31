@@ -72,7 +72,7 @@ Which was followed (of course) by [Wang's apology on X](https://x.com/alexandr_w
 
 **But don't worry everyone, he's _sorry_!!! They made him say it! It was private! D'oh! Oopsy!**
 
-So, all the talk about AI having a [greater than 10% chance](https://www.cnn.com/2026/09/17/tech/how-will-ai-exterminate-humanity-cec) of killing us all? I think AI on its own... I'd say not so much, because we can actually unplug AI, physically it requires power to operate. I think my AI doomsday scenario involves humans leveraging AI in nefarious ways. I kind of liken this to 3D printed guns... I really loathe the idea, but I also don't know how to stop 3D printers from creating weapons. My prediction: we're far from finished with this discussion for good reason. While AI is not inevitable this years-long discussion about AI is far from over.
+So, all the talk about AI having a 10-20% chance of killing us all ([more than 10%](https://www.cnn.com/2026/09/17/tech/how-will-ai-exterminate-humanity-cec) per Anthropic's Evan Hubinger, [about 20%](https://youtu.be/OPZCQk8jF-I?t=865) per Tao Lin)? I think AI on its own... I'd say not so much, because we can actually unplug AI, physically it requires power to operate. I think my AI doomsday scenario involves humans leveraging AI in nefarious ways. I kind of liken this to 3D printed guns... I really loathe the idea, but I also don't know how to stop 3D printers from creating weapons. My prediction: we're far from finished with this discussion for good reason. While AI is not inevitable this years-long discussion about AI is far from over.
 
 ### Scenario 2: Total nothing-burger (hint: this ain't it)
 
