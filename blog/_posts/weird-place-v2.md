@@ -38,19 +38,19 @@ AI is already everywhere at work (at least anywhere there are computers). Most j
 
 The AI backlash has been real, and having significant impacts that cross political lines. It seems all kinds of folks want nothing to do with AI. Nobody wants a data center in their backyard ("Seven in 10 Americans oppose constructing data centers for artificial intelligence in their local area," [Gallup](https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx)), schools just won a battle against removing AI from Google products (NYC schools can now turn off Google's AI search features, part of Google's $1 billion settlement with the FTC, [Gothamist](https://gothamist.com/news/google-to-let-nyc-schools-opt-out-of-ai-search-features-under-1-billion-settlement)), candidates want AI out of the hiring process (NYC requires a yearly bias audit of AI hiring tools, though "the Law does not require any specific actions based on the results of a bias audit," [NYC DCWP](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf); [Fast Company](https://www.fastcompany.com/91639472/people-cant-stop-trolling-ai-job-interviewers)), and Californians are demanding the right to always speak to a human (starting January 1, 2027, big companies must try to connect you to a person within 15 minutes, [The Washington Post](https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/)).
 
-Another aspect of the weird place we're in right now is that Pandora's box is already cracked open halfway and we flirt with the idea of quickly shutting it before it's too late, but are way too curious to slam the lid shut. I just watched [Artificial](https://www.youtube.com/watch?v=ufeJbTNq-BI) a dramatization of OpenAI's inception and rise, and the repeated demand for guardrails. The movie really hit home for me (also literally because I lived in San Francisco for 10 years), because it would not surprise me if most of what happened in the movie was close to reality and how at the end of the day fallible people run these companies. CEOs are not better people, they're just... people. For the uninitiated, guardrails are the rules and limits built into AI so it won't do harmful things, like help someone build a weapon or pretend to be a human. Essentially guardrails are what keep us safe. It's also what [Timothée Chalamet](https://people.com/timothee-chalamet-drops-f-bomb-hosting-snl-christmas-episode-12399017) was warning us about the other day in his SNL outro.
+## What's next and should we be worried?
 
-So if AI is so dangerous, and it needs guardrails, why aren't we doing something about it other than letting the AI labs regulate themselves? Well, it's a factor of the current government and it's human nature to compete far past the point of common sense. This reminds me of a new age Cold War. A bunch of companies racing to create the potential end of the world... what could go wrong? And have you ever met people? I tell ya, people do the darnedest things!
+Another aspect of the weird place we're in right now is that Pandora's box is already cracked open halfway and we flirt with the idea of quickly shutting it before it's too late, but are way too curious to slam the lid shut. I just watched [Artificial](https://www.youtube.com/watch?v=ufeJbTNq-BI) a dramatization of OpenAI's inception and rise, and the repeated demand for guardrails. The movie really hit home for me (for one because I lived in San Francisco for 10 years), because it would not surprise me if most of what happened in the movie was close to reality and how at the end of the day fallible people run these companies. CEOs are not better people, they're just... people. For the uninitiated, guardrails are the rules and limits built into AI so it won't do harmful things, like help someone build a weapon or pretend to be a human. Essentially guardrails are what keep us safe. It's also what [Timothée Chalamet](https://people.com/timothee-chalamet-drops-f-bomb-hosting-snl-christmas-episode-12399017) was warning us about the other day in his SNL outro.
+
+So if AI is so dangerous, and it needs guardrails, why aren't we doing something about it other than letting the AI labs regulate themselves (because that always goes _great_)? Well, it's a factor of the current government and it's human nature to compete far past the point of common sense. This has become a new age Cold War with a bunch of companies racing to create the potential end of the world... what could go wrong? And have you ever met people? I tell ya, people do the darnedest things!
 
 So here we are, Pandora's box cracked open and all we're talking about is maybe [slowing it down](https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai), but no talk of stopping it. Because maybe it will cure cancer! But also maybe [might kill everyone?](https://www.cnn.com/2026/09/17/tech/how-will-ai-exterminate-humanity-cec)
 
-## What's next and should we be worried?
+There's a a huge distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for _fun_!
 
-There's a large distance between total destruction of the human race and a total nothing-burger. But let's go full scare mode first, for fun!
+### Scenario 1: Total AI Doom
 
-### Total AI Doom
-
-People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao Lin, who works at Anthropic ([X](https://x.com/0xtombine/status/2137299327684952342), [Bluesky](https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bc1203d1e1eb)). [This channel](https://www.youtube.com/@PalisadeResearch) has done a few interviews like this interviewing folks who work at frontier AI labs.
+People are reacting to [this recent interview](https://youtu.be/OPZCQk8jF-I) with Tao Lin, who works at Anthropic ([X](https://x.com/0xtombine/status/2137299327684952342), [Bluesky](https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/bc1203d1e1eb)). [This channel](https://www.youtube.com/@PalisadeResearch) has done a few interviews like this interviewing folks who work at frontier AI labs. Tao shared these _lovely_ gems:
 
 > "I have timelines of something like 1.3 years to getting broadly superhuman AI." ([3:58](https://youtu.be/OPZCQk8jF-I?t=238))
 
@@ -62,31 +62,33 @@ People are reacting to [this interview](https://youtu.be/OPZCQk8jF-I) with Tao L
 
 He's pretty flippant while also not being an expert on every facet, which makes him both scary and an unreliable narrator. I think my obligation is to explain this to my friends and family and tell them they need to know about this even if they don't want to engage with it.
 
-Alexandr Wang, Meta's head of AI, describing *HUMANS (*yay)_:_
+And not to be outdone, it was [recently revealed that Alexandr Wang, Meta's head of AI](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?unlocked_article_code=1.blE.m9y0.aRGp0Dl_r52V&smid=nytcore-ios-share), describing HUMANS (_yay_):
 
 > "...We will all recognize that obviously the A.I. is going to be better at making money than us. We're such retards. Humans are so stupid. A.I. is definitely going to be better at building businesses than humans."
 >
 > ([The New York Times, Dec 29, 2026](https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html))
 
-[Wang's apology on X](https://x.com/alexandr_wang/status/2138041488231879045): "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
+Which was followed (of course) by [Wang's apology on X](https://x.com/alexandr_wang/status/2138041488231879045): "I apologize for language I used at a private event last summer. It was totally dumb and wrong and that's on me... I was specifically asked to explore provocative scenarios about the future of AI in a small private setting and challenge the group's thinking. The NYTimes used excerpts that are clearly taken out of context."
 
 **But don't worry everyone, he's _sorry_!!! They made him say it! It was private! D'oh! Oopsy!**
 
-### Total nothing-burger
+So, all the talk about AI having a 10-20% chance of killing us all? I think AI on its own... I'd say not so much, because we can actually unplug AI, physically it requires power to operate. I think my AI doomsday scenario involves humans leveraging AI in nefarious ways. I kind of liken this to 3D printed guns... I really loathe the idea, but I also don't know how to stop 3D printers from creating weapons. My prediction: we're far from finished from this discussion for good reason. While AI is not inevitable this years' long discussion about AI is far from over.
 
-I think we're in a weird time, because it's so expensive now, it will impact our economy, there's no way we're avoiding an economic downturn, and there's no way that every AI company is going to survive. They're no different than any other company during a bust.
+### Scenario 2: Total nothing-burger (hint: this ain't it)
+
+It's easy to think about AI as nothing to worry and something that's out of reach from most people, because it's so expensive now, it will impact our economy, there's no way we're avoiding an economic downturn, and there's no way that every AI company is going to survive. They're no different than any other company during a bust.
 
 If AI turns into a commodity and goes to $0 or at least near it, I think it will return to what it really is meant to be: a thing that helps us get our work done. What we wanted Clippy to be in the 90s.
 
-I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
+And I wonder if open weight models will basically neuter companies charging and bring the price down to zero? Turn it into a commodity and then democratize it.
 
-### Where I land
+But, I think there's absolutely no way that AI will turn out to be a fad. We're stuck with this one, and in that way, I guess it is inevitable. I've never seen humanity get technology and then chuck it into volcano never to be used again. And so, I just don't think the idea of AI coming and going is a thing that will ever happen. But, it sure will make a bunch of us feel nostalgic and I hear that [analog products are back](https://www.cnet.com/tech/computing/how-to-go-analog-in-2026/), which is cool!
 
-There's been a lot of talk about AI being inevitable. It's not. I assure you, if you want to opt out, you can, but it might be painful. We're talking getting off the grid and unsubscribing from society level painful, but it can be done. I think that we're very much in the middle of the hype cycle, costs haven't been driving down low enough to knock the wind out of some of these companies' aspirations, and if AI were to become cheap and widely available there could be some universal benefit, but I worry about how even the simplest social engineering hacks scam people out of millions of dollars annually and how so much of our infrastructure and software could be vulnerable. I don't have an answer for this, and I don't think many other people do other than educate yourself, stay vigilant, and if you're going to interact with the world, unfortunately you have to know about this stuff. It's kinda our thing right now.
+### Scenario 3: The messy middle
 
-Have you watched "The Altruists"
+There's been a lot of talk about AI being _[inevitable](https://www.youtube.com/watch?v=hWZNJaNVNs4)_. It's not. I assure you, if you want to opt out, you can, but it might be painful. We're talking getting off the grid and unsubscribing from society level painful, but it can be done. I think that we're very much in the middle of the hype cycle, costs haven't been driving down low enough to knock the wind out of some of these companies' aspirations, and if AI were to become cheap and widely available there could be some universal benefit, but I worry about how even the simplest social engineering hacks scam people out of millions of dollars annually and how so much of our infrastructure and software could be vulnerable. I don't have an answer for this, and I don't think many other people do other than educate yourself, stay vigilant, and if you're going to interact with the world, unfortunately you have to know about this stuff. It's kinda our thing right now.
 
-Still trying to figure out economic abundance.
+I'm still trying to figure out the "economic abundance" claims from CEOs.
 
 So... everyone gets the tools, bc they will… so everyone will be able to edge out others with AI… I mean, even looking at my micro example, helping my friend apply to grants with AI.
 
